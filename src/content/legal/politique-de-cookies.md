@@ -1,6 +1,6 @@
 ---
 title: Politique de cookies
-description: Les cookies et traceurs utilisés sur le site Mira Health.
+description: Les cookies et traceurs utilisés sur le site.
 updated: "[date de validation]"
 draft: true
 ---

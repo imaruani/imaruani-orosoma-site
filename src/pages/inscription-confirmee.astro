@@ -5,6 +5,6 @@ import { loadSite } from '../lib/text';
 const { settings } = await loadSite();
 ---
 <PageLayout title={`Adresse confirmée · ${settings.brand}`} description="Votre adresse e-mail est confirmée." heading="Votre adresse est confirmée." noindex>
-  <p>Merci ! Vous faites désormais partie de la liste d'attente du pilote {settings.brand}, prévu en {settings.pilotDate}. Nous vous écrirons dès l'ouverture des inscriptions.</p>
+  <p>Merci ! Vous faites désormais partie de la liste d'attente du pilote, prévu en {settings.pilotDate}. Nous vous écrirons dès l'ouverture des inscriptions.</p>
   <p><a href="/">Retour à l'accueil</a></p>
 </PageLayout>

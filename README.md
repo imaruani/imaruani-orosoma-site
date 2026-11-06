@@ -1,6 +1,6 @@
-# Mira Health : site pilote
+# Site pilote
 
-Site de pré-lancement de Mira Health. Son objectif est de collecter des inscriptions à la liste d'attente du pilote (février 2027).
+Site de pré-lancement de la marque. Son objectif est de collecter des inscriptions à la liste d'attente du pilote (février 2027).
 
 - **Framework** : [Astro](https://astro.build) 7, site 100 % statique. Le JavaScript côté client se limite au carrousel, aux accordéons, au formulaire et aux apparitions au scroll.
 - **Contenu** : fichiers JSON et Markdown dans `src/content/` (Content Collections d'Astro), éditables via **Decap CMS** sur `/admin`.
