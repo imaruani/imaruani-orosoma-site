@@ -1,0 +1,209 @@
+---
+import Visual from './Visual.astro';
+import { fmt, plain, type Vars } from '../lib/text';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  hero: CollectionEntry<'home'>['data']['hero'];
+  keyPoints: { value: string; label: string }[];
+  price: string;
+  vars: Vars;
+}
+const { hero, keyPoints, price, vars } = Astro.props;
+const slides = hero.slides;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title" set:html={fmt(hero.title, vars)} />
+      <p class="tagline" set:html={fmt(hero.tagline, vars)} />
+      <p class="hero-text muted" set:html={fmt(hero.text, vars)} />
+      <p class="price">
+        <span class="price-value">{price}</span>
+        <span class="caption">{hero.priceLabel}</span>
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
+        <a class="link-arrow" href={hero.secondaryCta.href}>{hero.secondaryCta.label}<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div
+      class="carousel"
+      role="region"
+      aria-roledescription="carrousel"
+      aria-label={hero.carouselLabel}
+      data-carousel
+      data-interval="4500"
+    >
+      <div class="slides" aria-live="off" id="hero-slides">
+        {
+          slides.map((s, i) => (
+            <div
+              class="slide"
+              role="group"
+              aria-roledescription="diapositive"
+              aria-label={`${i + 1} sur ${slides.length} : ${s.label}`}
+              data-slide
+              data-label={s.label}
+              data-active={i === 0 ? '' : undefined}
+              aria-hidden={i === 0 ? undefined : 'true'}
+            >
+              <Visual
+                image={s.image}
+                alt={plain(s.alt, vars)}
+                placeholder={s.label}
+                ratio="4 / 5"
+                priority={i === 0}
+                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 620px"
+              />
+            </div>
+          ))
+        }
+      </div>
+      <p class="slide-label" aria-hidden="true" data-slide-label>{slides[0].label}</p>
+      <div class="controls">
+        <button type="button" class="toggle" data-toggle aria-label="Mettre en pause le défilement">
+          <span class="icon-pause" aria-hidden="true"></span>
+        </button>
+        <div class="dots" role="group" aria-label="Choisir une diapositive">
+          {
+            slides.map((s, i) => (
+              <button
+                type="button"
+                class="dot"
+                data-dot={i}
+                aria-controls="hero-slides"
+                aria-label={`Afficher la diapositive ${i + 1} : ${s.label}`}
+                aria-current={i === 0 ? 'true' : undefined}
+              >
+                <span aria-hidden="true" />
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="stats keypoints" data-reveal>
+      {
+        keyPoints.map((k) => (
+          <li>
+            <span class="stat-value" set:html={fmt(k.value, vars)} />
+            <span class="stat-label" set:html={fmt(k.label, vars)} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: 64px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+  }
+  .tagline {
+    margin-top: 28px;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 28px;
+    line-height: 1.25;
+    color: var(--color-text);
+  }
+  .hero-text { margin-top: 20px; max-width: 34em; }
+  .price { margin-top: 32px; display: flex; align-items: baseline; gap: 12px; }
+  .price-value { font-family: var(--font-serif); font-weight: 300; font-size: 40px; line-height: 1; letter-spacing: -0.01em; }
+  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+
+  .carousel { position: relative; }
+  .slides { display: grid; }
+  .slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 700ms var(--ease), visibility 700ms;
+  }
+  .slide[data-active] { opacity: 1; visibility: visible; }
+  .slide-label {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.92);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  .controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+  }
+  .dots { display: flex; }
+  .dot, .toggle {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .dot span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-accent);
+    background: rgb(255 255 255 / 0.9);
+    transition: background-color var(--duration) var(--ease), transform var(--duration) var(--ease);
+  }
+  .dot[aria-current='true'] span { background: var(--color-accent); transform: scale(1.15); }
+  .dot:hover span { background: var(--color-blush); }
+  .dot[aria-current='true']:hover span { background: var(--color-accent); }
+  .toggle { position: absolute; right: 8px; }
+  .toggle .icon-pause, .toggle .icon-play { display: block; width: 12px; height: 12px; }
+  .toggle .icon-pause { border-left: 3px solid var(--color-accent); border-right: 3px solid var(--color-accent); }
+  .toggle .icon-play {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 6px 0 6px 11px;
+    border-color: transparent transparent transparent var(--color-accent);
+  }
+  .toggle[hidden] { display: none; }
+
+  .keypoints { margin-top: 72px; }
+
+  @media (max-width: 1024px) {
+    .hero-grid { gap: 40px; }
+    .tagline { font-size: 24px; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: 32px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .tagline { margin-top: 20px; font-size: 22px; }
+    .price-value { font-size: 34px; }
+    .actions .btn { width: 100%; }
+    .actions { gap: 8px; justify-content: center; }
+    .keypoints { margin-top: 48px; }
+  }
+</style>
+
+<script>
+  import { initCarousel } from '../scripts/carousel';
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(initCarousel);
+</script>

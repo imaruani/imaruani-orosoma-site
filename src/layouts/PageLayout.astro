@@ -1,0 +1,25 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Prose from '../components/Prose.astro';
+
+interface Props { title: string; description: string; heading: string; updated?: string; noindex?: boolean }
+const { title, description, heading, updated, noindex } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex={noindex}>
+  <article class="container page">
+    <h1>{heading}</h1>
+    {updated && <p class="caption updated">Dernière mise à jour : {updated}</p>}
+    <Prose><slot /></Prose>
+  </article>
+</BaseLayout>
+
+<style>
+  .page { padding-top: 72px; }
+  h1 { font-size: 64px; max-width: 14em; }
+  .updated { margin: 16px 0 40px; }
+  @media (max-width: 640px) {
+    .page { padding-top: 40px; }
+    h1 { font-size: 40px; }
+  }
+</style>

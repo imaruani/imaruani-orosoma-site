@@ -1,0 +1,138 @@
+{
+  "hero": {
+    "title": "Un nouveau regard sur votre santé.",
+    "tagline": "[Accroche du hero, à reprendre de la maquette]",
+    "text": "Un test salivaire à faire chez vous. Votre échantillon est analysé par un laboratoire partenaire, puis vous recevez dans l'application un score de risque de 0 à 100 et des recommandations validées par des chirurgiens-dentistes.",
+    "priceLabel": "Prix du test",
+    "primaryCta": { "label": "Découvrir le test", "href": "#offres" },
+    "secondaryCta": { "label": "Comment ça marche", "href": "#parcours" },
+    "carouselLabel": "Découvrir Mira Health en images",
+    "slides": [
+      { "label": "Le kit", "alt": "[Photo du kit Mira Health]", "image": "" },
+      { "label": "En situation", "alt": "[Photo en situation]", "image": "" },
+      { "label": "L'application", "alt": "[Aperçu de l'application Mira Health]", "image": "" },
+      { "label": "Le prélèvement", "alt": "[Photo du prélèvement de salive]", "image": "" }
+    ]
+  },
+  "keyPoints": [
+    { "value": "Plus de 500 bactéries", "label": "Analysées dans votre salive" },
+    { "value": "Score de 0 à 100", "label": "Clair et expliqué simplement" },
+    { "value": "Test à domicile", "label": "Un simple prélèvement de salive" },
+    { "value": "Validé par des dentistes", "label": "Des recommandations validées par des chirurgiens-dentistes" }
+  ],
+  "oralHealth": {
+    "title": "Tout commence par la santé orale",
+    "intro": "[Introduction de la section, à reprendre de la maquette]",
+    "didYouKnowTitle": "Le saviez-vous ?",
+    "didYouKnow": [
+      { "title": "[Le saviez-vous ? Point 1]", "text": "[Texte du point 1, à reprendre de la maquette. Allégation santé à valider par le comité scientifique.]" },
+      { "title": "[Le saviez-vous ? Point 2]", "text": "[Texte du point 2, à reprendre de la maquette. Allégation santé à valider par le comité scientifique.]" },
+      { "title": "[Le saviez-vous ? Point 3]", "text": "[Texte du point 3, à reprendre de la maquette. Allégation santé à valider par le comité scientifique.]" },
+      { "title": "[Le saviez-vous ? Point 4]", "text": "[Texte du point 4, à reprendre de la maquette. Allégation santé à valider par le comité scientifique.]" }
+    ],
+    "whyTitle": "Pourquoi analyser votre microbiote oral ?",
+    "why": [
+      { "title": "[Raison 1]", "text": "[Texte de la raison 1, à reprendre de la maquette]" },
+      { "title": "[Raison 2]", "text": "[Texte de la raison 2, à reprendre de la maquette]" },
+      { "title": "[Raison 3]", "text": "[Texte de la raison 3, à reprendre de la maquette]" }
+    ]
+  },
+  "product": {
+    "eyebrow": "Le test",
+    "name": "[Nom du test]",
+    "subtitle": "Le test salivaire de santé bucco-dentaire",
+    "description": "Prélevez votre salive chez vous, envoyez votre échantillon, et recevez dans l'application votre score de risque de 0 à 100, accompagné de recommandations validées par des chirurgiens-dentistes.",
+    "image": "",
+    "imageAlt": "[Photo produit du kit]",
+    "imageLabel": "Photo produit",
+    "priceLabel": "Prix du test",
+    "cta": { "label": "Rejoindre la liste d'attente", "href": "#liste" },
+    "pilotNote": "Inscription gratuite et sans engagement. Pilote prévu en {pilote}, aucun paiement à ce stade.",
+    "highlights": [
+      { "value": "À domicile", "label": "Prélèvement de salive" },
+      { "value": "500+", "label": "Bactéries analysées" },
+      { "value": "0 à 100", "label": "Score de risque" },
+      { "value": "[DÉLAI]", "label": "Pour recevoir vos résultats" }
+    ],
+    "includedTitle": "Ce qui est inclus",
+    "included": [
+      "Le kit de prélèvement salivaire",
+      "L'analyse par notre laboratoire partenaire",
+      "Plus de 500 bactéries analysées en détail",
+      "Votre score de risque de 0 à 100",
+      "Des recommandations validées par des chirurgiens-dentistes",
+      "L'accès à l'application Mira Health"
+    ]
+  },
+  "journey": {
+    "eyebrow": "Votre parcours",
+    "title": "Comment ça marche",
+    "intro": "Quatre étapes, de votre salle de bain à vos résultats.",
+    "steps": [
+      { "title": "Recevez votre kit", "text": "Le kit de prélèvement arrive chez vous.", "time": "[Repère de temps]" },
+      { "title": "Prélevez votre salive", "text": "Un prélèvement simple, à faire chez vous.", "time": "[Repère de temps]" },
+      { "title": "Envoyez votre échantillon", "text": "Votre échantillon est analysé par [NOM DU LABORATOIRE].", "time": "[Repère de temps]" },
+      { "title": "Résultats et recommandations", "text": "Votre score de 0 à 100 et vos recommandations, validées par des chirurgiens-dentistes, dans l'application.", "time": "[DÉLAI]" }
+    ],
+    "cta": { "label": "Rejoindre la liste d'attente", "href": "#liste" },
+    "appScreen": {
+      "greeting": "Bonjour",
+      "scoreLabel": "Votre score de santé orale",
+      "scoreHint": "Sur une échelle de 0 à 100",
+      "cards": ["Vos recommandations", "Votre microbiote oral"]
+    }
+  },
+  "science": {
+    "eyebrow": "Notre science",
+    "title": "Une approche fondée sur la science",
+    "intro": "[Introduction de la section science, à reprendre de la maquette]",
+    "expert": {
+      "name": "Dr Demoulin",
+      "role": "[Rôle]",
+      "specialty": "[Spécialité]",
+      "bio": "[Bio du Dr Demoulin, à fournir par l'équipe]",
+      "photo": "",
+      "photoAlt": "Portrait du Dr Demoulin"
+    },
+    "points": [
+      { "title": "Une méthode comparée", "text": "[Texte sur la méthode comparée, à reprendre de la maquette]" },
+      { "title": "Un laboratoire partenaire", "text": "Vos échantillons sont analysés par [NOM DU LABORATOIRE]." },
+      { "title": "Un score validé médicalement", "text": "Le score et les recommandations sont validés par des chirurgiens-dentistes." },
+      { "title": "Des données protégées", "text": "Vos données sont hébergées de façon sécurisée [certification HDS à confirmer]." }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions fréquentes",
+    "items": [
+      { "question": "Qu'est-ce que le test Mira Health ?", "answer": "Un test salivaire à faire chez soi. Votre échantillon est analysé par un laboratoire partenaire et vous recevez dans l'application un score de risque de 0 à 100 et des recommandations validées par des chirurgiens-dentistes." },
+      { "question": "Comment se déroule le prélèvement ?", "answer": "Vous prélevez votre salive chez vous à l'aide du kit, puis vous envoyez votre échantillon au laboratoire partenaire." },
+      { "question": "Quand vais-je recevoir mes résultats ?", "answer": "Vos résultats sont disponibles dans l'application [DÉLAI] après réception de votre échantillon par le laboratoire." },
+      { "question": "Combien coûte le test ?", "answer": "Le test coûte {prix}. Aucun paiement n'est demandé à ce stade : l'inscription à la liste d'attente est gratuite et sans engagement." },
+      { "question": "Quand le test sera-t-il disponible ?", "answer": "Le pilote est prévu en {pilote}. Inscrivez-vous à la liste d'attente pour être informé en priorité." },
+      { "question": "Le test remplace-t-il une visite chez le dentiste ?", "answer": "Non. Ce test est un outil de prévention et ne constitue pas un diagnostic médical. Il ne remplace pas le suivi par votre chirurgien-dentiste." },
+      { "question": "Qui analyse mon échantillon ?", "answer": "Votre échantillon est analysé par [NOM DU LABORATOIRE]." },
+      { "question": "Mes données sont-elles protégées ?", "answer": "Vos données sont hébergées de façon sécurisée [certification HDS à confirmer]. Le formulaire de liste d'attente ne collecte que votre adresse e-mail." }
+    ],
+    "contactText": "Vous ne trouvez pas votre réponse ?",
+    "contactLabel": "Contactez-nous"
+  },
+  "waitlist": {
+    "eyebrow": "Liste d'attente",
+    "title": "Rejoignez le pilote",
+    "text": "Le pilote démarre en {pilote}. Inscrivez-vous pour être parmi les premiers informés.",
+    "emailLabel": "Votre adresse e-mail",
+    "emailPlaceholder": "prenom@exemple.fr",
+    "consentText": "J'accepte de recevoir des informations sur le pilote Mira Health et j'ai lu la",
+    "consentLinkLabel": "politique de confidentialité",
+    "submitLabel": "Rejoindre la liste d'attente",
+    "sendingLabel": "Envoi en cours…",
+    "successTitle": "Merci, votre inscription est confirmée.",
+    "successText": "Un e-mail de confirmation vient de vous être envoyé : cliquez sur le lien qu'il contient pour valider votre adresse.",
+    "errorEmail": "Veuillez saisir une adresse e-mail valide.",
+    "errorConsent": "Veuillez cocher la case de consentement pour continuer.",
+    "errorNetwork": "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.",
+    "errorRateLimit": "Trop de tentatives. Merci de réessayer dans quelques minutes.",
+    "note": "Désinscription possible à tout moment. Aucune donnée de santé n'est collectée par ce formulaire."
+  }
+}

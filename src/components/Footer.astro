@@ -1,0 +1,73 @@
+---
+import { loadSite } from '../lib/text';
+
+const { settings } = await loadSite();
+const hasEmail = settings.contactEmail.includes('@') && !settings.contactEmail.startsWith('[');
+const links = [
+  { label: 'Contact', href: hasEmail ? `mailto:${settings.contactEmail}` : '/mentions-legales/#contact' },
+  { label: 'Instagram', href: settings.instagramUrl, external: true },
+  { label: 'LinkedIn', href: settings.linkedinUrl, external: true },
+  { label: 'Mentions légales', href: '/mentions-legales/' },
+  { label: 'Politique de confidentialité', href: '/politique-de-confidentialite/' },
+  { label: 'Politique de cookies', href: '/politique-de-cookies/' },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="top">
+      <div>
+        <a class="logo" href="/">{settings.brand}</a>
+        <p class="baseline">{settings.baseline}</p>
+      </div>
+      <nav aria-label="Liens de pied de page">
+        <ul class="links">
+          {
+            links.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  {...(l.external && l.href !== '#' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {l.label}
+                  {l.external && l.href !== '#' && <span class="visually-hidden"> (nouvelle fenêtre)</span>}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+    <hr class="rule" />
+    <div class="bottom">
+      <p class="disclaimer">{settings.disclaimer}</p>
+      <p class="caption">© {year} {settings.brand}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: var(--section-space); padding-block: 64px 40px; background: var(--color-mist); }
+  .top { display: flex; justify-content: space-between; gap: 48px; padding-bottom: 48px; }
+  .logo { font-family: var(--font-serif); font-weight: 300; font-size: 32px; letter-spacing: -0.02em; text-decoration: none; }
+  .baseline { margin-top: 8px; color: var(--color-text-2); font-size: 16px; }
+  .links { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 48px; }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    color: var(--color-text-2);
+    text-decoration: none;
+  }
+  .links a:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 4px; }
+  .bottom { display: flex; justify-content: space-between; gap: 24px; padding-top: 24px; flex-wrap: wrap; }
+  .disclaimer { font-size: var(--fs-caption); color: var(--color-text-2); max-width: 60ch; }
+  @media (max-width: 640px) {
+    .site-footer { padding-block: 48px 32px; }
+    .top { flex-direction: column; gap: 24px; padding-bottom: 32px; }
+    .links { grid-template-columns: 1fr; }
+    .bottom { flex-direction: column; gap: 12px; }
+  }
+</style>

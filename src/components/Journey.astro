@@ -1,0 +1,138 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmt, type Vars } from '../lib/text';
+
+interface Props { data: CollectionEntry<'home'>['data']['journey']; brand: string; vars: Vars }
+const { data, brand, vars } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="section journey" id="parcours" aria-labelledby="journey-title">
+  <div class="container grid">
+    <div class="copy" data-reveal>
+      <p class="eyebrow">{data.eyebrow}</p>
+      <h2 id="journey-title" set:html={fmt(data.title, vars)} />
+      <p class="lead intro" set:html={fmt(data.intro, vars)} />
+      <ol class="steps">
+        {
+          data.steps.map((s, i) => (
+            <li>
+              <span class="num step-num" aria-hidden="true">{pad(i + 1)}</span>
+              <div>
+                <div class="step-head">
+                  <h3 set:html={fmt(s.title, vars)} />
+                  <span class="time" set:html={fmt(s.time, vars)} />
+                </div>
+                <p class="muted" set:html={fmt(s.text, vars)} />
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <a class="btn btn-primary cta" href={data.cta.href}>{data.cta.label}</a>
+    </div>
+
+    <div class="phone-stage card" data-reveal>
+      <div class="phone" role="img" aria-label={`Aperçu de l'application ${brand}`}>
+        <div class="screen" aria-hidden="true">
+          <div class="notch"></div>
+          <p class="app-brand">{brand}</p>
+          <p class="app-greeting">{data.appScreen.greeting}</p>
+          <div class="score">
+            <svg viewBox="0 0 120 120" width="150" height="150">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#E6D2D1" stroke-width="8" />
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#B92678" stroke-width="8" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="110" transform="rotate(-90 60 60)" />
+            </svg>
+            <div class="score-text">
+              <span class="score-scale">0–100</span>
+            </div>
+          </div>
+          <p class="score-label">{data.appScreen.scoreLabel}</p>
+          <p class="score-hint">{data.appScreen.scoreHint}</p>
+          <div class="app-cards">
+            {data.appScreen.cards.map((c) => <div class="app-card"><span>{c}</span><span class="chev">›</span></div>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+  }
+  .phone-stage { order: -1; display: grid; place-items: center; padding: 64px 24px; aspect-ratio: 4 / 5; }
+  .intro { margin-top: 20px; }
+  .steps { margin-top: 40px; border-top: 1px solid var(--color-line); }
+  .steps li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .step-num { font-size: 32px; line-height: 1; }
+  .step-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 6px; }
+  .steps h3 { font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-body); letter-spacing: 0; line-height: 1.35; }
+  .time { font-size: var(--fs-small); font-weight: 500; color: var(--color-accent); white-space: nowrap; }
+  .steps p { font-size: var(--fs-body-sm); }
+  .cta { margin-top: 36px; }
+
+  /* Mockup téléphone, dessiné en CSS (remplaçable par une image plus tard). */
+  .phone {
+    width: min(290px, 100%);
+    aspect-ratio: 9 / 19;
+    background: var(--color-text);
+    border-radius: 44px;
+    padding: 10px;
+  }
+  .screen {
+    position: relative;
+    height: 100%;
+    background: #fff;
+    border-radius: 35px;
+    padding: 44px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .notch { position: absolute; top: 10px; left: 50%; width: 84px; height: 22px; border-radius: 12px; background: var(--color-text); transform: translateX(-50%); }
+  .app-brand { font-family: var(--font-serif); font-weight: 300; font-size: 18px; }
+  .app-greeting { margin-top: 2px; font-size: 13px; color: var(--color-text-3); }
+  .score { position: relative; margin-top: 18px; }
+  .score svg { width: 132px; height: 132px; }
+  .score-text { position: absolute; inset: 0; display: grid; place-items: center; }
+  .score-scale { font-family: var(--font-serif); font-weight: 300; font-size: 26px; color: var(--color-text); }
+  .score-label { margin-top: 12px; font-size: 13px; font-weight: 600; line-height: 1.3; }
+  .score-hint { font-size: 12px; color: var(--color-text-3); }
+  .app-card {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 12px;
+    background: var(--color-blush);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+  }
+  .app-cards { width: 100%; margin-top: auto; padding-top: 12px; }
+  .chev { color: var(--color-accent); }
+
+  @media (max-width: 1024px) { .grid { gap: 40px; } }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .phone-stage { order: 0; padding: 40px 20px; aspect-ratio: auto; }
+    .phone { width: min(250px, 100%); }
+    .steps li { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+    .step-num { font-size: 28px; }
+    .cta { width: 100%; }
+  }
+</style>

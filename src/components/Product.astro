@@ -1,0 +1,105 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Visual from './Visual.astro';
+import { fmt, paragraphs, plain, type Vars } from '../lib/text';
+
+interface Props { data: CollectionEntry<'home'>['data']['product']; price: string; vars: Vars }
+const { data, price, vars } = Astro.props;
+---
+
+<section class="section product" id="offres" aria-labelledby="product-title">
+  <div class="container">
+    <div class="grid">
+      <div class="copy" data-reveal>
+        <p class="eyebrow">{data.eyebrow}</p>
+        <h2 id="product-title" set:html={fmt(data.name, vars)} />
+        <p class="subtitle" set:html={fmt(data.subtitle, vars)} />
+        <div class="desc muted">
+          {paragraphs(data.description).map((p) => <p set:html={fmt(p, vars)} />)}
+        </div>
+        <p class="price">
+          <span class="price-value">{price}</span>
+          <span class="caption">{data.priceLabel}</span>
+        </p>
+        <a class="btn btn-primary cta" href={data.cta.href}>{data.cta.label}</a>
+        <p class="pilot caption" set:html={fmt(data.pilotNote, vars)} />
+      </div>
+      <div class="media" data-reveal>
+        <Visual image={data.image} alt={plain(data.imageAlt, vars)} placeholder={data.imageLabel} ratio="1 / 1" />
+      </div>
+    </div>
+
+    <ul class="stats highlights" data-reveal>
+      {
+        data.highlights.map((h) => (
+          <li>
+            <span class="stat-value" set:html={fmt(h.value, vars)} />
+            <span class="stat-label" set:html={fmt(h.label, vars)} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="included" data-reveal>
+      <h3 set:html={fmt(data.includedTitle, vars)} />
+      <ul class="checklist">
+        {
+          data.included.map((item) => (
+            <li>
+              <svg class="check" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <circle cx="10" cy="10" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <path d="M6 10.4l2.6 2.6L14.2 7.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span set:html={fmt(item, vars)} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+  }
+  /* Desktop : photo à gauche, texte à droite (le texte reste premier dans le HTML). */
+  .media { order: -1; }
+  .subtitle { margin-top: 16px; font-family: var(--font-serif); font-weight: 300; font-size: 26px; line-height: 1.25; }
+  .desc { margin-top: 20px; display: grid; gap: 14px; max-width: 34em; }
+  .price { margin-top: 32px; display: flex; align-items: baseline; gap: 12px; }
+  .price-value { font-family: var(--font-serif); font-weight: 300; font-size: 48px; line-height: 1; letter-spacing: -0.01em; }
+  .cta { margin-top: 24px; }
+  .pilot { margin-top: 16px; max-width: 34em; }
+  .highlights { margin-top: 64px; }
+  .included { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 64px; }
+  .included h3 { font-size: 36px; }
+  .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+  .checklist li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .check { flex: none; color: var(--color-accent); margin-top: 3px; }
+
+  @media (max-width: 1024px) {
+    .grid { gap: 40px; }
+    .included { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .media { order: 0; }
+    .subtitle { font-size: 22px; }
+    .price-value { font-size: 40px; }
+    .cta { width: 100%; }
+    .highlights { margin-top: 40px; }
+    .included { margin-top: 48px; }
+    .included h3 { font-size: 30px; }
+    .checklist { grid-template-columns: 1fr; }
+  }
+</style>

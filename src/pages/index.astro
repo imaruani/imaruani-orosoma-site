@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import OralHealth from '../components/OralHealth.astro';
+import Product from '../components/Product.astro';
+import Journey from '../components/Journey.astro';
+import Science from '../components/Science.astro';
+import Faq from '../components/Faq.astro';
+import Waitlist from '../components/Waitlist.astro';
+import { interpolate, loadSite } from '../lib/text';
+
+const { settings, home, vars } = await loadSite();
+const hasEmail = settings.contactEmail.includes('@') && !settings.contactEmail.startsWith('[');
+const contactHref = hasEmail ? `mailto:${settings.contactEmail}` : '/mentions-legales/#contact';
+
+// Données structurées : l'organisation, et la FAQ (entièrement indexable).
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: settings.brand, url: Astro.site?.toString() },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: home.faq.items.map((i) => ({
+      '@type': 'Question',
+      name: i.question,
+      acceptedAnswer: { '@type': 'Answer', text: interpolate(i.answer, vars) },
+    })),
+  },
+];
+---
+
+<BaseLayout home>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Hero hero={home.hero} keyPoints={home.keyPoints} price={settings.price} vars={vars} />
+  <OralHealth data={home.oralHealth} vars={vars} />
+  <Product data={home.product} price={settings.price} vars={vars} />
+  <Journey data={home.journey} brand={settings.brand} vars={vars} />
+  <Science data={home.science} vars={vars} />
+  <Faq data={home.faq} contactHref={contactHref} vars={vars} />
+  <Waitlist data={home.waitlist} vars={vars} />
+</BaseLayout>

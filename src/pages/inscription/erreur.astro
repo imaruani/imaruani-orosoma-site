@@ -1,0 +1,9 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { loadSite } from '../../lib/text';
+const { home, settings } = await loadSite();
+---
+<PageLayout title={`Inscription · ${settings.brand}`} description="Inscription à la liste d'attente." heading="L'inscription n'a pas abouti" noindex>
+  <p>Vérifiez votre adresse e-mail et la case de consentement, puis réessayez.</p>
+  <p><a href="/#liste">{home.waitlist.submitLabel}</a></p>
+</PageLayout>

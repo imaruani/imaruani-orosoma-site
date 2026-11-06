@@ -1,0 +1,186 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmt, type Vars } from '../lib/text';
+
+interface Props { data: CollectionEntry<'home'>['data']['waitlist']; vars: Vars }
+const { data, vars } = Astro.props;
+const messages = {
+  email: data.errorEmail,
+  consent: data.errorConsent,
+  network: data.errorNetwork,
+  rate: data.errorRateLimit,
+  sending: data.sendingLabel,
+};
+---
+
+<section class="section waitlist" id="liste" aria-labelledby="waitlist-title">
+  <div class="container">
+    <div class="panel" data-reveal>
+      <div class="copy">
+        <p class="eyebrow">{data.eyebrow}</p>
+        <h2 id="waitlist-title" set:html={fmt(data.title, vars)} />
+        <p class="lead text" set:html={fmt(data.text, vars)} />
+      </div>
+
+      <div class="form-wrap">
+        <form
+          class="form"
+          method="post"
+          action="/api/waitlist"
+          novalidate
+          data-waitlist
+          data-messages={JSON.stringify(messages)}
+        >
+          <div class="field">
+            <label for="wl-email">{data.emailLabel}</label>
+            <input
+              id="wl-email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+              maxlength="254"
+              placeholder={data.emailPlaceholder}
+              aria-describedby="wl-email-error"
+            />
+            <p class="error" id="wl-email-error" data-error-for="email"></p>
+          </div>
+
+          <!-- Champ piège anti-spam : invisible pour les humains. -->
+          <div class="hp" aria-hidden="true">
+            <label for="wl-website">Ne pas remplir ce champ</label>
+            <input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="field consent">
+            <input id="wl-consent" name="consent" type="checkbox" value="yes" required aria-describedby="wl-consent-error" />
+            <label for="wl-consent">
+              {data.consentText} <a href="/politique-de-confidentialite/">{data.consentLinkLabel}</a>.
+              <span class="req" aria-hidden="true">*</span>
+            </label>
+          </div>
+          <p class="error" id="wl-consent-error" data-error-for="consent"></p>
+
+          <button class="btn btn-primary submit" type="submit" data-submit>
+            <span class="spinner" aria-hidden="true"></span>
+            <span data-submit-label>{data.submitLabel}</span>
+          </button>
+          <p class="error form-error" data-error-for="form"></p>
+          <p class="note caption" set:html={fmt(data.note, vars)} />
+        </form>
+
+        <div class="success" data-success hidden tabindex="-1">
+          <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M12 20.5l5.5 5.5L28.5 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <p class="success-title" role="status">{data.successTitle}</p>
+          <p class="muted" set:html={fmt(data.successText, vars)} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    padding: 72px;
+    background: var(--color-blush);
+    border-radius: var(--radius-card);
+  }
+  .text { margin-top: 20px; max-width: 28em; }
+  .form { display: grid; gap: 16px; }
+  .field { display: grid; gap: 8px; }
+  label { font-size: 15px; font-weight: 500; }
+  input[type='email'] {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 16px; /* jamais sous 16 px : évite le zoom auto sur iPhone */
+    color: var(--color-text);
+    background: #fff;
+    border: 1px solid #c9aeb0;
+    border-radius: var(--radius-btn);
+    transition: border-color var(--duration) var(--ease);
+  }
+  input[type='email']::placeholder { color: #8a7577; }
+  input[type='email']:hover { border-color: var(--color-text-3); }
+  input[type='email']:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; border-color: var(--color-accent); }
+  input[aria-invalid='true'] { border-color: var(--color-error); }
+
+  .consent { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; margin-top: 4px; }
+  .consent label { font-weight: 400; color: var(--color-text-2); line-height: 1.5; padding-top: 1px; }
+  .consent a { color: var(--color-accent); text-underline-offset: 3px; }
+  input[type='checkbox'] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 1.5px solid var(--color-text-3);
+    border-radius: 6px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    position: relative;
+  }
+  /* zone cliquable élargie à 44 px */
+  input[type='checkbox']::before { content: ''; position: absolute; inset: -10px; }
+  input[type='checkbox']:checked { background: var(--color-accent); border-color: var(--color-accent); }
+  input[type='checkbox']:checked::after {
+    content: '';
+    width: 6px;
+    height: 11px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+  input[type='checkbox'][aria-invalid='true'] { border-color: var(--color-error); }
+  .req { color: var(--color-accent); }
+
+  .error { font-size: 14px; color: var(--color-error); font-weight: 500; }
+  .error:empty { display: none; }
+  .error:not(:empty)::before { content: '⚠ '; }
+
+  .submit { margin-top: 8px; width: 100%; }
+  .spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .submit[aria-busy='true'] .spinner { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .note { margin-top: 4px; }
+
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .success { display: grid; gap: 12px; color: var(--color-success); align-content: center; height: 100%; }
+  .success[hidden] { display: none; }
+  .success:focus { outline: none; }
+  .success-title { font-family: var(--font-serif); font-weight: 300; font-size: 32px; line-height: 1.15; color: var(--color-text); }
+
+  @media (max-width: 1024px) {
+    .panel { grid-template-columns: 1fr; gap: 40px; padding: 56px; }
+  }
+  @media (max-width: 640px) {
+    .panel { padding: 32px 20px; gap: 28px; }
+    .success-title { font-size: 26px; }
+  }
+</style>
+
+<script>
+  import { initWaitlist } from '../scripts/waitlist';
+  document.querySelectorAll<HTMLFormElement>('[data-waitlist]').forEach(initWaitlist);
+</script>

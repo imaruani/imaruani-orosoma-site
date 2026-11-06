@@ -1,0 +1,83 @@
+---
+import { fmt, paragraphs, type Vars } from '../lib/text';
+
+interface Props {
+  id: string;
+  items: { title: string; text: string }[];
+  vars: Vars;
+  /** « single-open » : un point toujours ouvert. « collapsible » : tout peut être fermé. */
+  mode: 'single-open' | 'collapsible';
+  /** Index ouvert au chargement (-1 : aucun). */
+  openIndex?: number;
+}
+
+const { id, items, vars, mode, openIndex = -1 } = Astro.props;
+---
+
+<div class="accordion" data-accordion={mode}>
+  {
+    items.map((item, i) => {
+      const open = i === openIndex;
+      return (
+        <div class="accordion-item">
+          <h3>
+            <button
+              type="button"
+              class="accordion-trigger"
+              id={`${id}-btn-${i}`}
+              aria-expanded={open ? 'true' : 'false'}
+              aria-controls={`${id}-panel-${i}`}
+            >
+              <span class="accordion-label" set:html={fmt(item.title, vars)} />
+              <span class="accordion-icon" aria-hidden="true" />
+            </button>
+          </h3>
+          <div
+            class="accordion-panel"
+            id={`${id}-panel-${i}`}
+            role="region"
+            aria-labelledby={`${id}-btn-${i}`}
+            data-closed={open ? undefined : ''}
+          >
+            <div>
+              <div class="accordion-panel-inner">
+                {paragraphs(item.text).map((p) => <p set:html={fmt(p, vars)} />)}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    })
+  }
+</div>
+
+<script>
+  // Accordéons accessibles : un seul point ouvert à la fois.
+  // Le contenu fermé reste dans le DOM (indexable) ; visibility:hidden le retire
+  // du parcours clavier et des lecteurs d'écran.
+  document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((root) => {
+    const mode = root.dataset.accordion;
+    const triggers = Array.from(root.querySelectorAll<HTMLButtonElement>('.accordion-trigger'));
+    const panelOf = (btn: HTMLButtonElement) => document.getElementById(btn.getAttribute('aria-controls')!)!;
+
+    const setOpen = (btn: HTMLButtonElement, open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      const panel = panelOf(btn);
+      if (open) panel.removeAttribute('data-closed');
+      else panel.setAttribute('data-closed', '');
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        if (isOpen) {
+          if (mode === 'single-open') return; // un point reste toujours ouvert
+          setOpen(btn, false);
+          return;
+        }
+        triggers.forEach((other) => other !== btn && setOpen(other, false));
+        setOpen(btn, true);
+      });
+    });
+  });
+</script>

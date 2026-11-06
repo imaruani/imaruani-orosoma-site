@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Accordion from './Accordion.astro';
+import { fmt, type Vars } from '../lib/text';
+
+interface Props { data: CollectionEntry<'home'>['data']['faq']; contactHref: string; vars: Vars }
+const { data, contactHref, vars } = Astro.props;
+const items = data.items.map((i) => ({ title: i.question, text: i.answer }));
+---
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container grid">
+    <div class="head" data-reveal>
+      <p class="eyebrow">{data.eyebrow}</p>
+      <h2 id="faq-title" set:html={fmt(data.title, vars)} />
+      <p class="contact muted">
+        {data.contactText}{' '}
+        <a href={contactHref}>{data.contactLabel}</a>
+      </p>
+    </div>
+    <div data-reveal>
+      <Accordion id="faq" items={items} vars={vars} mode="collapsible" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 64px; align-items: start; }
+  .contact { margin-top: 24px; }
+  .contact a {
+    display: inline-block;
+    padding-block: 10px;
+    color: var(--color-accent);
+    font-weight: 500;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; gap: 32px; } }
+</style>

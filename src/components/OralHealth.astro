@@ -1,0 +1,92 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Accordion from './Accordion.astro';
+import { fmt, paragraphs, type Vars } from '../lib/text';
+
+interface Props { data: CollectionEntry<'home'>['data']['oralHealth']; vars: Vars }
+const { data, vars } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="section oral" id="sante-orale" aria-labelledby="oral-title">
+  <div class="container">
+    <div class="two-col">
+      <div data-reveal>
+        <h2 id="oral-title" set:html={fmt(data.title, vars)} />
+        <div class="intro lead">
+          {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
+        </div>
+      </div>
+      <div class="dyk card" data-reveal>
+        <p class="dyk-title" id="dyk-title">{data.didYouKnowTitle}</p>
+        <Accordion id="dyk" items={data.didYouKnow} vars={vars} mode="single-open" openIndex={0} />
+      </div>
+    </div>
+
+    {
+      data.why.length > 0 && (
+        <div class="why" data-reveal>
+          <h3 class="why-title" set:html={fmt(data.whyTitle, vars)} />
+          <ol class="why-list">
+            {data.why.map((w, i) => (
+              <li>
+                <span class="num why-num" aria-hidden="true">{pad(i + 1)}</span>
+                <h4 set:html={fmt(w.title, vars)} />
+                <p class="muted" set:html={fmt(w.text, vars)} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .intro { margin-top: 28px; display: grid; gap: 16px; max-width: 32em; }
+  .dyk { padding: 32px 36px 16px; }
+  .dyk-title {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 32px;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  .dyk :global(.accordion) { border-top-color: rgb(185 38 120 / 0.18); }
+  .dyk :global(.accordion-item) { border-bottom-color: rgb(185 38 120 / 0.18); }
+  .dyk :global(.accordion-item:last-child) { border-bottom: 0; }
+
+  .why { margin-top: 112px; padding-top: 56px; border-top: 1px solid var(--color-line); }
+  .why-title { font-size: 40px; max-width: 18em; }
+  .why-list { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+  .why-num { display: block; font-size: 44px; line-height: 1; margin-bottom: 20px; }
+  .why-list h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: var(--fs-body);
+    letter-spacing: 0;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+  .why-list p { font-size: var(--fs-body-sm); }
+
+  @media (max-width: 1024px) {
+    .two-col { gap: 40px; }
+    .why-list { gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; }
+    .dyk { padding: 24px 20px 8px; }
+    .dyk-title { font-size: 28px; }
+    .why { margin-top: 64px; padding-top: 40px; }
+    .why-title { font-size: 30px; }
+    .why-list { grid-template-columns: 1fr; margin-top: 32px; gap: 32px; }
+    .why-num { font-size: 36px; margin-bottom: 12px; }
+  }
+</style>

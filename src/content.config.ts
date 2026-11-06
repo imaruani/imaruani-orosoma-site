@@ -1,0 +1,140 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/**
+ * Tout le contenu éditable du site vit dans src/content/.
+ * Les fichiers sont modifiés par l'équipe via Decap CMS (/admin) :
+ * voir public/admin/config.yml, qui doit rester aligné avec ces schémas.
+ *
+ * Convention : un texte entre crochets, par ex. « [DÉLAI] », est un
+ * emplacement en attente d'une donnée de l'équipe. Il est affiché tel quel,
+ * surligné, pour rester visible.
+ */
+
+const cta = z.object({ label: z.string(), href: z.string() });
+const stat = z.object({ value: z.string(), label: z.string() });
+const point = z.object({ title: z.string(), text: z.string() });
+
+// Les champs image facultatifs : Decap écrit « "" » quand l'image est retirée.
+const optionalImage = (image: any) => z.union([image(), z.literal('')]).optional();
+
+const settings = defineCollection({
+  loader: glob({ pattern: 'settings.json', base: './src/content/site' }),
+  schema: z.object({
+    brand: z.string(),
+    baseline: z.string(),
+    seoTitle: z.string(),
+    seoDescription: z.string(),
+    price: z.string(),
+    pilotDate: z.string(),
+    contactEmail: z.string(),
+    instagramUrl: z.string(),
+    linkedinUrl: z.string(),
+    disclaimer: z.string(),
+    nav: z.array(cta),
+    headerCta: cta,
+  }),
+});
+
+const home = defineCollection({
+  loader: glob({ pattern: 'home.json', base: './src/content/site' }),
+  schema: ({ image }) =>
+    z.object({
+      hero: z.object({
+        title: z.string(),
+        tagline: z.string(),
+        text: z.string(),
+        priceLabel: z.string(),
+        primaryCta: cta,
+        secondaryCta: cta,
+        carouselLabel: z.string(),
+        slides: z
+          .array(z.object({ label: z.string(), alt: z.string(), image: optionalImage(image) }))
+          .min(1),
+      }),
+      keyPoints: z.array(stat),
+      oralHealth: z.object({
+        title: z.string(),
+        intro: z.string(),
+        didYouKnowTitle: z.string(),
+        didYouKnow: z.array(point).min(1),
+        whyTitle: z.string(),
+        why: z.array(point),
+      }),
+      product: z.object({
+        eyebrow: z.string(),
+        name: z.string(),
+        subtitle: z.string(),
+        description: z.string(),
+        image: optionalImage(image),
+        imageAlt: z.string(),
+        imageLabel: z.string(),
+        priceLabel: z.string(),
+        cta,
+        pilotNote: z.string(),
+        highlights: z.array(stat),
+        includedTitle: z.string(),
+        included: z.array(z.string()),
+      }),
+      journey: z.object({
+        eyebrow: z.string(),
+        title: z.string(),
+        intro: z.string(),
+        steps: z.array(z.object({ title: z.string(), text: z.string(), time: z.string() })),
+        cta,
+        appScreen: z.object({ greeting: z.string(), scoreLabel: z.string(), scoreHint: z.string(), cards: z.array(z.string()) }),
+      }),
+      science: z.object({
+        eyebrow: z.string(),
+        title: z.string(),
+        intro: z.string(),
+        expert: z.object({
+          name: z.string(),
+          role: z.string(),
+          specialty: z.string(),
+          bio: z.string(),
+          photo: optionalImage(image),
+          photoAlt: z.string(),
+        }),
+        points: z.array(point),
+      }),
+      faq: z.object({
+        eyebrow: z.string(),
+        title: z.string(),
+        items: z.array(z.object({ question: z.string(), answer: z.string() })),
+        contactText: z.string(),
+        contactLabel: z.string(),
+      }),
+      waitlist: z.object({
+        eyebrow: z.string(),
+        title: z.string(),
+        text: z.string(),
+        emailLabel: z.string(),
+        emailPlaceholder: z.string(),
+        consentText: z.string(),
+        consentLinkLabel: z.string(),
+        submitLabel: z.string(),
+        sendingLabel: z.string(),
+        successTitle: z.string(),
+        successText: z.string(),
+        errorEmail: z.string(),
+        errorConsent: z.string(),
+        errorNetwork: z.string(),
+        errorRateLimit: z.string(),
+        note: z.string(),
+      }),
+    }),
+});
+
+const legal = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    updated: z.string(),
+    draft: z.boolean().default(true),
+  }),
+});
+
+export const collections = { settings, home, legal };

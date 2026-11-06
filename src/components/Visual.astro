@@ -1,0 +1,43 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image?: ImageMetadata | '';
+  alt: string;
+  /** Texte affiché dans l'emplacement tant que l'image n'est pas fournie. */
+  placeholder: string;
+  ratio?: string;
+  priority?: boolean;
+  sizes?: string;
+  class?: string;
+}
+
+const { image, alt, placeholder, ratio = '4 / 5', priority = false, sizes = '(max-width: 640px) 100vw, 50vw', class: className } = Astro.props;
+const widths = [480, 720, 960, 1280, 1600];
+---
+
+<div class:list={['visual', className]} style={`aspect-ratio: ${ratio}`}>
+  {
+    image ? (
+      <Picture
+        src={image}
+        alt={alt}
+        formats={['avif', 'webp']}
+        widths={[...new Set([...widths.filter((w) => w < image.width), Math.min(image.width, 1600)])]}
+        sizes={sizes}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding={priority ? 'sync' : 'async'}
+      />
+    ) : (
+      <div class="visual-placeholder" role="img" aria-label={alt}>
+        <span>
+          <span class="placeholder">[{placeholder}]</span>
+          <br />
+          <span aria-hidden="true">Visuel à fournir</span>
+        </span>
+      </div>
+    )
+  }
+</div>

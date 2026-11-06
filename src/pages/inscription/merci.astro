@@ -1,0 +1,9 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { loadSite } from '../../lib/text';
+const { home, settings } = await loadSite();
+---
+<PageLayout title={`Inscription · ${settings.brand}`} description="Inscription à la liste d'attente." heading={home.waitlist.successTitle} noindex>
+  <p>{home.waitlist.successText}</p>
+  <p><a href="/">Retour à l'accueil</a></p>
+</PageLayout>

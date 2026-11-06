@@ -1,0 +1,273 @@
+# Decap CMS : configuration de l'interface /admin
+# Doit rester alignée avec les schémas de src/content.config.ts.
+#
+# Connexion : backend GitHub, authentification via Netlify
+# (Netlify > Site configuration > Access & security > OAuth > Install provider « GitHub »).
+# Chaque éditeur a besoin d'un compte GitHub avec accès en écriture au dépôt.
+# En local : `npm run cms` dans un terminal, `npm run dev` dans un autre, puis http://localhost:4321/admin/
+backend:
+  name: github
+  repo: imaruani/sana.com
+  branch: main
+  commit_messages:
+    update: "Contenu : mise à jour de {{slug}}"
+    uploadMedia: "Média : ajout de {{path}}"
+    deleteMedia: "Média : suppression de {{path}}"
+
+local_backend: true
+locale: fr
+site_url: /
+display_url: /
+publish_mode: simple
+
+# Images optimisées automatiquement par Astro (AVIF/WebP, tailles adaptées).
+media_folder: src/assets/uploads
+public_folder: ../../assets/uploads
+
+collections:
+  # ------------------------------------------------------------------ Réglages
+  - name: reglages
+    label: Réglages du site
+    editor: { preview: false }
+    files:
+      - name: settings
+        label: Réglages généraux (prix, date du pilote, liens)
+        file: src/content/site/settings.json
+        fields:
+          - { name: brand, label: Nom de la marque, widget: string }
+          - { name: baseline, label: Baseline (pied de page), widget: string }
+          - { name: price, label: "Prix (ex. 200 €). Utilisable dans les textes avec {prix}", widget: string }
+          - { name: pilotDate, label: "Date du pilote (ex. février 2027). Utilisable avec {pilote}", widget: string }
+          - { name: contactEmail, label: E-mail de contact, widget: string }
+          - { name: instagramUrl, label: Lien Instagram, widget: string }
+          - { name: linkedinUrl, label: Lien LinkedIn, widget: string }
+          - { name: disclaimer, label: Mention de prévention (pied de page), widget: text }
+          - { name: seoTitle, label: "SEO : titre de la page d'accueil", widget: string }
+          - { name: seoDescription, label: "SEO : description de la page d'accueil", widget: text }
+          - name: nav
+            label: Liens du menu
+            widget: list
+            fields:
+              - { name: label, label: Libellé, widget: string }
+              - { name: href, label: "Destination (ex. #faq)", widget: string }
+          - name: headerCta
+            label: Bouton du header
+            widget: object
+            fields:
+              - { name: label, label: Libellé, widget: string }
+              - { name: href, label: Destination, widget: string }
+
+  # ------------------------------------------------------------------ Accueil
+  - name: accueil
+    label: Page d'accueil
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Contenu de la page d'accueil
+        file: src/content/site/home.json
+        fields:
+          - name: hero
+            label: "1. Hero"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Titre (H1), widget: string }
+              - { name: tagline, label: Accroche, widget: text }
+              - { name: text, label: Texte, widget: text }
+              - { name: priceLabel, label: Libellé sous le prix, widget: string }
+              - name: primaryCta
+                label: Bouton principal
+                widget: object
+                fields:
+                  - { name: label, label: Libellé, widget: string }
+                  - { name: href, label: Destination, widget: string }
+              - name: secondaryCta
+                label: Lien secondaire
+                widget: object
+                fields:
+                  - { name: label, label: Libellé, widget: string }
+                  - { name: href, label: Destination, widget: string }
+              - { name: carouselLabel, label: Nom du carrousel (accessibilité), widget: string }
+              - name: slides
+                label: Diapositives du carrousel
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: Étiquette, widget: string }
+                  - { name: alt, label: Texte alternatif de l'image, widget: string }
+                  - { name: image, label: Image, widget: image, required: false, choose_url: false }
+
+          - name: keyPoints
+            label: "2. Bandeau de 4 points clés"
+            widget: list
+            summary: "{{fields.value}}"
+            fields:
+              - { name: value, label: Chiffre ou titre, widget: string }
+              - { name: label, label: Libellé, widget: string }
+
+          - name: oralHealth
+            label: "3. Tout commence par la santé orale"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Titre, widget: string }
+              - { name: intro, label: Introduction, widget: text }
+              - { name: didYouKnowTitle, label: Titre de l'accordéon, widget: string }
+              - name: didYouKnow
+                label: Points « Le saviez-vous ? »
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Titre, widget: string }
+                  - { name: text, label: Texte, widget: text }
+              - { name: whyTitle, label: Titre « Pourquoi analyser », widget: string }
+              - name: why
+                label: Points « Pourquoi analyser »
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Titre, widget: string }
+                  - { name: text, label: Texte, widget: text }
+
+          - name: product
+            label: "4. Fiche produit"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: name, label: Nom du test, widget: string }
+              - { name: subtitle, label: Sous-titre, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: image, label: Photo produit, widget: image, required: false, choose_url: false }
+              - { name: imageAlt, label: Texte alternatif de la photo, widget: string }
+              - { name: imageLabel, label: Libellé de l'emplacement photo, widget: string }
+              - { name: priceLabel, label: Libellé sous le prix, widget: string }
+              - name: cta
+                label: Bouton
+                widget: object
+                fields:
+                  - { name: label, label: Libellé, widget: string }
+                  - { name: href, label: Destination, widget: string }
+              - { name: pilotNote, label: Mention du pilote, widget: text }
+              - name: highlights
+                label: Bandeau de 4 repères
+                widget: list
+                summary: "{{fields.value}}"
+                fields:
+                  - { name: value, label: Chiffre ou titre, widget: string }
+                  - { name: label, label: Libellé, widget: string }
+              - { name: includedTitle, label: Titre « Ce qui est inclus », widget: string }
+              - { name: included, label: Éléments inclus, widget: list, field: { name: item, label: Élément, widget: string } }
+
+          - name: journey
+            label: "5. Votre parcours"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: title, label: Titre, widget: string }
+              - { name: intro, label: Introduction, widget: text }
+              - name: steps
+                label: Étapes
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Titre, widget: string }
+                  - { name: text, label: Texte, widget: text }
+                  - { name: time, label: Repère de temps, widget: string }
+              - name: cta
+                label: Bouton
+                widget: object
+                fields:
+                  - { name: label, label: Libellé, widget: string }
+                  - { name: href, label: Destination, widget: string }
+              - name: appScreen
+                label: Écran du téléphone
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: greeting, label: Salutation, widget: string }
+                  - { name: scoreLabel, label: Libellé du score, widget: string }
+                  - { name: scoreHint, label: Précision sous le score, widget: string }
+                  - { name: cards, label: Cartes, widget: list, field: { name: card, label: Carte, widget: string } }
+
+          - name: science
+            label: "6. Notre science"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: title, label: Titre, widget: string }
+              - { name: intro, label: Introduction, widget: text }
+              - name: expert
+                label: Carte de l'expert
+                widget: object
+                fields:
+                  - { name: name, label: Nom, widget: string }
+                  - { name: role, label: Rôle, widget: string }
+                  - { name: specialty, label: Spécialité, widget: string }
+                  - { name: bio, label: Bio, widget: text }
+                  - { name: photo, label: Photo, widget: image, required: false, choose_url: false }
+                  - { name: photoAlt, label: Texte alternatif de la photo, widget: string }
+              - name: points
+                label: Points numérotés
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Titre, widget: string }
+                  - { name: text, label: Texte, widget: text }
+
+          - name: faq
+            label: "7. FAQ"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: title, label: Titre, widget: string }
+              - name: items
+                label: Questions
+                widget: list
+                summary: "{{fields.question}}"
+                fields:
+                  - { name: question, label: Question, widget: string }
+                  - { name: answer, label: Réponse, widget: text }
+              - { name: contactText, label: Texte avant le lien de contact, widget: string }
+              - { name: contactLabel, label: Libellé du lien de contact, widget: string }
+
+          - name: waitlist
+            label: "8. Liste d'attente"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: title, label: Titre, widget: string }
+              - { name: text, label: Texte, widget: text }
+              - { name: emailLabel, label: Libellé du champ e-mail, widget: string }
+              - { name: emailPlaceholder, label: Exemple dans le champ, widget: string }
+              - { name: consentText, label: Texte de consentement, widget: text }
+              - { name: consentLinkLabel, label: Libellé du lien vers la politique, widget: string }
+              - { name: submitLabel, label: Bouton d'envoi, widget: string }
+              - { name: sendingLabel, label: Bouton pendant l'envoi, widget: string }
+              - { name: successTitle, label: Message de succès, widget: string }
+              - { name: successText, label: Précision après succès, widget: text }
+              - { name: errorEmail, label: "Erreur : e-mail invalide", widget: string }
+              - { name: errorConsent, label: "Erreur : consentement manquant", widget: string }
+              - { name: errorNetwork, label: "Erreur : réseau", widget: string }
+              - { name: errorRateLimit, label: "Erreur : trop de tentatives", widget: string }
+              - { name: note, label: Mention sous le formulaire, widget: text }
+
+  # ------------------------------------------------------------------ Pages légales
+  - name: legal
+    label: Pages légales
+    folder: src/content/legal
+    extension: md
+    format: frontmatter
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - { name: description, label: Description (SEO), widget: string }
+      - { name: updated, label: Date de mise à jour, widget: string }
+      - { name: draft, label: "Contenu provisoire (affiche l'avertissement)", widget: boolean, default: true }
+      - { name: body, label: Texte, widget: markdown }

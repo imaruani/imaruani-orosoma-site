@@ -1,0 +1,76 @@
+---
+import { loadSite } from '../lib/text';
+
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const { settings } = await loadSite();
+const link = (href: string) => (home || !href.startsWith('#') ? href : `/${href}`);
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="logo" href={home ? '#contenu' : '/'} aria-label={`${settings.brand}, accueil`}>{settings.brand}</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        {settings.nav.map((item) => <li><a href={link(item.href)}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn-primary header-cta" href={link(settings.headerCta.href)}>{settings.headerCta.label}</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 0.92);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    min-height: var(--header-h);
+  }
+  .logo {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    color: var(--color-text);
+    white-space: nowrap;
+    padding-block: 8px;
+  }
+  .nav { margin-left: auto; }
+  .nav ul { display: flex; gap: 28px; }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-2);
+    text-decoration: none;
+    transition: color var(--duration) var(--ease);
+  }
+  .nav a:hover { color: var(--color-accent); }
+  .header-cta { min-height: 44px; padding: 10px 18px; font-size: 15px; white-space: nowrap; }
+
+  @media (max-width: 900px) {
+    .nav { display: none; }
+    .header-cta { margin-left: auto; }
+  }
+  @media (max-width: 640px) {
+    .bar { gap: 12px; }
+    .logo { font-size: 22px; }
+    .header-cta { padding: 10px 14px; font-size: 14px; }
+  }
+  @media (max-width: 359px) {
+    .logo { font-size: 19px; }
+    .header-cta { padding: 10px 10px; font-size: 13px; }
+  }
+</style>

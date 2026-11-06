@@ -1,0 +1,191 @@
+# Mira Health : site pilote
+
+Site de pré-lancement de Mira Health. Son objectif est de collecter des inscriptions à la liste d'attente du pilote (février 2027).
+
+- **Framework** : [Astro](https://astro.build) 7, site 100 % statique. Le JavaScript côté client se limite au carrousel, aux accordéons, au formulaire et aux apparitions au scroll.
+- **Contenu** : fichiers JSON et Markdown dans `src/content/` (Content Collections d'Astro), éditables via **Decap CMS** sur `/admin`.
+- **Hébergement** : Netlify, avec déploiement continu depuis GitHub.
+- **Liste d'attente** : Brevo, via une Netlify Function avec double opt-in. La clé API reste côté serveur.
+
+---
+
+## 1. Installation et lancement en local
+
+Prérequis : Node.js 22 ou plus récent.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Le site est alors servi sur http://localhost:4321.
+
+Autres commandes :
+
+| Commande | Effet |
+|---|---|
+| `npm run build` | Génère le site dans `dist/` |
+| `npm run preview` | Sert la version générée |
+| `npm run check` | Vérifie les types et les composants |
+| `npm run cms` | Lance le serveur local de Decap CMS (voir §4) |
+| `node scripts/og-image.mjs` | Régénère l'image de partage `public/og-image.png` |
+
+Pour tester le formulaire en local avec la vraie fonction, utiliser la CLI Netlify (`npx netlify dev`) avec les variables d'environnement du §3.
+
+---
+
+## 2. Déploiement sur Netlify
+
+1. Sur Netlify : **Add new site > Import an existing project**, puis choisir le dépôt GitHub.
+2. Les réglages sont lus dans `netlify.toml` : commande `npm run build`, dossier `dist`, fonctions dans `netlify/functions`.
+3. Ajouter les variables d'environnement du §3 (**Site configuration > Environment variables**).
+4. Chaque push sur `main` déclenche un déploiement. Chaque pull request génère une prévisualisation.
+
+L'URL du site (pour le sitemap, les balises canoniques et Open Graph) est fournie automatiquement par Netlify (variable `URL`). Pour la forcer, définir `SITE_URL`.
+
+---
+
+## 3. Liste d'attente (Brevo)
+
+### Configuration dans Brevo
+
+1. **Contacts > Listes** : créer une liste « Liste d'attente pilote » et noter son identifiant numérique.
+2. **Campagnes > Modèles** : créer un modèle d'e-mail de confirmation contenant le lien `{{ doubleoptin }}` et noter son identifiant.
+3. **Paramètres > SMTP & API > Clés API** : créer une clé.
+
+### Variables d'environnement (Netlify)
+
+| Variable | Exemple | Rôle |
+|---|---|---|
+| `BREVO_API_KEY` | `xkeysib-…` | Clé API (secrète) |
+| `BREVO_LIST_ID` | `3` | Liste qui reçoit les inscrits confirmés |
+| `BREVO_DOI_TEMPLATE_ID` | `7` | Modèle de l'e-mail de double opt-in |
+| `BREVO_REDIRECT_URL` | `https://mira-health.fr/inscription-confirmee/` | Page affichée après le clic de confirmation (facultatif) |
+
+Voir `.env.example`. Ne jamais commiter de vraie clé.
+
+### Fonctionnement
+
+- Le formulaire (`src/components/Waitlist.astro`, `src/scripts/waitlist.ts`) envoie l'e-mail à `/api/waitlist`.
+- La fonction `netlify/functions/waitlist.mts` vérifie la saisie et le consentement, puis appelle `POST /v3/contacts/doubleOptinConfirmation` de Brevo. Brevo envoie l'e-mail de confirmation, et le contact rejoint la liste après le clic.
+- **Anti-spam** : champ piège invisible (`website`), contrôle de l'origine, limitation de fréquence par IP (règle Netlify de 5 requêtes par minute, plus un garde-fou en mémoire).
+- **États gérés** : erreur de saisie, envoi en cours, succès (« Merci, votre inscription est confirmée. »), erreur réseau, trop de tentatives. Sans JavaScript, le formulaire fonctionne aussi : il redirige vers `/inscription/merci/` ou `/inscription/erreur/`.
+- Une adresse déjà inscrite reçoit la même réponse de succès, pour ne pas révéler qui est inscrit.
+- Seule l'adresse e-mail est collectée. Aucune donnée de santé.
+
+**Solution de repli** : si Brevo n'est pas prêt, la fonction répond `503 not_configured` et le visiteur voit le message d'erreur réseau. Pour passer à Netlify Forms, ajouter `data-netlify="true"` et `netlify-honeypot="website"` sur le `<form>`, retirer `action="/api/waitlist"`, et adapter `fetch` dans `waitlist.ts` pour envoyer `form-name` en `application/x-www-form-urlencoded` vers `/`.
+
+---
+
+## 4. Contenu et CMS (`/admin`)
+
+### Où est le contenu
+
+| Fichier | Contenu |
+|---|---|
+| `src/content/site/settings.json` | Prix, date du pilote, e-mail de contact, réseaux sociaux, menu, SEO, mention de prévention |
+| `src/content/site/home.json` | Tous les textes de la page d'accueil, section par section : carrousel, « Le saviez-vous ? », « Pourquoi analyser », fiche produit, parcours, science, FAQ, formulaire |
+| `src/content/legal/*.md` | Mentions légales, politique de confidentialité, politique de cookies |
+| `src/assets/uploads/` | Images envoyées depuis le CMS, optimisées automatiquement en AVIF et WebP |
+
+Les schémas (`src/content.config.ts`) valident le contenu à chaque build. Une faute de structure fait échouer le déploiement au lieu de casser le site en ligne.
+
+### Conventions d'écriture
+
+- **Emplacements à compléter** : un texte entre crochets, par exemple `[DÉLAI]` ou `[NOM DU LABORATOIRE]`, s'affiche **surligné en jaune** sur le site. Il reste visible tant que l'équipe n'a pas fourni la donnée. Supprimer les crochets une fois la donnée connue.
+- **Variables** : `{prix}` et `{pilote}` dans n'importe quel texte sont remplacés par le prix et la date du pilote définis dans les réglages. Il suffit donc de les modifier une fois.
+- **Paragraphes** : dans les champs longs, une ligne vide sépare deux paragraphes.
+- **Images absentes** : sans image, un bloc rose « Visuel à fournir » s'affiche à la place.
+
+### Accès au CMS en production
+
+Le CMS utilise le backend GitHub, avec authentification via Netlify :
+
+1. Sur GitHub : **Settings > Developer settings > OAuth Apps > New OAuth App**, avec comme callback `https://api.netlify.com/auth/done`.
+2. Sur Netlify : **Site configuration > Access & security > OAuth > Install provider**, choisir GitHub, puis coller le Client ID et le Client Secret.
+3. Chaque éditeur a besoin d'un compte GitHub avec accès en écriture au dépôt. Il se connecte sur `https://VOTRE-DOMAINE/admin/`.
+
+Chaque enregistrement crée un commit sur `main`, ce qui redéploie le site en une à deux minutes.
+
+> Si la branche de production n'est pas `main`, modifier `backend.branch` dans `public/admin/config.yml`.
+> Alternative sans compte GitHub : Netlify Identity avec Git Gateway (`backend: name: git-gateway`), à condition que le service soit disponible sur le compte Netlify.
+
+### CMS en local
+
+Lancer chaque commande dans son propre terminal :
+
+```bash
+npm run cms
+```
+
+```bash
+npm run dev
+```
+
+Ouvrir ensuite http://localhost:4321/admin/ et cliquer sur « Se connecter ». Les modifications sont écrites directement dans les fichiers locaux.
+
+**Important** : `public/admin/config.yml` doit rester aligné avec `src/content.config.ts`. Si vous ajoutez un champ dans le schéma, ajoutez-le aussi dans le CMS.
+
+---
+
+## 5. Architecture
+
+```
+src/
+  content.config.ts      schémas du contenu
+  content/               contenu éditable (JSON, Markdown)
+  styles/global.css      design system : tokens de couleurs, typo, boutons, accordéons
+  layouts/               BaseLayout (head, SEO, header, footer), PageLayout (pages de texte)
+  components/            une section = un composant (Hero, OralHealth, Product, Journey, Science, Faq, Waitlist…)
+  scripts/               JS léger : carrousel, formulaire, apparitions au scroll
+  lib/text.ts            chargement du contenu, variables, surlignage des emplacements
+  pages/                 accueil, pages légales, confirmations, 404, robots.txt
+netlify/functions/       fonction d'inscription Brevo
+public/admin/            Decap CMS
+```
+
+**Design system** : toutes les couleurs, tailles et espacements sont des variables CSS définies une seule fois dans `src/styles/global.css`. Breakpoints : mobile jusqu'à 640 px, tablette jusqu'à 1024 px.
+
+**Accessibilité** :
+- carrousel avec `aria-roledescription="carrousel"`, pause au survol, au focus et via un bouton, sans défilement automatique si l'utilisateur demande moins d'animations ;
+- accordéons avec `button`, `aria-expanded` et `aria-controls` ;
+- erreurs du formulaire annoncées avec `role="alert"` ;
+- focus visible partout, zones cliquables d'au moins 44 px, lien d'évitement.
+
+**SEO** :
+- un seul H1 ;
+- balises title et description par page, Open Graph et image de partage ;
+- `sitemap-index.xml` et `robots.txt` ;
+- données structurées Organization et FAQPage ;
+- contenu des accordéons présent dans le HTML.
+
+**Performance** :
+- polices auto-hébergées (`@fontsource`) avec préchargement et `font-display: swap` ;
+- images en AVIF et WebP, en plusieurs tailles, chargées en différé, sauf la première diapositive du hero, chargée en priorité.
+
+---
+
+## 6. État et points à compléter
+
+### Vérifié
+
+- Build et `astro check` sans erreur.
+- Aucune erreur console. Aucun défilement horizontal à 1440 px ni à 390 px.
+- Lighthouse mobile sur l'accueil et les pages légales : 100 en performance, accessibilité, bonnes pratiques et SEO. Mesure faite sans les vraies photos, à refaire une fois les images en place.
+- Interactions : défilement du carrousel toutes les 4,5 s, pause au survol, aucun défilement si moins d'animations demandées, accordéons et états du formulaire.
+- Fonction Brevo testée avec une API simulée : succès, e-mail invalide, consentement manquant, champ piège, origine étrangère, doublon, erreur Brevo, limitation de fréquence, envoi sans JavaScript.
+- CMS local : modification d'un texte enregistrée dans `home.json`. Format des chemins d'images validé par le build.
+
+### À faire par l'équipe
+
+- [ ] **Reprendre les textes de la maquette `index.html`**. Elle n'était pas jointe au dépôt lors de l'intégration. Les textes connus du cahier des charges sont en place, avec les corrections demandées (« Plus de 500 bactéries », « Sans engagement », « Résultats et recommandations », « Plus de 500 bactéries analysées en détail »). Les autres sont des emplacements surlignés. Les formulations dérivées du cahier des charges (points clés, FAQ, étapes) sont à aligner sur la maquette.
+- [ ] Allégations santé (« Le saviez-vous ? ») à faire valider par le comité scientifique.
+- [ ] Fournir les données : nom du test, `[DÉLAI]`, `[NOM DU LABORATOIRE]`, `[certification HDS à confirmer]`, rôle, spécialité et bio du Dr Demoulin, e-mail de contact, liens Instagram et LinkedIn.
+- [ ] Fournir les photos : 4 visuels du carrousel, photo produit, portrait du Dr Demoulin.
+- [ ] Faire valider les pages légales par un juriste, puis passer `draft` à `false` (le bandeau « Contenu provisoire » disparaît).
+- [ ] Brevo : créer la liste et le modèle de double opt-in, renseigner les variables Netlify, puis tester une inscription réelle.
+- [ ] Netlify : configurer le fournisseur OAuth GitHub pour `/admin`.
+- [ ] Tests manuels sur Safari iOS, Chrome et Firefox après déploiement.

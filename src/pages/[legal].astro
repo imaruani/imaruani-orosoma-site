@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import { loadSite } from '../lib/text';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('legal');
+  return pages.map((page) => ({ params: { legal: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { settings } = await loadSite();
+const { Content } = await render(page);
+---
+
+<PageLayout
+  title={`${page.data.title} · ${settings.brand}`}
+  description={page.data.description}
+  heading={page.data.title}
+  updated={page.data.updated}
+>
+  {
+    page.data.draft && (
+      <blockquote>
+        <p>
+          <strong>Contenu provisoire à faire valider.</strong> Ce texte est un modèle de travail : il doit être
+          relu et complété par un juriste avant la mise en ligne publique.
+        </p>
+      </blockquote>
+    )
+  }
+  <Content />
+</PageLayout>

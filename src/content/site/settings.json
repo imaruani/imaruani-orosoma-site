@@ -1,0 +1,19 @@
+{
+  "brand": "Mira Health",
+  "baseline": "La santé bucco-dentaire préventive.",
+  "seoTitle": "Mira Health · Le test salivaire de santé bucco-dentaire",
+  "seoDescription": "Un test salivaire à faire chez soi, analysé par un laboratoire partenaire : un score de risque de 0 à 100 et des recommandations validées par des chirurgiens-dentistes. Rejoignez la liste d'attente du pilote.",
+  "price": "200 €",
+  "pilotDate": "février 2027",
+  "contactEmail": "[adresse e-mail de contact]",
+  "instagramUrl": "#",
+  "linkedinUrl": "#",
+  "disclaimer": "Ce test est un outil de prévention et ne constitue pas un diagnostic médical.",
+  "nav": [
+    { "label": "Le test", "href": "#offres" },
+    { "label": "Comment ça marche", "href": "#parcours" },
+    { "label": "Notre science", "href": "#science" },
+    { "label": "FAQ", "href": "#faq" }
+  ],
+  "headerCta": { "label": "Rejoindre la liste d'attente", "href": "#liste" }
+}
