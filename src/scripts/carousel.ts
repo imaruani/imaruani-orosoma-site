@@ -5,7 +5,25 @@
  * - aucun défilement automatique si « réduire les animations » est activé ;
  * - flèches gauche/droite quand le focus est sur les indicateurs.
  */
+/** Ajuste l'échelle des maquettes de téléphone à la place disponible dans chaque diapositive. */
+function fitPhones(root: HTMLElement) {
+  const boxes = root.querySelectorAll<HTMLElement>('.visual-mockup');
+  const fit = () =>
+    boxes.forEach((box) => {
+      const phone = box.querySelector<HTMLElement>('.phone');
+      if (!phone) return;
+      const cs = getComputedStyle(box);
+      const w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const scale = Math.min(1, w / 270, h / 570);
+      if (scale > 0) phone.style.setProperty('--phone-scale', scale.toFixed(3));
+    });
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root);
+}
+
 export function initCarousel(root: HTMLElement) {
+  fitPhones(root);
   const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
   const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dot]'));
   const label = root.querySelector<HTMLElement>('[data-slide-label]');

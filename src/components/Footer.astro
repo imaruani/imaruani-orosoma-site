@@ -41,8 +41,7 @@ const year = new Date().getFullYear();
     </div>
     <hr class="rule" />
     <div class="bottom">
-      <p class="disclaimer">{settings.disclaimer}</p>
-      <p class="caption">© {year} {settings.brand}</p>
+      <p class="disclaimer">{settings.copyright || `© ${year} ${settings.brand}.`} {settings.disclaimer}</p>
     </div>
   </div>
 </footer>
@@ -63,7 +62,7 @@ const year = new Date().getFullYear();
   }
   .links a:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 4px; }
   .bottom { display: flex; justify-content: space-between; gap: 24px; padding-top: 24px; flex-wrap: wrap; }
-  .disclaimer { font-size: var(--fs-caption); color: var(--color-text-2); max-width: 60ch; }
+  .disclaimer { font-size: var(--fs-caption); color: var(--color-text-2); }
   @media (max-width: 640px) {
     .site-footer { padding-block: 48px 32px; }
     .top { flex-direction: column; gap: 24px; padding-bottom: 32px; }

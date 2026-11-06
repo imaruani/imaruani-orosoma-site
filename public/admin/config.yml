@@ -38,9 +38,11 @@ collections:
           - { name: baseline, label: Baseline (pied de page), widget: string }
           - { name: price, label: "Prix (ex. 200 €). Utilisable dans les textes avec {prix}", widget: string }
           - { name: pilotDate, label: "Date du pilote (ex. février 2027). Utilisable avec {pilote}", widget: string }
+          - { name: resultsDelay, label: "Délai des résultats (ex. 10 jours). Utilisable avec {delai}", widget: string }
           - { name: contactEmail, label: E-mail de contact, widget: string }
           - { name: instagramUrl, label: Lien Instagram, widget: string }
           - { name: linkedinUrl, label: Lien LinkedIn, widget: string }
+          - { name: copyright, label: "Copyright (ex. © 2027 Mira Health.)", widget: string, required: false }
           - { name: disclaimer, label: Mention de prévention (pied de page), widget: text }
           - { name: seoTitle, label: "SEO : titre de la page d'accueil", widget: string }
           - { name: seoDescription, label: "SEO : description de la page d'accueil", widget: text }
@@ -74,7 +76,7 @@ collections:
               - { name: title, label: Titre (H1), widget: string }
               - { name: tagline, label: Accroche, widget: text }
               - { name: text, label: Texte, widget: text }
-              - { name: priceLabel, label: Libellé sous le prix, widget: string }
+              - { name: priceLabel, label: Libellé à côté du prix (facultatif), widget: string, required: false }
               - name: primaryCta
                 label: Bouton principal
                 widget: object
@@ -95,7 +97,33 @@ collections:
                 fields:
                   - { name: label, label: Étiquette, widget: string }
                   - { name: alt, label: Texte alternatif de l'image, widget: string }
-                  - { name: image, label: Image, widget: image, required: false, choose_url: false }
+                  - { name: image, label: "Photo (remplace la maquette dès qu'elle est fournie)", widget: image, required: false, choose_url: false }
+                  - name: mockup
+                    label: Visuel affiché sans photo
+                    widget: select
+                    default: photo
+                    options:
+                      - { label: "Emplacement photo", value: photo }
+                      - { label: "Boîte du kit", value: kit }
+                      - { label: "Écran de l'application", value: app }
+                  - { name: photoNote, label: Description de la photo attendue, widget: string, required: false }
+                  - { name: kitLines, label: "Boîte du kit : lignes de texte", widget: list, required: false, field: { name: line, label: Ligne, widget: string } }
+                  - name: app
+                    label: "Écran de l'application"
+                    widget: object
+                    required: false
+                    collapsed: true
+                    fields:
+                      - { name: title, label: Titre, widget: string }
+                      - { name: status, label: Texte dans la jauge, widget: string }
+                      - { name: hint, label: Précision sous la jauge, widget: string }
+                      - name: indicators
+                        label: Indicateurs
+                        widget: list
+                        fields:
+                          - { name: name, label: Indicateur, widget: string }
+                          - { name: level, label: Niveau, widget: string }
+                      - { name: cta, label: Bouton, widget: string }
 
           - name: keyPoints
             label: "2. Bandeau de 4 points clés"
@@ -134,14 +162,14 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: eyebrow, label: Surtitre (facultatif), widget: string, required: false }
               - { name: name, label: Nom du test, widget: string }
               - { name: subtitle, label: Sous-titre, widget: string }
               - { name: description, label: Description, widget: text }
               - { name: image, label: Photo produit, widget: image, required: false, choose_url: false }
               - { name: imageAlt, label: Texte alternatif de la photo, widget: string }
               - { name: imageLabel, label: Libellé de l'emplacement photo, widget: string }
-              - { name: priceLabel, label: Libellé sous le prix, widget: string }
+              - { name: priceLabel, label: Libellé à côté du prix (facultatif), widget: string, required: false }
               - name: cta
                 label: Bouton
                 widget: object
@@ -164,17 +192,17 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: eyebrow, label: Surtitre (facultatif), widget: string, required: false }
               - { name: title, label: Titre, widget: string }
-              - { name: intro, label: Introduction, widget: text }
+              - { name: intro, label: Introduction (facultative), widget: text, required: false }
               - name: steps
                 label: Étapes
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
+                  - { name: time, label: "Repère de temps (ex. Jour 1)", widget: string }
                   - { name: title, label: Titre, widget: string }
                   - { name: text, label: Texte, widget: text }
-                  - { name: time, label: Repère de temps, widget: string }
               - name: cta
                 label: Bouton
                 widget: object
@@ -186,26 +214,32 @@ collections:
                 widget: object
                 collapsed: true
                 fields:
-                  - { name: greeting, label: Salutation, widget: string }
-                  - { name: scoreLabel, label: Libellé du score, widget: string }
-                  - { name: scoreHint, label: Précision sous le score, widget: string }
-                  - { name: cards, label: Cartes, widget: list, field: { name: card, label: Carte, widget: string } }
+                  - { name: title, label: Titre, widget: string }
+                  - { name: status, label: Statut, widget: string }
+                  - name: rows
+                    label: Étapes de suivi
+                    widget: list
+                    fields:
+                      - { name: label, label: Étape, widget: string }
+                      - { name: state, label: État, widget: string }
+                      - { name: done, label: Terminée, widget: boolean, default: false }
+                  - { name: note, label: Message en bas de l'écran, widget: string, required: false }
 
           - name: science
             label: "6. Notre science"
             widget: object
             collapsed: true
             fields:
-              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: eyebrow, label: Surtitre (facultatif), widget: string, required: false }
               - { name: title, label: Titre, widget: string }
               - { name: intro, label: Introduction, widget: text }
               - name: expert
                 label: Carte de l'expert
                 widget: object
                 fields:
+                  - { name: role, label: "Surtitre (ex. Comité scientifique)", widget: string, required: false }
                   - { name: name, label: Nom, widget: string }
-                  - { name: role, label: Rôle, widget: string }
-                  - { name: specialty, label: Spécialité, widget: string }
+                  - { name: specialty, label: "Spécialité et lieu d'exercice", widget: string }
                   - { name: bio, label: Bio, widget: text }
                   - { name: photo, label: Photo, widget: image, required: false, choose_url: false }
                   - { name: photoAlt, label: Texte alternatif de la photo, widget: string }
@@ -222,7 +256,7 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: eyebrow, label: Surtitre (facultatif), widget: string, required: false }
               - { name: title, label: Titre, widget: string }
               - name: items
                 label: Questions
@@ -239,7 +273,7 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: eyebrow, label: Surtitre (facultatif), widget: string, required: false }
               - { name: title, label: Titre, widget: string }
               - { name: text, label: Texte, widget: text }
               - { name: emailLabel, label: Libellé du champ e-mail, widget: string }
@@ -254,7 +288,7 @@ collections:
               - { name: errorConsent, label: "Erreur : consentement manquant", widget: string }
               - { name: errorNetwork, label: "Erreur : réseau", widget: string }
               - { name: errorRateLimit, label: "Erreur : trop de tentatives", widget: string }
-              - { name: note, label: Mention sous le formulaire, widget: text }
+              - { name: note, label: Mention sous le formulaire (facultative), widget: text, required: false }
 
   # ------------------------------------------------------------------ Pages légales
   - name: legal

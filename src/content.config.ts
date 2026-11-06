@@ -28,9 +28,11 @@ const settings = defineCollection({
     seoDescription: z.string(),
     price: z.string(),
     pilotDate: z.string(),
+    resultsDelay: z.string(),
     contactEmail: z.string(),
     instagramUrl: z.string(),
     linkedinUrl: z.string(),
+    copyright: z.string().default(''),
     disclaimer: z.string(),
     nav: z.array(cta),
     headerCta: cta,
@@ -45,12 +47,31 @@ const home = defineCollection({
         title: z.string(),
         tagline: z.string(),
         text: z.string(),
-        priceLabel: z.string(),
+        priceLabel: z.string().default(''),
         primaryCta: cta,
         secondaryCta: cta,
         carouselLabel: z.string(),
         slides: z
-          .array(z.object({ label: z.string(), alt: z.string(), image: optionalImage(image) }))
+          .array(
+            z.object({
+              label: z.string(),
+              alt: z.string(),
+              image: optionalImage(image),
+              // Visuel affiché tant qu'aucune photo n'est fournie.
+              mockup: z.enum(['photo', 'kit', 'app']).default('photo'),
+              photoNote: z.string().default(''),
+              kitLines: z.array(z.string()).default([]),
+              app: z
+                .object({
+                  title: z.string(),
+                  status: z.string(),
+                  hint: z.string(),
+                  indicators: z.array(z.object({ name: z.string(), level: z.string() })),
+                  cta: z.string(),
+                })
+                .optional(),
+            }),
+          )
           .min(1),
       }),
       keyPoints: z.array(stat),
@@ -63,14 +84,14 @@ const home = defineCollection({
         why: z.array(point),
       }),
       product: z.object({
-        eyebrow: z.string(),
+        eyebrow: z.string().default(''),
         name: z.string(),
         subtitle: z.string(),
         description: z.string(),
         image: optionalImage(image),
         imageAlt: z.string(),
         imageLabel: z.string(),
-        priceLabel: z.string(),
+        priceLabel: z.string().default(''),
         cta,
         pilotNote: z.string(),
         highlights: z.array(stat),
@@ -78,15 +99,20 @@ const home = defineCollection({
         included: z.array(z.string()),
       }),
       journey: z.object({
-        eyebrow: z.string(),
+        eyebrow: z.string().default(''),
         title: z.string(),
-        intro: z.string(),
+        intro: z.string().default(''),
         steps: z.array(z.object({ title: z.string(), text: z.string(), time: z.string() })),
         cta,
-        appScreen: z.object({ greeting: z.string(), scoreLabel: z.string(), scoreHint: z.string(), cards: z.array(z.string()) }),
+        appScreen: z.object({
+          title: z.string(),
+          status: z.string(),
+          rows: z.array(z.object({ label: z.string(), state: z.string(), done: z.boolean().default(false) })),
+          note: z.string().default(''),
+        }),
       }),
       science: z.object({
-        eyebrow: z.string(),
+        eyebrow: z.string().default(''),
         title: z.string(),
         intro: z.string(),
         expert: z.object({
@@ -100,14 +126,14 @@ const home = defineCollection({
         points: z.array(point),
       }),
       faq: z.object({
-        eyebrow: z.string(),
+        eyebrow: z.string().default(''),
         title: z.string(),
         items: z.array(z.object({ question: z.string(), answer: z.string() })),
         contactText: z.string(),
         contactLabel: z.string(),
       }),
       waitlist: z.object({
-        eyebrow: z.string(),
+        eyebrow: z.string().default(''),
         title: z.string(),
         text: z.string(),
         emailLabel: z.string(),
@@ -122,7 +148,7 @@ const home = defineCollection({
         errorConsent: z.string(),
         errorNetwork: z.string(),
         errorRateLimit: z.string(),
-        note: z.string(),
+        note: z.string().default(''),
       }),
     }),
 });

@@ -30,10 +30,14 @@ const widths = [480, 720, 960, 1280, 1600];
         fetchpriority={priority ? 'high' : 'auto'}
         decoding={priority ? 'sync' : 'async'}
       />
+    ) : Astro.slots.has('default') ? (
+      <div class="visual-mockup" role="img" aria-label={alt}>
+        <slot />
+      </div>
     ) : (
       <div class="visual-placeholder" role="img" aria-label={alt}>
         <span>
-          <span class="placeholder">[{placeholder}]</span>
+          <span class="placeholder">{placeholder.startsWith('[') ? placeholder : `[${placeholder}]`}</span>
           <br />
           <span aria-hidden="true">Visuel à fournir</span>
         </span>

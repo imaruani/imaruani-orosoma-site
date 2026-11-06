@@ -96,7 +96,8 @@ Les schémas (`src/content.config.ts`) valident le contenu à chaque build. Une 
 ### Conventions d'écriture
 
 - **Emplacements à compléter** : un texte entre crochets, par exemple `[DÉLAI]` ou `[NOM DU LABORATOIRE]`, s'affiche **surligné en jaune** sur le site. Il reste visible tant que l'équipe n'a pas fourni la donnée. Supprimer les crochets une fois la donnée connue.
-- **Variables** : `{prix}` et `{pilote}` dans n'importe quel texte sont remplacés par le prix et la date du pilote définis dans les réglages. Il suffit donc de les modifier une fois.
+- **Variables** : `{prix}`, `{pilote}` et `{delai}` dans n'importe quel texte sont remplacés par le prix, la date du pilote et le délai des résultats définis dans les réglages. Il suffit donc de les modifier une fois (le délai apparaît dans le bandeau du hero, la fiche produit, le parcours, l'écran de l'application et la FAQ).
+- **Carrousel** : tant qu'une diapositive n'a pas de photo, elle affiche une maquette (boîte du kit, écran de l'application) ou un emplacement photo. Dès qu'une photo est ajoutée, elle la remplace.
 - **Paragraphes** : dans les champs longs, une ligne vide sépare deux paragraphes.
 - **Images absentes** : sans image, un bloc rose « Visuel à fournir » s'affiche à la place.
 
@@ -181,10 +182,11 @@ public/admin/            Decap CMS
 
 ### À faire par l'équipe
 
-- [ ] **Reprendre les textes de la maquette `index.html`**. Elle n'était pas jointe au dépôt lors de l'intégration. Les textes connus du cahier des charges sont en place, avec les corrections demandées (« Plus de 500 bactéries », « Sans engagement », « Résultats et recommandations », « Plus de 500 bactéries analysées en détail »). Les autres sont des emplacements surlignés. Les formulations dérivées du cahier des charges (points clés, FAQ, étapes) sont à aligner sur la maquette.
+- [x] Textes de la maquette intégrés, avec les corrections : « Plus de 500 bactéries » (libellé « Analysées dans votre salive », à valider), « Sans engagement », « Plus de 500 bactéries analysées en détail », « Résultats et recommandations », numérotation 01 à 03 de « Notre science ».
+- [ ] Délai des résultats : la maquette indiquait « 10 jours » à deux endroits et « [DÉLAI] » ailleurs. Tout est harmonisé sur une seule valeur, « 10 jours » (réglage `resultsDelay`), à confirmer.
 - [ ] Allégations santé (« Le saviez-vous ? ») à faire valider par le comité scientifique.
-- [ ] Fournir les données : nom du test, `[DÉLAI]`, `[NOM DU LABORATOIRE]`, `[certification HDS à confirmer]`, rôle, spécialité et bio du Dr Demoulin, e-mail de contact, liens Instagram et LinkedIn.
-- [ ] Fournir les photos : 4 visuels du carrousel, photo produit, portrait du Dr Demoulin.
+- [ ] Fournir les données entre crochets : nom du test, spécialité, lieu d'exercice et bio du Dr Demoulin, certification HDS, modalités d'envoi, fiabilité du test, public visé, indicateurs et niveaux de l'écran de résultats, e-mail de contact, liens Instagram et LinkedIn.
+- [ ] Fournir les photos : kit en salle de bain, prélèvement en gros plan, photo produit sur fond clair, portrait du Dr Demoulin (et, si souhaité, de vraies photos du kit et de l'application pour remplacer les maquettes).
 - [ ] Faire valider les pages légales par un juriste, puis passer `draft` à `false` (le bandeau « Contenu provisoire » disparaît).
 - [ ] Brevo : créer la liste et le modèle de double opt-in, renseigner les variables Netlify, puis tester une inscription réelle.
 - [ ] Netlify : configurer le fournisseur OAuth GitHub pour `/admin`.

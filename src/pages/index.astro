@@ -30,7 +30,7 @@ const jsonLd = [
 
 <BaseLayout home>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <Hero hero={home.hero} keyPoints={home.keyPoints} price={settings.price} vars={vars} />
+  <Hero hero={home.hero} keyPoints={home.keyPoints} price={settings.price} brand={settings.brand} vars={vars} />
   <OralHealth data={home.oralHealth} vars={vars} />
   <Product data={home.product} price={settings.price} vars={vars} />
   <Journey data={home.journey} brand={settings.brand} vars={vars} />

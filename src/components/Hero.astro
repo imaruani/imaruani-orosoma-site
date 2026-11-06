@@ -1,5 +1,6 @@
 ---
 import Visual from './Visual.astro';
+import SlideMockup from './SlideMockup.astro';
 import { fmt, plain, type Vars } from '../lib/text';
 import type { CollectionEntry } from 'astro:content';
 
@@ -7,9 +8,10 @@ interface Props {
   hero: CollectionEntry<'home'>['data']['hero'];
   keyPoints: { value: string; label: string }[];
   price: string;
+  brand: string;
   vars: Vars;
 }
-const { hero, keyPoints, price, vars } = Astro.props;
+const { hero, keyPoints, price, brand, vars } = Astro.props;
 const slides = hero.slides;
 ---
 
@@ -21,7 +23,7 @@ const slides = hero.slides;
       <p class="hero-text muted" set:html={fmt(hero.text, vars)} />
       <p class="price">
         <span class="price-value">{price}</span>
-        <span class="caption">{hero.priceLabel}</span>
+        {hero.priceLabel && <span class="caption">{hero.priceLabel}</span>}
       </p>
       <div class="actions">
         <a class="btn btn-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
@@ -57,7 +59,9 @@ const slides = hero.slides;
                 ratio="4 / 5"
                 priority={i === 0}
                 sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 620px"
-              />
+              >
+                <SlideMockup slide={s} brand={brand} vars={vars} />
+              </Visual>
             </div>
           ))
         }

@@ -1,0 +1,85 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmt, type Vars } from '../lib/text';
+
+type Slide = CollectionEntry<'home'>['data']['hero']['slides'][number];
+interface Props { slide: Slide; brand: string; vars: Vars }
+const { slide, brand, vars } = Astro.props;
+---
+
+{
+  slide.mockup === 'kit' && (
+    <div class="kit" aria-hidden="true">
+      <div class="kit-lid" />
+      <div class="kit-face">
+        <p class="kit-brand">{brand}</p>
+        <div class="kit-lines">
+          {slide.kitLines.map((l, i) => <p class:list={['kit-line', { 'kit-line-main': i === 0 }]} set:html={fmt(l, vars)} />)}
+        </div>
+      </div>
+    </div>
+  )
+}
+{
+  slide.mockup === 'app' && slide.app && (
+    <div class="phone" aria-hidden="true">
+      <div class="phone-screen">
+        <div class="phone-notch" />
+        <p class="app-brand">{brand}</p>
+        <p class="app-title" set:html={fmt(slide.app.title, vars)} />
+        <div class="gauge">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#E6D2D1" stroke-width="8" />
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#B92678" stroke-width="8" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="70" transform="rotate(-90 60 60)" />
+          </svg>
+          <span class="gauge-status" set:html={fmt(slide.app.status, vars)} />
+        </div>
+        <p class="app-sub center" set:html={fmt(slide.app.hint, vars)} />
+        <ul class="indicators">
+          {slide.app.indicators.map((ind) => (
+            <li><span set:html={fmt(ind.name, vars)} /><span class="lvl" set:html={fmt(ind.level, vars)} /></li>
+          ))}
+        </ul>
+        <p class="app-btn" set:html={fmt(slide.app.cta, vars)} />
+      </div>
+    </div>
+  )
+}
+{
+  slide.mockup === 'photo' && (
+    <p class="photo-note">
+      <span set:html={fmt(slide.photoNote || `[Photo : ${slide.label}]`, vars)} />
+      <br />
+      <span class="caption">Visuel à fournir</span>
+    </p>
+  )
+}
+
+<style>
+  .kit { position: relative; width: min(300px, 80%); aspect-ratio: 4 / 5; }
+  .kit-lid { position: absolute; inset: 0 0 auto; height: 14%; background: #f3d9e5; border-radius: 10px 10px 0 0; }
+  .kit-face {
+    position: absolute;
+    inset: 12% 0 0;
+    background: #fff;
+    border-radius: 4px 4px 10px 10px;
+    border: 1px solid var(--color-line);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .kit-brand { font-family: var(--font-serif); font-weight: 300; font-size: 30px; letter-spacing: -0.02em; line-height: 1; }
+  .kit-lines { margin-top: auto; display: grid; gap: 6px; }
+  .kit-line { font-size: 12.5px; color: var(--color-text-2); line-height: 1.35; }
+  .kit-line-main { font-size: 15px; font-weight: 600; color: var(--color-accent); }
+  .kit-line:last-child { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--color-line); font-weight: 500; color: var(--color-text); }
+
+  .gauge { position: relative; margin: 14px auto 0; width: 120px; height: 120px; }
+  .gauge svg { width: 120px; height: 120px; }
+  .gauge-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 22px; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--color-text); }
+  .center { text-align: center; margin-top: 8px; }
+  .indicators { margin-top: 14px; display: grid; gap: 6px; }
+  .indicators li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--color-blush); font-size: 11.5px; font-weight: 500; }
+  .lvl { color: var(--color-accent); }
+  .photo-note { text-align: center; font-size: var(--fs-caption); color: var(--color-text-3); max-width: 26em; }
+</style>

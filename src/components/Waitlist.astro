@@ -17,7 +17,7 @@ const messages = {
   <div class="container">
     <div class="panel" data-reveal>
       <div class="copy">
-        <p class="eyebrow">{data.eyebrow}</p>
+        {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
         <h2 id="waitlist-title" set:html={fmt(data.title, vars)} />
         <p class="lead text" set:html={fmt(data.text, vars)} />
       </div>
@@ -58,7 +58,7 @@ const messages = {
           <div class="field consent">
             <input id="wl-consent" name="consent" type="checkbox" value="yes" required aria-describedby="wl-consent-error" />
             <label for="wl-consent">
-              {data.consentText} <a href="/politique-de-confidentialite/">{data.consentLinkLabel}</a>.
+              <span set:html={fmt(data.consentText, vars)} /> <a href="/politique-de-confidentialite/">{data.consentLinkLabel}</a>
               <span class="req" aria-hidden="true">*</span>
             </label>
           </div>
@@ -69,7 +69,7 @@ const messages = {
             <span data-submit-label>{data.submitLabel}</span>
           </button>
           <p class="error form-error" data-error-for="form"></p>
-          <p class="note caption" set:html={fmt(data.note, vars)} />
+          {data.note && <p class="note caption" set:html={fmt(data.note, vars)} />}
         </form>
 
         <div class="success" data-success hidden tabindex="-1">

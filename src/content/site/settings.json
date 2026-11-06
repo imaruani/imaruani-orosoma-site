@@ -1,13 +1,15 @@
 {
   "brand": "Mira Health",
-  "baseline": "La santé bucco-dentaire préventive.",
-  "seoTitle": "Mira Health · Le test salivaire de santé bucco-dentaire",
-  "seoDescription": "Un test salivaire à faire chez soi, analysé par un laboratoire partenaire : un score de risque de 0 à 100 et des recommandations validées par des chirurgiens-dentistes. Rejoignez la liste d'attente du pilote.",
+  "baseline": "Santé bucco-dentaire préventive",
+  "seoTitle": "Mira Health · Le test salivaire du microbiote oral",
+  "seoDescription": "Un simple test salivaire, à faire chez soi, pour analyser votre microbiote oral, obtenir votre score de risque de 0 à 100 et recevoir des recommandations validées par des chirurgiens-dentistes. Rejoignez la liste d'attente du pilote.",
   "price": "200 €",
   "pilotDate": "février 2027",
+  "resultsDelay": "10 jours",
   "contactEmail": "[adresse e-mail de contact]",
   "instagramUrl": "#",
   "linkedinUrl": "#",
+  "copyright": "© 2027 Mira Health.",
   "disclaimer": "Ce test est un outil de prévention et ne constitue pas un diagnostic médical.",
   "nav": [
     { "label": "Le test", "href": "#offres" },
