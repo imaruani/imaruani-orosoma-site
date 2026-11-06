@@ -92,39 +92,39 @@
     "didYouKnowTitle": "Le saviez-vous ?",
     "didYouKnow": [
       {
-        "title": "Votre santé orale est le miroir de votre santé globale.",
-        "text": "Quand les gencives s'enflamment, les bactéries du microbiote oral peuvent passer dans la circulation sanguine. Une inflammation qui commence au niveau des gencives ne reste pas toujours localisée."
+        "title": "Le miroir de votre santé globale",
+        "text": "Quand les gencives s'enflamment, des bactéries du microbiote oral peuvent passer dans le sang."
       },
       {
-        "title": "Vos gencives parlent aussi de votre cœur.",
-        "text": "Les maladies des gencives sont associées à un risque accru de maladies cardiovasculaires, notamment d'infarctus et d'AVC. Prendre soin de votre santé orale, c'est aussi prendre soin de votre cœur."
+        "title": "Un lien avec votre cœur",
+        "text": "Les maladies des gencives sont associées à un risque accru d'infarctus et d'AVC."
       },
       {
-        "title": "La maladie des gencives est souvent silencieuse.",
-        "text": "Au début, elle ne fait pas mal. Des saignements au brossage peuvent pourtant révéler une inflammation. Sans prise en charge, elle peut évoluer vers une parodontite, qui détruit peu à peu le tissu et l'os qui maintiennent les dents, jusqu'à leur perte."
+        "title": "Un danger silencieux",
+        "text": "Des saignements au brossage sont souvent le premier signal. Sans soin, l'inflammation peut aller jusqu'à la perte des dents."
       },
       {
-        "title": "Votre microbiote oral et votre microbiote intestinal sont connectés.",
-        "text": "Chaque jour, des bactéries du microbiote oral rejoignent votre système digestif. Certaines peuvent perturber l'équilibre du microbiote intestinal. Les chercheurs explorent notamment leurs liens avec les maladies inflammatoires chroniques de l'intestin, comme la maladie de Crohn."
+        "title": "Un lien avec votre intestin",
+        "text": "Chaque jour, des bactéries orales rejoignent l'intestin. Les chercheurs étudient leur rôle dans des maladies comme celle de Crohn."
       },
       {
-        "title": "Diabète, articulations, cerveau, grossesse : les liens se multiplient.",
-        "text": "Les chercheurs associent aussi les maladies des gencives au diabète de type 2, à la polyarthrite rhumatoïde, au déclin cognitif et à certaines complications de la grossesse. La santé orale, c'est la santé tout court."
+        "title": "Et bien au-delà",
+        "text": "Diabète de type 2, polyarthrite, déclin cognitif, grossesse : la recherche multiplie les liens avec la santé des gencives."
       }
     ],
     "whyTitle": "Pourquoi analyser votre microbiote oral ?",
     "why": [
       {
         "title": "Comprendre les déséquilibres",
-        "text": "Mauvaise haleine, saignements des gencives, caries à répétition… Explorez votre microbiote oral pour mieux comprendre les déséquilibres qui peuvent y contribuer."
+        "text": "Mauvaise haleine, gencives qui saignent, caries à répétition : découvrez ce qui se cache derrière."
       },
       {
-        "title": "Prendre une longueur d'avance sur votre santé",
-        "text": "Certains déséquilibres peuvent s'installer sans symptômes évidents. Mieux les identifier, c'est se donner les moyens d'agir plus tôt et d'y remédier."
+        "title": "Agir plus tôt",
+        "text": "Votre santé orale reflète votre santé globale. La comprendre, c'est agir avant qu'un déséquilibre ne s'installe."
       },
       {
-        "title": "Recevoir un plan à votre mesure",
-        "text": "Recevez des recommandations personnalisées pour améliorer votre santé orale : hygiène, nutrition et habitudes du quotidien."
+        "title": "Un plan à votre mesure",
+        "text": "Des recommandations personnalisées : hygiène, alimentation, habitudes du quotidien."
       }
     ]
   },
