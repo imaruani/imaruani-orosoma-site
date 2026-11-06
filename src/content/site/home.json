@@ -4,8 +4,14 @@
     "tagline": "Et si un simple test salivaire vous permettait de mieux comprendre votre santé ?",
     "text": "Découvrez Mira Health, une nouvelle approche de la prévention qui explore votre microbiote oral et ses liens avec votre santé globale.",
     "priceLabel": "",
-    "primaryCta": { "label": "Découvrir le test", "href": "#offres" },
-    "secondaryCta": { "label": "Comment ça marche", "href": "#parcours" },
+    "primaryCta": {
+      "label": "Découvrir le test",
+      "href": "#offres"
+    },
+    "secondaryCta": {
+      "label": "Comment ça marche",
+      "href": "#parcours"
+    },
     "carouselLabel": "Découvrir Mira Health en images",
     "slides": [
       {
@@ -13,7 +19,12 @@
         "alt": "Boîte du kit Mira Health : test salivaire, votre score bucco-dentaire de 0 à 100, kit de prélèvement à domicile, 1 test",
         "image": "",
         "mockup": "kit",
-        "kitLines": ["Test salivaire", "Votre score bucco-dentaire, de 0 à 100", "Kit de prélèvement à domicile", "1 test"]
+        "kitLines": [
+          "Test salivaire",
+          "Votre score bucco-dentaire, de 0 à 100",
+          "Kit de prélèvement à domicile",
+          "1 test"
+        ]
       },
       {
         "label": "Au quotidien",
@@ -32,9 +43,18 @@
           "status": "Risque faible",
           "hint": "Score sur 100, exemple",
           "indicators": [
-            { "name": "[Indicateur 1]", "level": "[Niveau]" },
-            { "name": "[Indicateur 2]", "level": "[Niveau]" },
-            { "name": "[Indicateur 3]", "level": "[Niveau]" }
+            {
+              "name": "[Indicateur 1]",
+              "level": "[Niveau]"
+            },
+            {
+              "name": "[Indicateur 2]",
+              "level": "[Niveau]"
+            },
+            {
+              "name": "[Indicateur 3]",
+              "level": "[Niveau]"
+            }
           ],
           "cta": "Voir mes recommandations"
         }
@@ -49,26 +69,63 @@
     ]
   },
   "keyPoints": [
-    { "value": "Un prélèvement de salive", "label": "Chez vous, en quelques minutes" },
-    { "value": "Plus de 500 bactéries", "label": "Analysées dans votre salive" },
-    { "value": "Résultats sous {delai}", "label": "Directement dans l'application" },
-    { "value": "Un suivi dans le temps", "label": "Refaites le test pour voir ce qui évolue" }
+    {
+      "value": "Un prélèvement de salive",
+      "label": "Chez vous, en quelques minutes"
+    },
+    {
+      "value": "Plus de 500 bactéries",
+      "label": "Analysées dans votre salive"
+    },
+    {
+      "value": "Résultats sous {delai}",
+      "label": "Directement dans l'application"
+    },
+    {
+      "value": "Un suivi dans le temps",
+      "label": "Refaites le test pour voir ce qui évolue"
+    }
   ],
   "oralHealth": {
     "title": "Tout commence par la santé orale.",
     "intro": "Vous suivez votre sommeil, vos biomarqueurs, votre microbiote intestinal. Mais il y a un essentiel qu'on oublie encore trop souvent : votre santé orale.\n\nVotre bouche abrite des centaines d'espèces de bactéries, le microbiote oral, dont l'équilibre agit sur tout votre organisme. Et si prendre soin de votre santé commençait par là ?",
     "didYouKnowTitle": "Le saviez-vous ?",
     "didYouKnow": [
-      { "title": "Votre santé orale et votre cœur sont plus liés que vous ne le pensez.", "text": "Les maladies des gencives sont associées à un risque accru de maladies cardiovasculaires, notamment d'infarctus et d'AVC." },
-      { "title": "Tout est une question d'équilibre.", "text": "Votre microbiote oral abrite des centaines d'espèces de bactéries. Lorsque cet équilibre se dérègle, certaines peuvent favoriser les caries, la mauvaise haleine ou les maladies des gencives. Mieux connaître son microbiote, c'est faire un premier pas vers une prévention plus éclairée." },
-      { "title": "Vos gencives peuvent vous alerter avant même d'avoir mal.", "text": "Des saignements réguliers peuvent révéler une inflammation. Sans prise en charge, certaines inflammations peuvent évoluer vers une parodontite, fragiliser le maintien des dents et entraîner leur perte. Même sans douleur, ces signes méritent votre attention." },
-      { "title": "Votre microbiote oral et votre intestin sont connectés.", "text": "Chaque jour, des bactéries d'origine orale atteignent votre système digestif. Certaines peuvent, dans des conditions particulières, perturber l'équilibre du microbiote intestinal. Les chercheurs explorent notamment leurs liens avec les maladies inflammatoires chroniques de l'intestin, comme la maladie de Crohn." }
+      {
+        "title": "Votre bouche n'est pas à part. Elle est le miroir de votre corps.",
+        "text": "Quand les gencives s'enflamment, les bactéries de la bouche peuvent passer dans la circulation sanguine. L'inflammation qui commence dans votre bouche ne reste pas toujours dans votre bouche."
+      },
+      {
+        "title": "Vos gencives parlent aussi de votre cœur.",
+        "text": "Les maladies des gencives sont associées à un risque accru de maladies cardiovasculaires, notamment d'infarctus et d'AVC. Prendre soin de votre bouche, c'est aussi prendre soin de votre cœur."
+      },
+      {
+        "title": "La maladie des gencives est souvent silencieuse.",
+        "text": "Au début, elle ne fait pas mal. Des saignements au brossage peuvent pourtant révéler une inflammation. Sans prise en charge, elle peut évoluer vers une parodontite, qui détruit peu à peu le tissu et l'os qui maintiennent les dents, jusqu'à leur perte."
+      },
+      {
+        "title": "Votre bouche est la porte d'entrée de votre intestin.",
+        "text": "Chaque jour, des bactéries de votre bouche rejoignent votre système digestif. Certaines peuvent perturber l'équilibre du microbiote intestinal. Les chercheurs explorent notamment leurs liens avec les maladies inflammatoires chroniques de l'intestin, comme la maladie de Crohn."
+      },
+      {
+        "title": "Diabète, articulations, cerveau, grossesse : les liens se multiplient.",
+        "text": "Les chercheurs associent aussi les maladies des gencives au diabète de type 2, à la polyarthrite rhumatoïde, au déclin cognitif et à certaines complications de la grossesse. La santé orale, c'est la santé tout court."
+      }
     ],
     "whyTitle": "Pourquoi analyser votre microbiote oral ?",
     "why": [
-      { "title": "Comprendre les déséquilibres", "text": "Mauvaise haleine, saignements des gencives, caries à répétition… Explorez votre microbiote oral pour mieux comprendre les déséquilibres qui peuvent y contribuer." },
-      { "title": "Prendre une longueur d'avance sur votre santé", "text": "Certains déséquilibres peuvent s'installer sans symptômes évidents. Mieux les identifier, c'est se donner les moyens d'agir plus tôt et d'y remédier." },
-      { "title": "Recevoir un plan à votre mesure", "text": "Recevez des recommandations personnalisées pour améliorer votre santé orale : hygiène, nutrition et habitudes du quotidien." }
+      {
+        "title": "Comprendre les déséquilibres",
+        "text": "Mauvaise haleine, saignements des gencives, caries à répétition… Explorez votre microbiote oral pour mieux comprendre les déséquilibres qui peuvent y contribuer."
+      },
+      {
+        "title": "Prendre une longueur d'avance sur votre santé",
+        "text": "Certains déséquilibres peuvent s'installer sans symptômes évidents. Mieux les identifier, c'est se donner les moyens d'agir plus tôt et d'y remédier."
+      },
+      {
+        "title": "Recevoir un plan à votre mesure",
+        "text": "Recevez des recommandations personnalisées pour améliorer votre santé orale : hygiène, nutrition et habitudes du quotidien."
+      }
     ]
   },
   "product": {
@@ -80,13 +137,28 @@
     "imageAlt": "Le kit Mira Health sur fond clair",
     "imageLabel": "Photo produit : le kit sur fond clair",
     "priceLabel": "",
-    "cta": { "label": "Rejoindre la liste d'attente", "href": "#liste" },
+    "cta": {
+      "label": "Rejoindre la liste d'attente",
+      "href": "#liste"
+    },
     "pilotNote": "Le pilote démarre en {pilote}. Inscrivez-vous pour recevoir l'un des premiers kits.",
     "highlights": [
-      { "value": "~1 min", "label": "Prélèvement de salive" },
-      { "value": "À domicile", "label": "Sans rendez-vous" },
-      { "value": "Sans engagement", "label": "Un test à l'unité" },
-      { "value": "{delai}", "label": "Résultats dans l'app" }
+      {
+        "value": "~1 min",
+        "label": "Prélèvement de salive"
+      },
+      {
+        "value": "À domicile",
+        "label": "Sans rendez-vous"
+      },
+      {
+        "value": "Sans engagement",
+        "label": "Un test à l'unité"
+      },
+      {
+        "value": "{delai}",
+        "label": "Résultats dans l'app"
+      }
     ],
     "includedTitle": "Ce qui est inclus",
     "included": [
@@ -102,20 +174,55 @@
     "title": "Mieux comprendre sa santé n'a jamais été aussi simple.",
     "intro": "",
     "steps": [
-      { "time": "Jour 1", "title": "Activation", "text": "Créez votre compte et enregistrez le code de votre kit dans l'application." },
-      { "time": "Le lendemain matin", "title": "Prélèvement", "text": "Un simple échantillon de salive, le matin, chez vous, en quelques minutes." },
-      { "time": "Au laboratoire", "title": "Analyse", "text": "Votre échantillon est renvoyé avec l'enveloppe prépayée et analysé par notre laboratoire partenaire." },
-      { "time": "Sous {delai}", "title": "Résultats et recommandations", "text": "Votre score et vos recommandations arrivent dans l'application, expliqués simplement." }
+      {
+        "time": "Jour 1",
+        "title": "Activation",
+        "text": "Créez votre compte et enregistrez le code de votre kit dans l'application."
+      },
+      {
+        "time": "Le lendemain matin",
+        "title": "Prélèvement",
+        "text": "Un simple échantillon de salive, le matin, chez vous, en quelques minutes."
+      },
+      {
+        "time": "Au laboratoire",
+        "title": "Analyse",
+        "text": "Votre échantillon est renvoyé avec l'enveloppe prépayée et analysé par notre laboratoire partenaire."
+      },
+      {
+        "time": "Sous {delai}",
+        "title": "Résultats et recommandations",
+        "text": "Votre score et vos recommandations arrivent dans l'application, expliqués simplement."
+      }
     ],
-    "cta": { "label": "Découvrir le test", "href": "#offres" },
+    "cta": {
+      "label": "Découvrir le test",
+      "href": "#offres"
+    },
     "appScreen": {
       "title": "Votre test",
       "status": "Échantillon en cours d'analyse",
       "rows": [
-        { "label": "Kit activé", "state": "Fait", "done": true },
-        { "label": "Prélèvement", "state": "Fait", "done": true },
-        { "label": "Analyse", "state": "En cours", "done": false },
-        { "label": "Résultats", "state": "Sous {delai}", "done": false }
+        {
+          "label": "Kit activé",
+          "state": "Fait",
+          "done": true
+        },
+        {
+          "label": "Prélèvement",
+          "state": "Fait",
+          "done": true
+        },
+        {
+          "label": "Analyse",
+          "state": "En cours",
+          "done": false
+        },
+        {
+          "label": "Résultats",
+          "state": "Sous {delai}",
+          "done": false
+        }
       ],
       "note": "Nous vous prévenons dès que vos résultats sont prêts."
     }
@@ -133,23 +240,56 @@
       "photoAlt": "Portrait du Dr Demoulin"
     },
     "points": [
-      { "title": "Une méthode comparée", "text": "Avant de choisir la salive, nous avons comparé cinq méthodes de prélèvement sur huit patients. La salive est celle que nous avons retenue : fiable et simple à réaliser chez soi." },
-      { "title": "Un score validé médicalement", "text": "Votre score de risque est construit et validé avec le Dr Demoulin et notre comité scientifique de chirurgiens-dentistes." },
-      { "title": "Vos données protégées", "text": "Vos données de santé sont hébergées en France, [certification HDS à confirmer]. Elles ne sont jamais revendues." }
+      {
+        "title": "Une méthode comparée",
+        "text": "Avant de choisir la salive, nous avons comparé cinq méthodes de prélèvement sur huit patients. La salive est celle que nous avons retenue : fiable et simple à réaliser chez soi."
+      },
+      {
+        "title": "Un score validé médicalement",
+        "text": "Votre score de risque est construit et validé avec le Dr Demoulin et notre comité scientifique de chirurgiens-dentistes."
+      },
+      {
+        "title": "Vos données protégées",
+        "text": "Vos données de santé sont hébergées en France, [certification HDS à confirmer]. Elles ne sont jamais revendues."
+      }
     ]
   },
   "faq": {
     "eyebrow": "",
     "title": "Questions fréquentes.",
     "items": [
-      { "question": "Comment le test peut-il améliorer ma santé ?", "answer": "En repérant les déséquilibres de votre microbiote oral, le test vous aide à comprendre ce qui peut influencer la santé de vos gencives, votre haleine ou l'inflammation. Vos résultats s'accompagnent d'actions concrètes, de l'hygiène à l'alimentation, pour prendre soin de votre bouche et de votre corps." },
-      { "question": "Comment réaliser mon prélèvement ?", "answer": "Le matin, à jeun, déposez votre salive dans le tube fourni en suivant le guide inclus dans la boîte. Évitez de manger, de boire ou de vous brosser les dents juste avant. Comptez quelques minutes." },
-      { "question": "Comment renvoyer mon test ?", "answer": "Glissez votre tube dans l'enveloppe retour prépayée incluse dans le kit, puis déposez-la dans une boîte aux lettres. [Modalités d'envoi à confirmer.]" },
-      { "question": "Quand vais-je recevoir mes résultats ?", "answer": "Comptez environ {delai} après la réception de votre échantillon par le laboratoire. Vous êtes prévenu dès que vos résultats sont disponibles dans l'application." },
-      { "question": "Le test est-il fiable ?", "answer": "[À compléter avec le laboratoire et le comité scientifique : méthode, validation, limites.]" },
-      { "question": "Le test remplace-t-il une visite chez le dentiste ?", "answer": "Non. C'est un outil de prévention, il ne pose pas de diagnostic. Il vous aide à comprendre votre risque et à en parler avec un professionnel." },
-      { "question": "À qui s'adresse le test ?", "answer": "[À compléter : public visé, âge minimum, contre-indications.]" },
-      { "question": "Que deviennent mes données ?", "answer": "Vos données sont stockées de façon sécurisée et servent uniquement à vous fournir vos résultats. Nous ne vendons jamais vos informations personnelles et ne partageons aucune donnée de santé identifiable sans votre consentement. [Hébergement HDS à confirmer.]" }
+      {
+        "question": "Comment le test peut-il améliorer ma santé ?",
+        "answer": "En repérant les déséquilibres de votre microbiote oral, le test vous aide à comprendre ce qui peut influencer la santé de vos gencives, votre haleine ou l'inflammation. Vos résultats s'accompagnent d'actions concrètes, de l'hygiène à l'alimentation, pour prendre soin de votre bouche et de votre corps."
+      },
+      {
+        "question": "Comment réaliser mon prélèvement ?",
+        "answer": "Le matin, à jeun, déposez votre salive dans le tube fourni en suivant le guide inclus dans la boîte. Évitez de manger, de boire ou de vous brosser les dents juste avant. Comptez quelques minutes."
+      },
+      {
+        "question": "Comment renvoyer mon test ?",
+        "answer": "Glissez votre tube dans l'enveloppe retour prépayée incluse dans le kit, puis déposez-la dans une boîte aux lettres. [Modalités d'envoi à confirmer.]"
+      },
+      {
+        "question": "Quand vais-je recevoir mes résultats ?",
+        "answer": "Comptez environ {delai} après la réception de votre échantillon par le laboratoire. Vous êtes prévenu dès que vos résultats sont disponibles dans l'application."
+      },
+      {
+        "question": "Le test est-il fiable ?",
+        "answer": "[À compléter avec le laboratoire et le comité scientifique : méthode, validation, limites.]"
+      },
+      {
+        "question": "Le test remplace-t-il une visite chez le dentiste ?",
+        "answer": "Non. C'est un outil de prévention, il ne pose pas de diagnostic. Il vous aide à comprendre votre risque et à en parler avec un professionnel."
+      },
+      {
+        "question": "À qui s'adresse le test ?",
+        "answer": "[À compléter : public visé, âge minimum, contre-indications.]"
+      },
+      {
+        "question": "Que deviennent mes données ?",
+        "answer": "Vos données sont stockées de façon sécurisée et servent uniquement à vous fournir vos résultats. Nous ne vendons jamais vos informations personnelles et ne partageons aucune donnée de santé identifiable sans votre consentement. [Hébergement HDS à confirmer.]"
+      }
     ],
     "contactText": "Une autre question ?",
     "contactLabel": "Contactez-nous"
