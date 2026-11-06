@@ -106,6 +106,8 @@ collections:
                       - { label: "Emplacement photo", value: photo }
                       - { label: "Boîte du kit", value: kit }
                       - { label: "Écran de l'application", value: app }
+                      - { label: "Illustration salle de bain", value: bathroom }
+                      - { label: "Illustration prélèvement", value: sample }
                   - { name: photoNote, label: Description de la photo attendue, widget: string, required: false }
                   - { name: kitLines, label: "Boîte du kit : lignes de texte", widget: list, required: false, field: { name: line, label: Ligne, widget: string } }
                   - name: app
@@ -132,6 +134,7 @@ collections:
             fields:
               - { name: value, label: Chiffre ou titre, widget: string }
               - { name: label, label: Libellé, widget: string }
+              - { name: icon, label: Icône, widget: select, required: false, options: [{ label: "Goutte", value: drop }, { label: "Bactérie", value: microbe }, { label: "Horloge", value: clock }, { label: "Courbe", value: trend }, { label: "Cœur", value: heart }, { label: "Dent", value: tooth }, { label: "Intestin", value: gut }, { label: "Silhouette", value: body }, { label: "Réseau", value: network }, { label: "Loupe", value: search }, { label: "Éclair", value: bolt }, { label: "Cible", value: target }, { label: "Maison", value: home }, { label: "Coche", value: check }, { label: "Téléphone", value: phone }, { label: "Bouclier", value: shield }, { label: "Fiole", value: flask }, { label: "Médaille", value: award }] }
 
           - name: oralHealth
             label: "3. Tout commence par la santé orale"
@@ -140,7 +143,7 @@ collections:
             fields:
               - { name: title, label: Titre, widget: string }
               - { name: intro, label: Introduction, widget: text }
-              - { name: didYouKnowTitle, label: Titre de l'accordéon, widget: string }
+              - { name: didYouKnowTitle, label: "Titre « Le saviez-vous ? »", widget: string }
               - name: didYouKnow
                 label: Points « Le saviez-vous ? »
                 widget: list
@@ -148,6 +151,7 @@ collections:
                 fields:
                   - { name: title, label: Titre, widget: string }
                   - { name: text, label: Texte, widget: text }
+                  - { name: icon, label: Icône, widget: select, required: false, options: [{ label: "Goutte", value: drop }, { label: "Bactérie", value: microbe }, { label: "Horloge", value: clock }, { label: "Courbe", value: trend }, { label: "Cœur", value: heart }, { label: "Dent", value: tooth }, { label: "Intestin", value: gut }, { label: "Silhouette", value: body }, { label: "Réseau", value: network }, { label: "Loupe", value: search }, { label: "Éclair", value: bolt }, { label: "Cible", value: target }, { label: "Maison", value: home }, { label: "Coche", value: check }, { label: "Téléphone", value: phone }, { label: "Bouclier", value: shield }, { label: "Fiole", value: flask }, { label: "Médaille", value: award }] }
               - { name: whyTitle, label: Titre « Pourquoi analyser », widget: string }
               - name: why
                 label: Points « Pourquoi analyser »
@@ -156,6 +160,7 @@ collections:
                 fields:
                   - { name: title, label: Titre, widget: string }
                   - { name: text, label: Texte, widget: text }
+                  - { name: icon, label: Icône, widget: select, required: false, options: [{ label: "Goutte", value: drop }, { label: "Bactérie", value: microbe }, { label: "Horloge", value: clock }, { label: "Courbe", value: trend }, { label: "Cœur", value: heart }, { label: "Dent", value: tooth }, { label: "Intestin", value: gut }, { label: "Silhouette", value: body }, { label: "Réseau", value: network }, { label: "Loupe", value: search }, { label: "Éclair", value: bolt }, { label: "Cible", value: target }, { label: "Maison", value: home }, { label: "Coche", value: check }, { label: "Téléphone", value: phone }, { label: "Bouclier", value: shield }, { label: "Fiole", value: flask }, { label: "Médaille", value: award }] }
 
           - name: product
             label: "4. Fiche produit"
@@ -184,6 +189,7 @@ collections:
                 fields:
                   - { name: value, label: Chiffre ou titre, widget: string }
                   - { name: label, label: Libellé, widget: string }
+                  - { name: icon, label: Icône, widget: select, required: false, options: [{ label: "Goutte", value: drop }, { label: "Bactérie", value: microbe }, { label: "Horloge", value: clock }, { label: "Courbe", value: trend }, { label: "Cœur", value: heart }, { label: "Dent", value: tooth }, { label: "Intestin", value: gut }, { label: "Silhouette", value: body }, { label: "Réseau", value: network }, { label: "Loupe", value: search }, { label: "Éclair", value: bolt }, { label: "Cible", value: target }, { label: "Maison", value: home }, { label: "Coche", value: check }, { label: "Téléphone", value: phone }, { label: "Bouclier", value: shield }, { label: "Fiole", value: flask }, { label: "Médaille", value: award }] }
               - { name: includedTitle, label: Titre « Ce qui est inclus », widget: string }
               - { name: included, label: Éléments inclus, widget: list, field: { name: item, label: Élément, widget: string } }
 
@@ -250,6 +256,7 @@ collections:
                 fields:
                   - { name: title, label: Titre, widget: string }
                   - { name: text, label: Texte, widget: text }
+                  - { name: icon, label: Icône, widget: select, required: false, options: [{ label: "Goutte", value: drop }, { label: "Bactérie", value: microbe }, { label: "Horloge", value: clock }, { label: "Courbe", value: trend }, { label: "Cœur", value: heart }, { label: "Dent", value: tooth }, { label: "Intestin", value: gut }, { label: "Silhouette", value: body }, { label: "Réseau", value: network }, { label: "Loupe", value: search }, { label: "Éclair", value: bolt }, { label: "Cible", value: target }, { label: "Maison", value: home }, { label: "Coche", value: check }, { label: "Téléphone", value: phone }, { label: "Bouclier", value: shield }, { label: "Fiole", value: flask }, { label: "Médaille", value: award }] }
 
           - name: faq
             label: "7. FAQ"

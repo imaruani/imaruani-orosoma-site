@@ -8,7 +8,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const screen = data.appScreen;
 ---
 
-<section class="section journey" id="parcours" aria-labelledby="journey-title">
+<section class="section journey band" id="parcours" aria-labelledby="journey-title">
   <div class="container grid">
     <div class="copy" data-reveal>
       {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
@@ -63,7 +63,7 @@ const screen = data.appScreen;
     gap: 64px;
     align-items: center;
   }
-  .phone-stage { order: -1; display: grid; place-items: center; padding: 64px 24px; aspect-ratio: 4 / 5; }
+  .phone-stage { order: -1; display: grid; place-items: center; padding: 64px 24px; aspect-ratio: 4 / 5; background: var(--color-blush); }
   .intro { margin-top: 20px; }
   .steps { margin-top: 40px; border-top: 1px solid var(--color-line); }
   .steps li {

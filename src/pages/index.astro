@@ -32,7 +32,13 @@ const jsonLd = [
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Hero hero={home.hero} keyPoints={home.keyPoints} price={settings.price} brand={settings.brand} vars={vars} />
   <OralHealth data={home.oralHealth} vars={vars} />
-  <Product data={home.product} price={settings.price} vars={vars} />
+  <Product
+    data={home.product}
+    price={settings.price}
+    brand={settings.brand}
+    kitLines={home.hero.slides.find((s) => s.mockup === 'kit')?.kitLines ?? []}
+    vars={vars}
+  />
   <Journey data={home.journey} brand={settings.brand} vars={vars} />
   <Science data={home.science} vars={vars} />
   <Faq data={home.faq} contactHref={contactHref} vars={vars} />

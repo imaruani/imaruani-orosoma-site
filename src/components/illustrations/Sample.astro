@@ -1,0 +1,36 @@
+---
+// Illustration « Le prélèvement » : tube de salive (en attendant la photo).
+---
+<svg class="illu" viewBox="0 0 400 500" role="presentation" aria-hidden="true">
+  <circle class="halo" cx="200" cy="270" r="160" />
+  <path class="drop" d="M200 40c14 17 26 32 26 46a26 26 0 0 1-52 0c0-14 12-29 26-46z" />
+  <path class="shine" d="M190 92a12 12 0 0 0 10 10" />
+  <rect class="accent" x="152" y="128" width="96" height="44" rx="10" />
+  <rect class="accent-dark" x="152" y="160" width="96" height="12" rx="4" />
+  <path class="paper line" d="M165 172v190a35 35 0 0 0 70 0V172z" />
+  <path class="liquid" d="M171 300v62a29 29 0 0 0 58 0v-62z" />
+  <path class="tick" d="M235 210h-14M235 240h-9M235 270h-14M235 300h-9" />
+  <circle class="bubble" cx="188" cy="330" r="4" />
+  <circle class="bubble" cx="210" cy="350" r="3" />
+  <circle class="bubble" cx="196" cy="365" r="2.5" />
+  <g>
+    <rect class="chip" x="248" y="218" width="96" height="40" rx="20" />
+    <text class="chip-text" x="296" y="244" text-anchor="middle">~1 min</text>
+  </g>
+</svg>
+
+<style>
+  .illu { width: 100%; height: 100%; }
+  .halo { fill: #fff; opacity: 0.55; }
+  .drop { fill: var(--color-accent); opacity: 0.85; }
+  .shine { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0.8; }
+  .accent { fill: var(--color-accent); }
+  .accent-dark { fill: var(--color-accent-active); }
+  .paper { fill: #fff; }
+  .line { stroke: var(--color-line); stroke-width: 2.5; }
+  .liquid { fill: #f3d9e5; }
+  .tick { stroke: var(--color-line); stroke-width: 2; stroke-linecap: round; fill: none; }
+  .bubble { fill: #fff; }
+  .chip { fill: #fff; stroke: var(--color-line); stroke-width: 1.5; }
+  .chip-text { font-family: var(--font-sans); font-weight: 600; font-size: 16px; fill: var(--color-accent); }
+</style>

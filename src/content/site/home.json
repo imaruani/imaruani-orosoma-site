@@ -30,7 +30,7 @@
         "label": "Au quotidien",
         "alt": "Le kit posé dans une salle de bain, lumière naturelle",
         "image": "",
-        "mockup": "photo",
+        "mockup": "bathroom",
         "photoNote": "[Photo : le kit posé dans une salle de bain, lumière naturelle]"
       },
       {
@@ -63,7 +63,7 @@
         "label": "Le prélèvement",
         "alt": "Le prélèvement de salive, en gros plan",
         "image": "",
-        "mockup": "photo",
+        "mockup": "sample",
         "photoNote": "[Photo : le prélèvement de salive, gros plan]"
       }
     ]
@@ -71,19 +71,23 @@
   "keyPoints": [
     {
       "value": "Un prélèvement de salive",
-      "label": "Chez vous, en quelques minutes"
+      "label": "Chez vous, en quelques minutes",
+      "icon": "drop"
     },
     {
       "value": "Plus de 500 bactéries",
-      "label": "Analysées dans votre salive"
+      "label": "Analysées dans votre salive",
+      "icon": "microbe"
     },
     {
       "value": "Résultats sous {delai}",
-      "label": "Directement dans l'application"
+      "label": "Directement dans l'application",
+      "icon": "clock"
     },
     {
       "value": "Un suivi dans le temps",
-      "label": "Refaites le test pour voir ce qui évolue"
+      "label": "Refaites le test pour voir ce qui évolue",
+      "icon": "trend"
     }
   ],
   "oralHealth": {
@@ -93,38 +97,46 @@
     "didYouKnow": [
       {
         "title": "Le miroir de votre santé globale",
-        "text": "Quand les gencives s'enflamment, des bactéries du microbiote oral peuvent passer dans le sang."
+        "text": "Quand les gencives s'enflamment, des bactéries du microbiote oral peuvent passer dans le sang.",
+        "icon": "body"
       },
       {
         "title": "Un lien avec votre cœur",
-        "text": "Les maladies des gencives sont associées à un risque accru d'infarctus et d'AVC."
+        "text": "Les maladies des gencives sont associées à un risque accru d'infarctus et d'AVC.",
+        "icon": "heart"
       },
       {
         "title": "Un danger silencieux",
-        "text": "Des saignements au brossage sont souvent le premier signal. Sans soin, l'inflammation peut aller jusqu'à la perte des dents."
+        "text": "Des saignements au brossage sont souvent le premier signal. Sans soin, l'inflammation peut aller jusqu'à la perte des dents.",
+        "icon": "tooth"
       },
       {
         "title": "Un lien avec votre intestin",
-        "text": "Chaque jour, des bactéries orales rejoignent l'intestin. Les chercheurs étudient leur rôle dans des maladies comme celle de Crohn."
+        "text": "Chaque jour, des bactéries orales rejoignent l'intestin. Les chercheurs étudient leur rôle dans des maladies comme celle de Crohn.",
+        "icon": "gut"
       },
       {
         "title": "Et bien au-delà",
-        "text": "Diabète de type 2, polyarthrite, déclin cognitif, grossesse : la recherche multiplie les liens avec la santé des gencives."
+        "text": "Diabète de type 2, polyarthrite, déclin cognitif, grossesse : la recherche multiplie les liens avec la santé des gencives.",
+        "icon": "network"
       }
     ],
     "whyTitle": "Pourquoi analyser votre microbiote oral ?",
     "why": [
       {
         "title": "Comprendre les déséquilibres",
-        "text": "Mauvaise haleine, gencives qui saignent, caries à répétition : découvrez ce qui se cache derrière."
+        "text": "Mauvaise haleine, gencives qui saignent, caries à répétition : découvrez ce qui se cache derrière.",
+        "icon": "search"
       },
       {
         "title": "Agir plus tôt",
-        "text": "Votre santé orale reflète votre santé globale. La comprendre, c'est agir avant qu'un déséquilibre ne s'installe."
+        "text": "Votre santé orale reflète votre santé globale. La comprendre, c'est agir avant qu'un déséquilibre ne s'installe.",
+        "icon": "bolt"
       },
       {
         "title": "Un plan à votre mesure",
-        "text": "Des recommandations personnalisées : hygiène, alimentation, habitudes du quotidien."
+        "text": "Des recommandations personnalisées : hygiène, alimentation, habitudes du quotidien.",
+        "icon": "target"
       }
     ]
   },
@@ -145,19 +157,23 @@
     "highlights": [
       {
         "value": "~1 min",
-        "label": "Prélèvement de salive"
+        "label": "Prélèvement de salive",
+        "icon": "clock"
       },
       {
         "value": "À domicile",
-        "label": "Sans rendez-vous"
+        "label": "Sans rendez-vous",
+        "icon": "home"
       },
       {
         "value": "Sans engagement",
-        "label": "Un test à l'unité"
+        "label": "Un test à l'unité",
+        "icon": "check"
       },
       {
         "value": "{delai}",
-        "label": "Résultats dans l'app"
+        "label": "Résultats dans l'app",
+        "icon": "phone"
       }
     ],
     "includedTitle": "Ce qui est inclus",
@@ -242,15 +258,18 @@
     "points": [
       {
         "title": "Une méthode comparée",
-        "text": "Avant de choisir la salive, nous avons comparé cinq méthodes de prélèvement sur huit patients. La salive est celle que nous avons retenue : fiable et simple à réaliser chez soi."
+        "text": "Avant de choisir la salive, nous avons comparé cinq méthodes de prélèvement sur huit patients. La salive est celle que nous avons retenue : fiable et simple à réaliser chez soi.",
+        "icon": "flask"
       },
       {
         "title": "Un score validé médicalement",
-        "text": "Votre score de risque est construit et validé avec le Dr Demoulin et notre comité scientifique de chirurgiens-dentistes."
+        "text": "Votre score de risque est construit et validé avec le Dr Demoulin et notre comité scientifique de chirurgiens-dentistes.",
+        "icon": "award"
       },
       {
         "title": "Vos données protégées",
-        "text": "Vos données de santé sont hébergées en France, [certification HDS à confirmer]. Elles ne sont jamais revendues."
+        "text": "Vos données de santé sont hébergées en France, [certification HDS à confirmer]. Elles ne sont jamais revendues.",
+        "icon": "shield"
       }
     ]
   },

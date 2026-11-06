@@ -13,8 +13,10 @@ import { z } from 'astro/zod';
  */
 
 const cta = z.object({ label: z.string(), href: z.string() });
-const stat = z.object({ value: z.string(), label: z.string() });
-const point = z.object({ title: z.string(), text: z.string() });
+// Icône facultative (voir src/components/Icon.astro pour la liste des noms).
+const icon = z.string().default('');
+const stat = z.object({ value: z.string(), label: z.string(), icon });
+const point = z.object({ title: z.string(), text: z.string(), icon });
 
 // Les champs image facultatifs : Decap écrit « "" » quand l'image est retirée.
 const optionalImage = (image: any) => z.union([image(), z.literal('')]).optional();
@@ -58,7 +60,7 @@ const home = defineCollection({
               alt: z.string(),
               image: optionalImage(image),
               // Visuel affiché tant qu'aucune photo n'est fournie.
-              mockup: z.enum(['photo', 'kit', 'app']).default('photo'),
+              mockup: z.enum(['photo', 'kit', 'app', 'bathroom', 'sample']).default('photo'),
               photoNote: z.string().default(''),
               kitLines: z.array(z.string()).default([]),
               app: z

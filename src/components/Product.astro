@@ -1,10 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Visual from './Visual.astro';
+import Icon from './Icon.astro';
+import KitMockup from './KitMockup.astro';
 import { fmt, paragraphs, plain, type Vars } from '../lib/text';
 
-interface Props { data: CollectionEntry<'home'>['data']['product']; price: string; vars: Vars }
-const { data, price, vars } = Astro.props;
+interface Props { data: CollectionEntry<'home'>['data']['product']; price: string; brand: string; kitLines: string[]; vars: Vars }
+const { data, price, brand, kitLines, vars } = Astro.props;
 ---
 
 <section class="section product" id="offres" aria-labelledby="product-title">
@@ -25,7 +27,9 @@ const { data, price, vars } = Astro.props;
         <p class="pilot caption" set:html={fmt(data.pilotNote, vars)} />
       </div>
       <div class="media" data-reveal>
-        <Visual image={data.image} alt={plain(data.imageAlt, vars)} placeholder={data.imageLabel} ratio="1 / 1" />
+        <Visual image={data.image} alt={plain(data.imageAlt, vars)} placeholder={data.imageLabel} ratio="1 / 1">
+          <KitMockup brand={brand} lines={kitLines} vars={vars} />
+        </Visual>
       </div>
     </div>
 
@@ -33,6 +37,7 @@ const { data, price, vars } = Astro.props;
       {
         data.highlights.map((h) => (
           <li>
+            {h.icon && <span class="stat-icon"><Icon name={h.icon} /></span>}
             <span class="stat-value" set:html={fmt(h.value, vars)} />
             <span class="stat-label" set:html={fmt(h.label, vars)} />
           </li>

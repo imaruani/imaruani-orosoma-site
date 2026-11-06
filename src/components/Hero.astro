@@ -1,12 +1,13 @@
 ---
 import Visual from './Visual.astro';
 import SlideMockup from './SlideMockup.astro';
+import Icon from './Icon.astro';
 import { fmt, plain, type Vars } from '../lib/text';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   hero: CollectionEntry<'home'>['data']['hero'];
-  keyPoints: { value: string; label: string }[];
+  keyPoints: { value: string; label: string; icon: string }[];
   price: string;
   brand: string;
   vars: Vars;
@@ -96,6 +97,7 @@ const slides = hero.slides;
       {
         keyPoints.map((k) => (
           <li>
+            {k.icon && <span class="stat-icon"><Icon name={k.icon} /></span>}
             <span class="stat-value" set:html={fmt(k.value, vars)} />
             <span class="stat-label" set:html={fmt(k.label, vars)} />
           </li>

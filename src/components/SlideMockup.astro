@@ -1,25 +1,16 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { fmt, type Vars } from '../lib/text';
+import KitMockup from './KitMockup.astro';
+import Bathroom from './illustrations/Bathroom.astro';
+import Sample from './illustrations/Sample.astro';
 
 type Slide = CollectionEntry<'home'>['data']['hero']['slides'][number];
 interface Props { slide: Slide; brand: string; vars: Vars }
 const { slide, brand, vars } = Astro.props;
 ---
 
-{
-  slide.mockup === 'kit' && (
-    <div class="kit" aria-hidden="true">
-      <div class="kit-lid" />
-      <div class="kit-face">
-        <p class="kit-brand">{brand}</p>
-        <div class="kit-lines">
-          {slide.kitLines.map((l, i) => <p class:list={['kit-line', { 'kit-line-main': i === 0 }]} set:html={fmt(l, vars)} />)}
-        </div>
-      </div>
-    </div>
-  )
-}
+{slide.mockup === 'kit' && <KitMockup brand={brand} lines={slide.kitLines} vars={vars} />}
 {
   slide.mockup === 'app' && slide.app && (
     <div class="phone" aria-hidden="true">
@@ -45,6 +36,8 @@ const { slide, brand, vars } = Astro.props;
     </div>
   )
 }
+{slide.mockup === 'bathroom' && <div class="illu-wrap"><Bathroom /></div>}
+{slide.mockup === 'sample' && <div class="illu-wrap"><Sample /></div>}
 {
   slide.mockup === 'photo' && (
     <p class="photo-note">
@@ -56,24 +49,7 @@ const { slide, brand, vars } = Astro.props;
 }
 
 <style>
-  .kit { position: relative; width: min(300px, 80%); aspect-ratio: 4 / 5; }
-  .kit-lid { position: absolute; inset: 0 0 auto; height: 14%; background: #f3d9e5; border-radius: 10px 10px 0 0; }
-  .kit-face {
-    position: absolute;
-    inset: 12% 0 0;
-    background: #fff;
-    border-radius: 4px 4px 10px 10px;
-    border: 1px solid var(--color-line);
-    padding: 28px 24px;
-    display: flex;
-    flex-direction: column;
-  }
-  .kit-brand { font-family: var(--font-serif); font-weight: 300; font-size: 30px; letter-spacing: -0.02em; line-height: 1; }
-  .kit-lines { margin-top: auto; display: grid; gap: 6px; }
-  .kit-line { font-size: 12.5px; color: var(--color-text-2); line-height: 1.35; }
-  .kit-line-main { font-size: 15px; font-weight: 600; color: var(--color-accent); }
-  .kit-line:last-child { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--color-line); font-weight: 500; color: var(--color-text); }
-
+  .illu-wrap { width: min(400px, 100%); height: 100%; display: grid; place-items: center; }
   .gauge { position: relative; margin: 14px auto 0; width: 120px; height: 120px; }
   .gauge svg { width: 120px; height: 120px; }
   .gauge-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 22px; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--color-text); }

@@ -214,13 +214,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-/* Emplacements en attente de contenu : visibles volontairement. */
+/* Emplacements en attente de contenu : visibles volontairement, mais discrets. */
 .placeholder {
-  background: var(--color-placeholder-bg);
-  border-radius: 3px;
-  padding: 0 0.15em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  text-decoration: underline dashed var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  color: inherit;
 }
 
 /* --------------------------------------------------------------------------
@@ -313,7 +312,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--color-mist);
   border-radius: var(--radius-card);
 }
-.stats > li { padding: 28px 24px; }
+.stats > li { padding: 28px 24px; display: flex; flex-direction: column; }
+.stats .stat-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-accent);
+}
 .stats > li + li { border-left: 1px solid var(--color-line); }
 .stats .stat-value {
   display: block;
@@ -338,7 +347,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .stats > li + li { border-left: 0; }
   .stats > li:nth-child(even) { border-left: 1px solid var(--color-line); }
   .stats > li:nth-child(n + 3) { border-top: 1px solid var(--color-line); }
-  .stats .stat-value { font-size: 24px; }
+  .stats .stat-value { font-size: 20px; }
+  .stats .stat-icon { width: 36px; height: 36px; margin-bottom: 12px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -468,3 +478,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .visual-mockup .phone { flex: none; width: 270px; height: 570px; max-height: none; transform: scale(var(--phone-scale, 0.9)); }
 @media (max-width: 640px) { .visual-mockup .phone { transform: scale(var(--phone-scale, 0.56)); } }
 @media (max-width: 640px) { .visual-mockup { padding: 52px 16px 56px; } }
+
+/* Bande pleine largeur pour rythmer la page */
+.band { background: var(--color-mist); padding-block: var(--section-space); }
+.band + .section, .section + .band { margin-top: 0; }
+@media (max-width: 900px) { body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }

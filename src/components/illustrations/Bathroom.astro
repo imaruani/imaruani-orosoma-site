@@ -1,0 +1,52 @@
+---
+// Illustration « Au quotidien » : le kit dans une salle de bain (en attendant la photo).
+---
+<svg class="illu" viewBox="0 0 400 500" role="presentation" aria-hidden="true">
+  <polygon class="light" points="0,0 150,0 330,500 120,500" />
+  <path class="paper" d="M115 245V135a85 85 0 0 1 170 0v110z" />
+  <path class="line" d="M115 245V135a85 85 0 0 1 170 0v110z" fill="none" />
+  <path class="glint" d="M150 120l40-40M150 150l70-70" />
+  <rect class="soft" x="55" y="300" width="290" height="10" rx="5" />
+  <g>
+    <rect class="paper line" x="150" y="206" width="92" height="94" rx="7" />
+    <rect class="lid" x="150" y="206" width="92" height="18" rx="7" />
+    <rect class="lid" x="150" y="216" width="92" height="8" />
+    <text class="brand" x="162" y="252">Mira</text>
+    <text class="brand" x="162" y="270">Health</text>
+    <rect class="accent" x="162" y="282" width="34" height="4" rx="2" />
+  </g>
+  <g>
+    <rect class="paper line" x="256" y="244" width="20" height="56" rx="10" />
+    <rect class="accent" x="253" y="234" width="26" height="14" rx="4" />
+    <path class="tint" d="M259 280h14v8a7 7 0 0 1-14 0z" />
+  </g>
+  <g>
+    <path class="leaf" d="M100 262c-14-18-12-38 2-48 6 16 6 32-2 48z" />
+    <path class="leaf" d="M106 262c4-20 18-32 34-30-4 16-16 26-34 30z" />
+    <path class="leaf" d="M98 264c-16-6-26-18-24-32 14 4 22 16 24 32z" />
+    <rect class="pot" x="84" y="262" width="40" height="38" rx="8" />
+  </g>
+  <g>
+    <rect class="accent-soft" x="292" y="250" width="12" height="40" rx="6" transform="rotate(10 298 270)" />
+    <rect class="paper line" x="286" y="266" width="34" height="34" rx="6" />
+  </g>
+  <path class="paper line" d="M75 368h250a0 0 0 0 1 0 0c0 30-25 52-55 52H130c-30 0-55-22-55-52z" />
+  <path class="line" d="M200 368v-24h22" fill="none" />
+  <rect class="soft" x="62" y="362" width="276" height="10" rx="5" />
+</svg>
+
+<style>
+  .illu { width: 100%; height: 100%; }
+  .light { fill: #fff; opacity: 0.35; }
+  .paper { fill: #fff; }
+  .line { stroke: var(--color-line); stroke-width: 2; }
+  .glint { stroke: var(--color-blush); stroke-width: 6; stroke-linecap: round; fill: none; }
+  .soft { fill: var(--color-line); }
+  .lid { fill: #f3d9e5; }
+  .brand { font-family: var(--font-serif); font-weight: 300; font-size: 17px; fill: var(--color-text); }
+  .accent { fill: var(--color-accent); }
+  .accent-soft { fill: var(--color-accent); opacity: 0.55; }
+  .tint { fill: var(--color-blush); }
+  .leaf { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linejoin: round; }
+  .pot { fill: var(--color-text-2); }
+</style>
