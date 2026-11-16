@@ -1,6 +1,6 @@
-# Site pilote
+# Sana Health : site pilote
 
-Site de pré-lancement de la marque. Son objectif est de collecter des inscriptions à la liste d'attente du pilote (février 2027).
+Site de pré-lancement de Sana Health. Son objectif est de collecter des inscriptions à la liste d'attente du pilote (février 2027).
 
 - **Framework** : [Astro](https://astro.build) 7, site 100 % statique. Le JavaScript côté client se limite au carrousel, aux accordéons, au formulaire et aux apparitions au scroll.
 - **Contenu** : fichiers JSON et Markdown dans `src/content/` (Content Collections d'Astro), éditables via **Decap CMS** sur `/admin`.
@@ -96,7 +96,7 @@ Les schémas (`src/content.config.ts`) valident le contenu à chaque build. Une 
 ### Conventions d'écriture
 
 - **Emplacements à compléter** : un texte entre crochets, par exemple `[DÉLAI]` ou `[NOM DU LABORATOIRE]`, s'affiche **surligné en jaune** sur le site. Il reste visible tant que l'équipe n'a pas fourni la donnée. Supprimer les crochets une fois la donnée connue.
-- **Variables** : `{prix}`, `{pilote}` et `{delai}` dans n'importe quel texte sont remplacés par le prix, la date du pilote et le délai des résultats définis dans les réglages. Il suffit donc de les modifier une fois (le délai apparaît dans le bandeau du hero, la fiche produit, le parcours, l'écran de l'application et la FAQ).
+- **Variables** : `{marque}`, `{prix}`, `{pilote}` et `{delai}` dans n'importe quel texte sont remplacés par le nom de la marque, le prix, la date du pilote et le délai des résultats définis dans les réglages. Il suffit donc de les modifier une fois (le délai apparaît dans le bandeau du hero, la fiche produit, le parcours, l'écran de l'application et la FAQ).
 - **Carrousel** : tant qu'une diapositive n'a pas de photo, elle affiche une maquette (boîte du kit, écran de l'application) ou un emplacement photo. Dès qu'une photo est ajoutée, elle la remplace.
 - **Paragraphes** : dans les champs longs, une ligne vide sépare deux paragraphes.
 - **Images absentes** : sans image, un bloc rose « Visuel à fournir » s'affiche à la place.

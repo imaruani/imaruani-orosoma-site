@@ -5,7 +5,7 @@ const escape = (s: string) =>
 
 export type Vars = Record<string, string>;
 
-/** Remplace les variables {prix}, {pilote} et {delai} définies dans les réglages du site. */
+/** Remplace les variables {prix}, {pilote}, {delai} et {marque} définies dans les réglages du site. */
 export const interpolate = (s: string, vars: Vars) =>
   s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? vars[k] : m));
 
@@ -29,6 +29,6 @@ export async function loadSite() {
   const homeEntry = await getEntry('home', 'home');
   if (!settingsEntry || !homeEntry) throw new Error('Contenu du site introuvable dans src/content/site/');
   const settings = settingsEntry.data;
-  const vars: Vars = { prix: settings.price, pilote: settings.pilotDate, delai: settings.resultsDelay };
+  const vars: Vars = { prix: settings.price, pilote: settings.pilotDate, delai: settings.resultsDelay, marque: settings.brand };
   return { settings, home: homeEntry.data, vars };
 }

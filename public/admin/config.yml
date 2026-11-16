@@ -34,7 +34,7 @@ collections:
         label: Réglages généraux (prix, date du pilote, liens)
         file: src/content/site/settings.json
         fields:
-          - { name: brand, label: Nom de la marque, widget: string }
+          - { name: brand, label: "Nom de la marque. Utilisable dans les textes avec {marque}", widget: string }
           - { name: baseline, label: Baseline (pied de page), widget: string }
           - { name: price, label: "Prix (ex. 200 €). Utilisable dans les textes avec {prix}", widget: string }
           - { name: pilotDate, label: "Date du pilote (ex. février 2027). Utilisable avec {pilote}", widget: string }
@@ -42,7 +42,7 @@ collections:
           - { name: contactEmail, label: E-mail de contact, widget: string }
           - { name: instagramUrl, label: Lien Instagram, widget: string }
           - { name: linkedinUrl, label: Lien LinkedIn, widget: string }
-          - { name: copyright, label: "Copyright (ex. © 2027 Marque.)", widget: string, required: false }
+          - { name: copyright, label: "Copyright (ex. © 2027 Sana Health.)", widget: string, required: false }
           - { name: disclaimer, label: Mention de prévention (pied de page), widget: text }
           - { name: seoTitle, label: "SEO : titre de la page d'accueil", widget: string }
           - { name: seoDescription, label: "SEO : description de la page d'accueil", widget: text }
