@@ -73,10 +73,10 @@ const { data, price, brand, kitLines, vars } = Astro.props;
   }
   /* Desktop : photo à gauche, texte à droite (le texte reste premier dans le HTML). */
   .media { order: -1; }
-  .subtitle { margin-top: 16px; font-family: var(--font-serif); font-weight: 300; font-size: 26px; line-height: 1.25; }
+  .subtitle { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-display); font-size: 26px; line-height: 1.25; }
   .desc { margin-top: 20px; display: grid; gap: 14px; max-width: 34em; }
   .price { margin-top: 32px; display: flex; align-items: baseline; gap: 12px; }
-  .price-value { font-family: var(--font-serif); font-weight: 300; font-size: 48px; line-height: 1; letter-spacing: -0.01em; }
+  .price-value { font-family: var(--font-display); font-weight: var(--fw-display); font-size: 48px; line-height: 1; letter-spacing: -0.01em; }
   .cta { margin-top: 24px; }
   .pilot { margin-top: 16px; max-width: 34em; }
   .highlights { margin-top: 64px; }

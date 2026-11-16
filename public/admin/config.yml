@@ -90,6 +90,7 @@ collections:
                   - { name: label, label: Libellé, widget: string }
                   - { name: href, label: Destination, widget: string }
               - { name: carouselLabel, label: Nom du carrousel (accessibilité), widget: string }
+              - { name: marquee, label: Bandeau défilant sous le hero, widget: list, required: false, field: { name: item, label: Texte, widget: string } }
               - name: slides
                 label: Diapositives du carrousel
                 widget: list
@@ -257,6 +258,15 @@ collections:
                   - { name: title, label: Titre, widget: string }
                   - { name: text, label: Texte, widget: text }
                   - { name: icon, label: Icône, widget: select, required: false, options: [{ label: "Goutte", value: drop }, { label: "Bactérie", value: microbe }, { label: "Horloge", value: clock }, { label: "Courbe", value: trend }, { label: "Cœur", value: heart }, { label: "Dent", value: tooth }, { label: "Intestin", value: gut }, { label: "Silhouette", value: body }, { label: "Réseau", value: network }, { label: "Loupe", value: search }, { label: "Éclair", value: bolt }, { label: "Cible", value: target }, { label: "Maison", value: home }, { label: "Coche", value: check }, { label: "Téléphone", value: phone }, { label: "Bouclier", value: shield }, { label: "Fiole", value: flask }, { label: "Médaille", value: award }] }
+
+          - name: manifesto
+            label: "Manifeste (phrase qui s'allume au défilement)"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Surtitre, widget: string, required: false }
+              - { name: text, label: Phrase, widget: text }
+              - { name: highlight, label: "Mots mis en lumière (tels qu'écrits, ponctuation comprise)", widget: list, required: false, field: { name: word, label: Mot, widget: string } }
 
           - name: faq
             label: "7. FAQ"

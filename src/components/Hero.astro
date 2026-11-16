@@ -10,16 +10,22 @@ interface Props {
   keyPoints: { value: string; label: string; icon: string }[];
   price: string;
   brand: string;
+  pilotDate: string;
+  delay: string;
+  marquee: string[];
   vars: Vars;
 }
-const { hero, keyPoints, price, brand, vars } = Astro.props;
+const { hero, keyPoints, price, brand, pilotDate, delay, marquee, vars } = Astro.props;
 const slides = hero.slides;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
+  <canvas class="hero-canvas" data-microbiome aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-title" set:html={fmt(hero.title, vars)} />
+      <p class="badge glass"><span class="pulse" aria-hidden="true"></span>Liste d'attente ouverte · Pilote {pilotDate}</p>
+      <h1 id="hero-title" class="grad-text" set:html={fmt(hero.title, vars)} />
       <p class="tagline" set:html={fmt(hero.tagline, vars)} />
       <p class="hero-text muted" set:html={fmt(hero.text, vars)} />
       <p class="price">
@@ -32,6 +38,18 @@ const slides = hero.slides;
       </div>
     </div>
 
+    <div class="carousel-wrap corners">
+      <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
+      <div class="hud hud-a" aria-hidden="true">
+        <span class="mono">Analyse · microbiote</span>
+        <b><span data-hud-count="500">0</span>+<small>bactéries</small></b>
+        <div class="bar"><i data-hud-bar></i></div>
+      </div>
+      <div class="hud hud-b" aria-hidden="true">
+        <span class="mono">Résultats</span>
+        <b>{delay}</b>
+        <div class="bar"><i style="--w: 100%"></i></div>
+      </div>
     <div
       class="carousel"
       role="region"
@@ -90,10 +108,11 @@ const slides = hero.slides;
         </div>
       </div>
     </div>
+    </div>
   </div>
 
   <div class="container">
-    <ul class="stats keypoints" data-reveal>
+    <ul class="stats keypoints" data-reveal data-countup>
       {
         keyPoints.map((k) => (
           <li>
@@ -105,10 +124,54 @@ const slides = hero.slides;
       }
     </ul>
   </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => marquee.map((m) => <span class="marquee-item" set:html={fmt(m, vars)} />))}
+    </div>
+  </div>
 </section>
 
 <style>
-  .hero { padding-top: 64px; }
+  .hero { position: relative; isolation: isolate; margin-top: -86px; padding-top: 150px; overflow: hidden; }
+  .carousel-wrap { position: relative; }
+  .hud-a { top: 18%; left: -48px; }
+  .hud-b { bottom: 18%; right: -36px; }
+  @media (max-width: 1100px) { .hud-a { left: 12px; top: 56px; } .hud-b { right: 12px; bottom: 64px; } }
+  @media (max-width: 640px) { .hud { min-width: 0; padding: 8px 10px; } .hud b { font-size: 16px; } .hud-b { display: none; } }
+  .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .hero-glow {
+    position: absolute;
+    z-index: -1;
+    inset: -20% -10% auto auto;
+    width: 70vw;
+    height: 70vw;
+    max-width: 900px;
+    max-height: 900px;
+    background: radial-gradient(closest-side, rgb(255 140 200 / 0.45), rgb(214 180 255 / 0.18) 55%, transparent);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 12px;
+    margin-bottom: 28px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
+  .pulse::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--color-accent); opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse::after { animation: pulse 2s ease-out infinite; }
+  }
+  @keyframes pulse { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(2.2); opacity: 0; } }
+  .hero :global(.carousel .visual) {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.8), 0 40px 120px -30px rgb(185 38 120 / 0.45);
+  }
+  .keypoints { margin-bottom: 72px; }
   .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
@@ -117,15 +180,15 @@ const slides = hero.slides;
   }
   .tagline {
     margin-top: 28px;
-    font-family: var(--font-serif);
-    font-weight: 300;
+    font-family: var(--font-display);
+    font-weight: var(--fw-display);
     font-size: 28px;
     line-height: 1.25;
     color: var(--color-text);
   }
   .hero-text { margin-top: 20px; max-width: 34em; }
   .price { margin-top: 32px; display: flex; align-items: baseline; gap: 12px; }
-  .price-value { font-family: var(--font-serif); font-weight: 300; font-size: 40px; line-height: 1; letter-spacing: -0.01em; }
+  .price-value { font-family: var(--font-display); font-weight: var(--fw-display); font-size: 40px; line-height: 1; letter-spacing: -0.01em; }
   .actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 
   .carousel { position: relative; }
@@ -199,7 +262,7 @@ const slides = hero.slides;
     .tagline { font-size: 24px; }
   }
   @media (max-width: 640px) {
-    .hero { padding-top: 32px; }
+    .hero { padding-top: 112px; }
     .hero-grid { grid-template-columns: 1fr; gap: 40px; }
     .tagline { margin-top: 20px; font-size: 22px; }
     .price-value { font-size: 34px; }
@@ -211,5 +274,7 @@ const slides = hero.slides;
 
 <script>
   import { initCarousel } from '../scripts/carousel';
+  import { initMicrobiome } from '../scripts/microbiome';
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(initCarousel);
+  document.querySelectorAll<HTMLCanvasElement>('[data-microbiome]').forEach(initMicrobiome);
 </script>

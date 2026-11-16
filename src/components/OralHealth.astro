@@ -25,8 +25,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <ul class="dyk-grid" aria-labelledby="dyk-title">
           {
             data.didYouKnow.map((item, i) => (
-              <li class:list={['dyk-card', { featured: i === 0 }]}>
-                <span class="dyk-icon"><Icon name={item.icon || 'check'} size={i === 0 ? 26 : 22} /></span>
+              <li class:list={['dyk-card', 'spot', 'scan', { featured: i === 0 }]} style={`--d: ${i * 1.1}s`}>
+                <div class="card-top">
+                  <span class="dyk-icon"><Icon name={item.icon || 'check'} size={i === 0 ? 26 : 22} /></span>
+                  <span class="mono card-num">{pad(i + 1)}</span>
+                </div>
                 <h3 set:html={fmt(item.title, vars)} />
                 <p set:html={fmt(item.text, vars)} />
               </li>
@@ -42,7 +45,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <h3 class="why-title" set:html={fmt(data.whyTitle, vars)} />
           <ol class="why-list">
             {data.why.map((w, i) => (
-              <li>
+              <li class="spot">
                 <div class="why-head">
                   <span class="why-icon"><Icon name={w.icon || 'check'} /></span>
                   <span class="num why-num" aria-hidden="true">{pad(i + 1)}</span>
@@ -78,11 +81,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
     padding: 24px;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
-    background: var(--color-bg);
+    background: var(--color-mist);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease);
   }
-  .dyk-card:hover { border-color: #d9b3c5; transform: translateY(-2px); }
-  .dyk-card h3 { font-size: 22px; line-height: 1.2; }
+  .dyk-card:hover { border-color: rgb(255 116 184 / 0.4); transform: translateY(-3px); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .card-num { color: var(--color-text-3); }
+  .dyk-card h3 { font-size: 24px; line-height: 1.1; letter-spacing: -0.03em; }
   .dyk-card p { font-size: 15.5px; line-height: 1.5; color: var(--color-text-2); }
   .dyk-icon {
     display: grid;
@@ -90,26 +97,34 @@ const pad = (n: number) => String(n).padStart(2, '0');
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(--color-blush);
+    background: var(--color-glow-soft);
     color: var(--color-accent);
-    margin-bottom: 4px;
   }
   .featured {
     grid-column: 1 / -1;
-    background: var(--color-blush);
+    background: radial-gradient(120% 140% at 100% 0%, #ff8cc4 0%, var(--color-accent) 45%, var(--color-deep) 100%);
     border-color: transparent;
+    color: #fff;
+    box-shadow: 0 30px 80px -30px rgb(185 38 120 / 0.6);
     padding: 32px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
   }
-  .featured h3 { font-size: 32px; max-width: 16em; }
+  .featured h3, .featured p { color: #fff; }
+  .featured p { opacity: 0.92; }
+  .featured h3 { font-size: clamp(32px, 3.6vw, 52px); max-width: 14em; margin-top: auto; }
   .featured p { font-size: var(--fs-body); max-width: 34em; }
-  .featured .dyk-icon { background: var(--color-accent); color: #fff; width: 52px; height: 52px; }
+  .featured .dyk-icon { background: rgb(255 255 255 / 0.12); color: #fff; width: 52px; height: 52px; }
+  .featured .card-num { color: #fff; opacity: 0.8; }
 
   .why { margin-top: 120px; }
   .why-title { font-size: 44px; max-width: 16em; }
   .why-list { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .why-list li { padding: 28px; border-radius: var(--radius-card); background: var(--color-mist); }
+  .why-list li { padding: 28px; border-radius: var(--radius-card); background: var(--color-mist); border: 1px solid var(--color-line); transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
+  .why-list li:hover { border-color: rgb(255 116 184 / 0.4); transform: translateY(-3px); }
   .why-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-  .why-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--color-accent); }
+  .why-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-glow-soft); color: var(--color-accent); }
   .why-num { font-size: 28px; line-height: 1; }
   .why-list h4 {
     font-family: var(--font-sans);

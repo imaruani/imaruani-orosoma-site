@@ -1,10 +1,11 @@
 ---
-import '@fontsource/newsreader/latin-300.css';
 import '@fontsource/schibsted-grotesk/latin-400.css';
 import '@fontsource/schibsted-grotesk/latin-500.css';
 import '@fontsource/schibsted-grotesk/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
 import '../styles/global.css';
-import serifFont from '@fontsource/newsreader/files/newsreader-latin-300-normal.woff2?url';
+import displayFont from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-500-normal.woff2?url';
 import sansFont from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -33,10 +34,10 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#12060c" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
@@ -56,6 +57,8 @@ const ogImage = new URL('/og-image.png', Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
     <Header home={home} />
     <main id="contenu" tabindex="-1">
       <slot />
@@ -63,6 +66,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <Footer />
     <script>
       import '../scripts/reveal';
+      import '../scripts/fx';
     </script>
   </body>
 </html>

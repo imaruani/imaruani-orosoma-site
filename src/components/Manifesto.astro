@@ -1,0 +1,24 @@
+---
+import { interpolate, type Vars } from '../lib/text';
+interface Props { data?: { eyebrow: string; text: string; highlight: string[] }; vars: Vars }
+const { data, vars } = Astro.props;
+const words = data ? interpolate(data.text, vars).split(/\s+/).filter(Boolean) : [];
+---
+
+{
+  data && (
+    <section class="section manifesto" aria-label={data.eyebrow || 'Manifeste'}>
+      <div class="container">
+        {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+        <p data-manifesto>
+          {words.map((w, i) => (
+            <>
+              <span class:list={['w', { hot: data.highlight.includes(w) }]}>{w}</span>
+              {i < words.length - 1 ? ' ' : ''}
+            </>
+          ))}
+        </p>
+      </div>
+    </section>
+  )
+}

@@ -9,7 +9,7 @@ const link = (href: string) => (home || !href.startsWith('#') ? href : `/${href}
 
 <header class="site-header" data-header>
   <div class="container bar">
-    <a class="logo" href={home ? '#contenu' : '/'} aria-label={`${settings.brand}, accueil`}>{settings.brand}</a>
+    <a class="logo" href={home ? '#contenu' : '/'} aria-label={`${settings.brand}, accueil`}><span class="mark" aria-hidden="true"></span>{settings.brand}</a>
     <nav class="nav" aria-label="Navigation principale">
       <ul>
         {settings.nav.map((item) => <li><a href={link(item.href)}>{item.label}</a></li>)}
@@ -39,23 +39,36 @@ const link = (href: string) => (home || !href.startsWith('#') ? href : `/${href}
 <style>
   .site-header {
     position: sticky;
-    top: 0;
+    top: calc(12px + env(safe-area-inset-top, 0px));
     z-index: 50;
-    background: rgb(255 255 255 / 0.92);
-    backdrop-filter: saturate(1.4) blur(10px);
-    -webkit-backdrop-filter: saturate(1.4) blur(10px);
-    border-bottom: 1px solid var(--color-line);
+    width: min(1296px, calc(100% - 24px));
+    margin: 12px auto 0;
+    border: 1px solid var(--color-line);
+    border-radius: 28px;
+    background: rgb(255 255 255 / 0.72);
+    box-shadow: 0 10px 40px -20px rgb(185 38 120 / 0.35);
+    backdrop-filter: saturate(1.4) blur(18px);
+    -webkit-backdrop-filter: saturate(1.4) blur(18px);
   }
-  .bar { display: flex; align-items: center; gap: 32px; min-height: var(--header-h); }
+  .site-header .container { padding-inline: 10px 10px; padding-left: 22px; }
+  .bar { display: flex; align-items: center; gap: 32px; min-height: 60px; }
   .logo {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: 26px;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: var(--fw-display);
+    font-size: 20px;
+    letter-spacing: -0.03em;
     text-decoration: none;
     color: var(--color-text);
     white-space: nowrap;
     padding-block: 8px;
+  }
+  .logo { display: inline-flex; align-items: center; gap: 10px; }
+  .mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: radial-gradient(circle at 35% 35%, #ffd0e6, var(--color-accent) 45%, var(--color-btn) 75%);
+    box-shadow: 0 0 14px rgb(255 116 184 / 0.55);
   }
   .nav { margin-left: auto; }
   .nav ul { display: flex; gap: 28px; }
@@ -63,8 +76,10 @@ const link = (href: string) => (home || !href.startsWith('#') ? href : `/${href}
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 15px;
-    font-weight: 500;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--color-text-2);
     text-decoration: none;
     transition: color var(--duration) var(--ease);
@@ -88,15 +103,15 @@ const link = (href: string) => (home || !href.startsWith('#') ? href : `/${href}
   .burger[aria-expanded='true'] .burger-lines span:first-child { top: 5px; transform: rotate(45deg); }
   .burger[aria-expanded='true'] .burger-lines span:last-child { top: 5px; transform: rotate(-45deg); }
 
-  .mobile-menu { border-top: 1px solid var(--color-line); background: var(--color-bg); }
+  .mobile-menu { border-top: 1px solid var(--color-line); }
   .mobile-menu nav { padding-block: 8px 24px; }
   .mobile-menu li { border-bottom: 1px solid var(--color-line); }
   .mobile-menu li a {
     display: flex;
     align-items: center;
     min-height: 56px;
-    font-family: var(--font-serif);
-    font-weight: 300;
+    font-family: var(--font-display);
+    font-weight: var(--fw-display);
     font-size: 26px;
     color: var(--color-text);
     text-decoration: none;
@@ -116,7 +131,7 @@ const link = (href: string) => (home || !href.startsWith('#') ? href : `/${href}
       right: 0;
       bottom: 0;
       padding: 12px max(20px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
-      background: rgb(255 255 255 / 0.94);
+      background: rgb(255 255 255 / 0.85);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--color-line);
@@ -127,7 +142,7 @@ const link = (href: string) => (home || !href.startsWith('#') ? href : `/${href}
     .sticky-cta.is-shown { transform: none; }
   }
   @media (max-width: 640px) {
-    .logo { font-size: 22px; }
+    .logo { font-size: 19px; }
   }
 </style>
 

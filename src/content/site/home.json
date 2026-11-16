@@ -66,6 +66,14 @@
         "mockup": "sample",
         "photoNote": "[Photo : le prélèvement de salive, gros plan]"
       }
+    ],
+    "marquee": [
+      "Plus de 500 bactéries analysées",
+      "Score de risque de 0 à 100",
+      "Résultats sous {delai}",
+      "Prélèvement à domicile",
+      "Recommandations validées par des chirurgiens-dentistes",
+      "Sans engagement"
     ]
   },
   "keyPoints": [
@@ -330,5 +338,13 @@
     "errorNetwork": "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.",
     "errorRateLimit": "Trop de tentatives. Merci de réessayer dans quelques minutes.",
     "note": ""
+  },
+  "manifesto": {
+    "eyebrow": "Manifeste",
+    "text": "Votre santé orale reflète votre santé globale. La comprendre, c'est agir avant.",
+    "highlight": [
+      "globale.",
+      "avant."
+    ]
   }
 }

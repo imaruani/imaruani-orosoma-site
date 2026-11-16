@@ -150,6 +150,12 @@ public/admin/            Decap CMS
 
 **Design system** : toutes les couleurs, tailles et espacements sont des variables CSS définies une seule fois dans `src/styles/global.css`. Breakpoints : mobile jusqu'à 640 px, tablette jusqu'à 1024 px.
 
+**Direction artistique (Sana Health)** : univers lumineux et futuriste, inspiré du teaser MIRI.
+- Polices : Schibsted Grotesk (titres et texte), JetBrains Mono (étiquettes et données). Newsreader n'est plus utilisée.
+- Fond blanc rosé avec grille fine et reflets, surfaces en verre clair, accent magenta `#B92678`.
+- Interactions : microbiote animé dans le hero (`src/scripts/microbiome.ts`, réagit à la souris), panneaux « d'analyse », bandeau défilant, projecteur sous la souris et ligne de balayage sur les cartes, compteurs animés, ligne du parcours qui s'allume au défilement, manifeste dont les mots s'allument, barre de progression de lecture (`src/scripts/fx.ts`).
+- Tout s'arrête ou se fige si l'utilisateur a demandé moins d'animations.
+
 **Accessibilité** :
 - carrousel avec `aria-roledescription="carrousel"`, pause au survol, au focus et via un bouton, sans défilement automatique si l'utilisateur demande moins d'animations ;
 - accordéons avec `button`, `aria-expanded` et `aria-controls` ;

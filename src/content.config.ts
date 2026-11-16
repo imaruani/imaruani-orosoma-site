@@ -53,6 +53,7 @@ const home = defineCollection({
         primaryCta: cta,
         secondaryCta: cta,
         carouselLabel: z.string(),
+        marquee: z.array(z.string()).default([]),
         slides: z
           .array(
             z.object({
@@ -127,6 +128,9 @@ const home = defineCollection({
         }),
         points: z.array(point),
       }),
+      manifesto: z
+        .object({ eyebrow: z.string().default(''), text: z.string(), highlight: z.array(z.string()).default([]) })
+        .optional(),
       faq: z.object({
         eyebrow: z.string().default(''),
         title: z.string(),

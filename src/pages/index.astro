@@ -6,6 +6,7 @@ import Product from '../components/Product.astro';
 import Journey from '../components/Journey.astro';
 import Science from '../components/Science.astro';
 import Faq from '../components/Faq.astro';
+import Manifesto from '../components/Manifesto.astro';
 import Waitlist from '../components/Waitlist.astro';
 import { interpolate, loadSite } from '../lib/text';
 
@@ -30,7 +31,16 @@ const jsonLd = [
 
 <BaseLayout home>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <Hero hero={home.hero} keyPoints={home.keyPoints} price={settings.price} brand={settings.brand} vars={vars} />
+  <Hero
+    hero={home.hero}
+    keyPoints={home.keyPoints}
+    price={settings.price}
+    brand={settings.brand}
+    pilotDate={settings.pilotDate}
+    delay={settings.resultsDelay}
+    marquee={home.hero.marquee}
+    vars={vars}
+  />
   <OralHealth data={home.oralHealth} vars={vars} />
   <Product
     data={home.product}
@@ -40,6 +50,7 @@ const jsonLd = [
     vars={vars}
   />
   <Journey data={home.journey} brand={settings.brand} vars={vars} />
+  <Manifesto data={home.manifesto} vars={vars} />
   <Science data={home.science} vars={vars} />
   <Faq data={home.faq} contactHref={contactHref} vars={vars} />
   <Waitlist data={home.waitlist} vars={vars} />
