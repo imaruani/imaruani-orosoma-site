@@ -7,7 +7,7 @@ const words = data ? interpolate(data.text, vars).split(/\s+/).filter(Boolean) :
 
 {
   data && (
-    <section class="section manifesto" aria-label={data.eyebrow || 'Manifeste'}>
+    <section class="section band band-powder manifesto" aria-label={data.eyebrow || 'Manifeste'}>
       <div class="container">
         {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
         <p data-manifesto>

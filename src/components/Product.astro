@@ -3,7 +3,6 @@ import type { CollectionEntry } from 'astro:content';
 import Visual from './Visual.astro';
 import Icon from './Icon.astro';
 import Carousel from './Carousel.astro';
-import PulseLine from './PulseLine.astro';
 import { fmt, paragraphs, plain, type Vars } from '../lib/text';
 
 type Slide = CollectionEntry<'home'>['data']['hero']['slides'][number];
@@ -15,14 +14,13 @@ const allSlides: Slide[] = data.image
   : slides;
 ---
 
-<section class="section product" id="offres" aria-labelledby="product-title">
+<section class="section band band-white product" id="offres" aria-labelledby="product-title">
   <div class="container">
     <div class="grid">
       <div class="copy" data-reveal>
         {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
         <h2 id="product-title" set:html={fmt(data.name, vars)} />
         <p class="subtitle" set:html={fmt(data.subtitle, vars)} />
-        <PulseLine />
         <div class="desc muted">
           {paragraphs(data.description).map((p) => <p set:html={fmt(p, vars)} />)}
         </div>
@@ -42,7 +40,6 @@ const allSlides: Slide[] = data.image
       {
         data.highlights.map((h) => (
           <li>
-            {h.icon && <span class="stat-icon"><Icon name={h.icon} /></span>}
             <span class="stat-value" set:html={fmt(h.value, vars)} />
             <span class="stat-label" set:html={fmt(h.label, vars)} />
           </li>

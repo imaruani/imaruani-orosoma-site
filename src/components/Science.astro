@@ -1,22 +1,18 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Visual from './Visual.astro';
-import Icon from './Icon.astro';
-import PulseLine from './PulseLine.astro';
 import { fmt, paragraphs, plain, type Vars } from '../lib/text';
 
 interface Props { data: CollectionEntry<'home'>['data']['science']; vars: Vars }
 const { data, vars } = Astro.props;
-const pad = (n: number) => String(n).padStart(2, '0');
 const e = data.expert;
 ---
 
-<section class="section science" id="science" aria-labelledby="science-title">
+<section class="section band band-white science" id="science" aria-labelledby="science-title">
   <div class="container">
     <div class="head" data-reveal>
       {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
       <h2 id="science-title" set:html={fmt(data.title, vars)} />
-      <PulseLine />
       <div class="lead intro">
         {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
       </div>
@@ -43,10 +39,6 @@ const e = data.expert;
       {
         data.points.map((pt, i) => (
           <li>
-            <div class="pt-head">
-              <span class="pt-icon"><Icon name={pt.icon || 'check'} /></span>
-              <span class="num pt-num" aria-hidden="true">{pad(i + 1)}</span>
-            </div>
             <h3 set:html={fmt(pt.title, vars)} />
             <p class="muted" set:html={fmt(pt.text, vars)} />
           </li>
@@ -75,7 +67,7 @@ const e = data.expert;
   .expert-spec { margin-top: 12px; font-weight: 500; color: var(--color-text-2); }
   .expert-bio { margin-top: 20px; display: grid; gap: 12px; max-width: 40em; }
   .points { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
-  .points li { padding-top: 24px; border-top: 1px solid var(--color-line); }
+  .points li { padding-top: 24px; border-top: 2px solid var(--rose); }
   .pt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
   .pt-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--powder); color: var(--rose-ink); }
   .pt-num { font-size: 28px; line-height: 1; }
@@ -92,7 +84,7 @@ const e = data.expert;
     font-size: 64px;
     color: var(--rose);
   }
-  .points h3 { font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-body); letter-spacing: 0; line-height: 1.35; margin-bottom: 10px; }
+  .points h3 { font-size: 22px; line-height: 1.2; margin-bottom: 12px; }
   .points p { font-size: var(--fs-body-sm); }
 
   @media (max-width: 1024px) {

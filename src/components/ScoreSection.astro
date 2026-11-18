@@ -10,7 +10,7 @@ const { data, vars } = Astro.props;
 
 {
   data && (
-    <section class="section score" id="score" aria-labelledby="score-title">
+    <section class="section band band-navy score" id="score" aria-labelledby="score-title">
       <div class="container grid">
         <div class="copy" data-reveal>
           {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
@@ -55,19 +55,25 @@ const { data, vars } = Astro.props;
     width: 100%;
     min-height: 60px;
     padding: 14px 18px;
-    border: 1px solid var(--line);
+    border: 1px solid rgb(255 255 255 / 0.14);
     border-radius: var(--radius);
-    background: var(--white);
+    background: rgb(255 255 255 / 0.04);
+    color: var(--white);
     text-align: left;
     cursor: pointer;
     transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease);
   }
   .level:hover { border-color: var(--rose); }
-  .level[aria-checked='true'] { background: var(--powder); border-color: var(--rose); }
-  .range { font-family: var(--font-display); font-size: 18px; color: var(--rose-ink); white-space: nowrap; }
-  .label { font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
-  .ltext { font-size: 15px; color: var(--text-2); }
-  .stage { display: grid; justify-items: center; gap: 16px; padding: 56px 32px 40px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); }
+  .level[aria-checked='true'] { background: rgb(254 44 119 / 0.14); border-color: var(--rose); }
+  .range { font-family: var(--font-display); font-size: 18px; color: var(--rose); white-space: nowrap; }
+  .label { font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); }
+  .ltext { font-size: 15px; color: rgb(255 255 255 / 0.75); }
+  .stage { position: relative; display: grid; justify-items: center; gap: 16px; padding: 56px 32px 40px; border-radius: var(--radius); background: radial-gradient(60% 60% at 50% 70%, rgb(254 44 119 / 0.25), transparent 70%), rgb(255 255 255 / 0.04); border: 1px solid rgb(255 255 255 / 0.12); }
+  .stage :global(.g-track) { stroke: rgb(255 255 255 / 0.14); }
+  .stage :global(.g-fill) { filter: drop-shadow(0 0 10px rgb(254 44 119 / 0.7)); }
+  .stage :global(.g-value) { color: var(--white); }
+  .stage :global(.g-sur), .stage :global(.g-label) { color: rgb(255 255 255 / 0.75); }
+  .score :global(.pulse-line) { color: var(--rose); }
   .note { text-align: center; }
   @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
   @media (max-width: 640px) {

@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { fmt, type Vars } from '../lib/text';
-import PulseLine from './PulseLine.astro';
 import Logo from './Logo.astro';
 
 interface Props { data: CollectionEntry<'home'>['data']['journey']; brand: string; vars: Vars }
@@ -15,7 +14,6 @@ const screen = data.appScreen;
     <div class="copy" data-reveal>
       {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
       <h2 id="journey-title" set:html={fmt(data.title, vars)} />
-      <PulseLine />
       {data.intro && <p class="lead intro" set:html={fmt(data.intro, vars)} />}
       <ol class="steps" data-timeline>
         {

@@ -358,9 +358,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Manifeste : les mots s'allument au défilement */
 .manifesto [data-manifesto] { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 5.4vw, 80px); line-height: 1.04; letter-spacing: 0.02em; max-width: 1240px; }
 /* Mots éteints : contraste 3:1 minimum (grand texte) */
-.manifesto .w { color: #768089; transition: color 0.5s; }
+.manifesto .w { color: #6b7580; transition: color 0.5s; }
 .manifesto .w.on { color: var(--blue); }
-.manifesto .w.hot.on { color: var(--rose); }
+.manifesto .w.hot.on { color: var(--rose-ink); }
 @media (prefers-reduced-motion: reduce) { .manifesto .w { color: var(--blue); } }
 
 /* Bas de page fixe sur mobile : ne cache pas le contenu */
@@ -372,3 +372,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Reflet lumineux au survol des cartes */
 .spot:hover { box-shadow: 0 30px 70px -40px rgb(254 44 119 / 0.55); }
+
+/* Bandes de couleur pleine largeur : rythment la page selon les proportions de la charte */
+.band { padding-block: calc(var(--section-space) * 0.8); }
+.section.band + .section, .section + .section.band { margin-top: 0; }
+.band-white { background: var(--white); }
+.band-powder { background: var(--powder); }
+.band-navy { background: var(--blue); color: var(--white); }
+.band-navy h2, .band-navy h3, .band-navy h4 { color: var(--white); }
+.band-navy .lead, .band-navy .muted, .band-navy .caption { color: rgb(255 255 255 / 0.75); }
+.band-navy :focus-visible { outline-color: var(--rose); }

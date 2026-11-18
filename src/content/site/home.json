@@ -195,7 +195,7 @@
     ]
   },
   "score": {
-    "eyebrow": "Votre score",
+    "eyebrow": "",
     "title": "Un score sur 100, *expliqué*.",
     "text": "Votre microbiote oral est résumé en un score de 0 à 100, avec le détail de chaque indicateur. Voici comment le lire.",
     "note": "Exemples de scores, à titre indicatif.",
@@ -221,7 +221,7 @@
     ]
   },
   "journey": {
-    "eyebrow": "Votre parcours",
+    "eyebrow": "",
     "title": "Mieux comprendre sa santé n'a jamais été aussi simple.",
     "intro": "",
     "steps": [
@@ -367,11 +367,12 @@
     "note": ""
   },
   "manifesto": {
-    "eyebrow": "Manifeste",
-    "text": "Votre santé orale reflète votre santé globale. La comprendre, c'est agir avant.",
+    "eyebrow": "",
+    "text": "On mesure. On suit. On agit avant la maladie.",
     "highlight": [
-      "globale.",
-      "avant."
+      "mesure.",
+      "suit.",
+      "avant"
     ]
   }
 }

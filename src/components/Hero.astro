@@ -45,11 +45,6 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
         <span class="hud-v">500+</span>
         <span class="hud-note">bactéries analysées</span>
       </div>
-      <div class="hud hud-delay float float-3">
-        <span class="hud-k">Résultats</span>
-        <span class="hud-v">{delay}</span>
-        <span class="hud-bar"><i></i></span>
-      </div>
     </div>
   </div>
 
@@ -58,7 +53,6 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
       {
         keyPoints.map((k) => (
           <li>
-            {k.icon && <span class="stat-icon"><Icon name={k.icon} /></span>}
             <span class="stat-value" set:html={fmt(k.value, vars)} />
             <span class="stat-label" set:html={fmt(k.label, vars)} />
           </li>
