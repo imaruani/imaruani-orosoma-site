@@ -28,7 +28,7 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
         <p class="price"><span class="price-value">{price}</span>{hero.priceLabel && <span class="caption">{hero.priceLabel}</span>}</p>
         <div class="actions">
           <a class="btn btn-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
-          <a class="link-arrow" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+          <a class="btn btn-secondary" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
         </div>
       </div>
     </div>

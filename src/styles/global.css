@@ -83,7 +83,7 @@
   --gutter: 32px;
   --section-space: 144px;
   --radius: 14px;           /* le carré arrondi : un seul rayon partout */
-  --radius-btn: var(--radius);
+  --radius-btn: 999px;
   --radius-card: var(--radius);
   --header-h: 72px;
 
@@ -201,15 +201,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 16px;
   min-height: 48px;
-  padding: 12px 24px;
-  border-radius: var(--radius);
+  padding: 13px 28px;
+  border-radius: 999px;          /* pilule, comme dans la maquette de site de la charte */
   border: 1px solid transparent;
   font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 12.5px;
+  font-weight: 500;              /* Gotham Medium */
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   line-height: 1.2;
   text-decoration: none;
@@ -217,16 +217,27 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   cursor: pointer;
   transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease), transform 120ms var(--ease);
 }
-.btn::after { content: '→'; font-weight: 400; letter-spacing: 0; transition: transform var(--duration) var(--ease); }
-.btn:hover::after { transform: translateX(3px); }
+/* La longue flèche fine de la charte */
+.btn::after {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 10px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Cpath d='M0 5h16.5M12.5 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Cpath d='M0 5h16.5M12.5 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--duration) var(--ease);
+}
+.btn:hover::after { transform: translateX(4px); }
 
-/* Sur un aplat rose, le texte est bleu (charte) */
-.btn-primary { background: var(--rose); border-color: var(--rose); color: var(--blue); }
-.btn-primary:hover { background: #ff4a8b; border-color: #ff4a8b; box-shadow: 0 10px 30px -12px rgb(254 44 119 / 0.7); transform: translateY(-1px); }
+/* Bouton principal : pilule rose, texte blanc (charte) */
+.btn-primary { background: var(--rose); border-color: var(--rose); color: var(--white); }
+.btn-primary:hover { background: #ff4a8b; border-color: #ff4a8b; box-shadow: 0 12px 34px -12px rgb(254 44 119 / 0.75); transform: translateY(-1px); }
 .btn-primary:active { transform: translateY(1px); }
 
-.btn-secondary { background: transparent; color: var(--fg); border-color: var(--fg); }
-.btn-secondary:hover { background: var(--fg); color: var(--bg); }
+/* Bouton secondaire : pilule à contour fin */
+.btn-secondary { background: transparent; color: var(--fg); border-color: color-mix(in srgb, var(--fg) 45%, transparent); }
+.btn-secondary:hover { border-color: var(--fg); background: color-mix(in srgb, var(--fg) 8%, transparent); }
 
 .btn-dark { background: var(--blue); border-color: var(--blue); color: var(--white); }
 .btn-dark:hover { background: #0b2a45; }
