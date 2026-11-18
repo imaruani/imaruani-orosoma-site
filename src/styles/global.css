@@ -411,18 +411,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--fg);
 }
 .theme-light {
-  --bg: var(--white);
+  --bg: #fcebf1;            /* rose poudré clair */
   --fg: var(--blue);
   --fg-2: #4a5866;
   --fg-3: #5a6672;
   --surface: var(--white);
-  --surface-2: #f4f6f8;
-  --edge: #e3e7eb;
-  --edge-strong: #cfd6dc;
+  --surface-2: rgb(255 255 255 / 0.6);
+  --edge: rgb(0 24 44 / 0.1);
+  --edge-strong: rgb(0 24 44 / 0.18);
   --accent-text: var(--rose-ink);
   color: var(--fg);
 }
-.theme-light.section, .theme-light.band { background-color: var(--bg); }
+/* Fond rose poudré clair, avec un halo rose discret qui respire dans un coin */
+.theme-light.section, .theme-light.band { background: radial-gradient(45% 45% at 100% 0%, rgb(254 44 119 / 0.1), transparent 65%), radial-gradient(40% 40% at 0% 100%, rgb(254 44 119 / 0.05), transparent 65%), var(--bg); }
 .theme-rose {
   --surface: var(--white);
   --surface-2: var(--white);
