@@ -48,13 +48,12 @@
   --paper-tint: var(--powder);
   --paper-accent: var(--rose);
 
-  /* Typographie : Copperplate (titres), Gotham (texte), Cormorant italique (citations).
+  /* Typographie : Copperplate (titres) et Gotham (texte). Pas d'italique.
      Copperplate est utilisée si elle est installée (macOS), sinon Marcellus SC.
      Gotham est remplacée par Montserrat, sa plus proche équivalente libre. */
   --font-display: 'Copperplate', 'Copperplate Gothic Light', 'Marcellus SC', 'Times New Roman', serif;
   --fw-display: 400;
   --font-sans: 'Gotham', 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-quote: 'Cormorant Garamond', 'Cormorant', Garamond, Georgia, serif;
   --font-mono: var(--font-sans);
 
   --fs-h1: 76px;
@@ -129,8 +128,8 @@ h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); line-height: 1.15; }
 
-/* Mot en italique Cormorant dans un titre : *mot* dans le contenu */
-.it { font-family: var(--font-quote); font-style: italic; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--rose); }
+/* Mot mis en avant dans un titre : *mot* dans le contenu, en rose */
+.it { font-style: normal; color: var(--rose); }
 
 p { margin: 0; text-wrap: pretty; }
 strong, b { font-weight: 600; }
@@ -171,8 +170,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .eyebrow { margin-bottom: 18px; }
 
-/* Citation : Cormorant italique, avec parcimonie */
-.quote { font-family: var(--font-quote); font-style: italic; font-weight: 400; letter-spacing: 0; }
 
 .lead { font-size: calc(var(--fs-body) + 2px); color: var(--text-2); line-height: 1.55; }
 .muted { color: var(--text-2); }
@@ -302,8 +299,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
-  .js [data-reveal].is-visible { opacity: 1; transform: none; }
+  .js [data-reveal] { opacity: 0; transform: translateY(28px); filter: blur(8px); transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); transition-delay: var(--delay, 0s); }
+  .js [data-reveal].is-visible { opacity: 1; transform: none; filter: none; }
 }
 
 /* --------------------------------------------------------------------------
@@ -368,3 +365,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Bas de page fixe sur mobile : ne cache pas le contenu */
 @media (max-width: 900px) { body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
+
+/* Boutons magnétiques (le déplacement est piloté par src/scripts/fx.ts) */
+.btn-primary { will-change: transform; }
+.btn-primary.is-magnet { transition: transform 200ms var(--ease), background-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease); }
+
+/* Reflet lumineux au survol des cartes */
+.spot:hover { box-shadow: 0 30px 70px -40px rgb(254 44 119 / 0.55); }

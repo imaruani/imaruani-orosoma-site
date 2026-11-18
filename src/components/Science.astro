@@ -39,10 +39,10 @@ const e = data.expert;
       </div>
     </article>
 
-    <ol class="points">
+    <ol class="points" data-stagger>
       {
         data.points.map((pt, i) => (
-          <li data-reveal>
+          <li>
             <div class="pt-head">
               <span class="pt-icon"><Icon name={pt.icon || 'check'} /></span>
               <span class="num pt-num" aria-hidden="true">{pad(i + 1)}</span>

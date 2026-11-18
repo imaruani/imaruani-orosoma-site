@@ -36,7 +36,6 @@ const jsonLd = [
     hero={home.hero}
     keyPoints={home.keyPoints}
     price={settings.price}
-    brand={settings.brand}
     pilotDate={settings.pilotDate}
     delay={settings.resultsDelay}
     marquee={home.hero.marquee}
@@ -47,7 +46,9 @@ const jsonLd = [
     data={home.product}
     price={settings.price}
     brand={settings.brand}
-    kitLines={home.hero.slides.find((s) => s.mockup === 'kit')?.kitLines ?? []}
+    slides={home.hero.slides}
+    carouselLabel={home.hero.carouselLabel}
+    score={home.hero.scoreExample}
     vars={vars}
   />
   <ScoreSection data={home.score} vars={vars} />

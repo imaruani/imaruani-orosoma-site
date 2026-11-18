@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { fmt, type Vars } from '../lib/text';
 import KitMockup from './KitMockup.astro';
-import Monogram from './Monogram.astro';
+import Logo from './Logo.astro';
 import ScoreGauge from './ScoreGauge.astro';
 import Bathroom from './illustrations/Bathroom.astro';
 import Sample from './illustrations/Sample.astro';
@@ -18,7 +18,7 @@ const { slide, brand, score = 72, vars } = Astro.props;
     <div class="phone" aria-hidden="true">
       <div class="phone-screen">
         <div class="phone-notch" />
-        <p class="app-brand"><Monogram size={30} /></p>
+        <p class="app-brand"><Logo brand={brand} size="sm" /></p>
         <p class="app-title" set:html={fmt(slide.app.title, vars)} />
         <div class="app-gauge"><ScoreGauge value={score} size={170} /></div>
         <p class="app-status" set:html={fmt(slide.app.status, vars)} />

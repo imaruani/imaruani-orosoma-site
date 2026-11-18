@@ -4,7 +4,7 @@
  * mousse rose qui tient le tube et la languette numérotée.
  * Affiché tant que la photo produit n'est pas fournie.
  */
-import Monogram from './Monogram.astro';
+import Logo from './Logo.astro';
 import { fmt, type Vars } from '../lib/text';
 interface Props { brand: string; lines: string[]; vars: Vars }
 const { brand, lines, vars } = Astro.props;
@@ -12,9 +12,7 @@ const { brand, lines, vars } = Astro.props;
 
 <div class="kit" aria-hidden="true">
   <div class="lid">
-    <Monogram size={44} />
-    <p class="brand">{brand}</p>
-    <p class="base">Mesurer · Prévenir · Durer</p>
+    <Logo brand={brand} sub="Mesurer · Prévenir · Durer" size="sm" />
   </div>
   <div class="foam">
     <div class="tube"><span class="cap"></span><span class="liq"></span></div>
@@ -36,8 +34,6 @@ const { brand, lines, vars } = Astro.props;
     border: 1px solid var(--line);
     box-shadow: 0 20px 50px -30px rgb(0 24 44 / 0.35);
   }
-  .brand { font-family: var(--font-display); font-size: 17px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
-  .base { font-size: 8.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-2); }
   .foam {
     position: relative;
     height: 130px;

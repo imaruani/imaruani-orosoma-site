@@ -2,12 +2,17 @@
 import type { CollectionEntry } from 'astro:content';
 import Visual from './Visual.astro';
 import Icon from './Icon.astro';
-import KitMockup from './KitMockup.astro';
+import Carousel from './Carousel.astro';
 import PulseLine from './PulseLine.astro';
 import { fmt, paragraphs, plain, type Vars } from '../lib/text';
 
-interface Props { data: CollectionEntry<'home'>['data']['product']; price: string; brand: string; kitLines: string[]; vars: Vars }
-const { data, price, brand, kitLines, vars } = Astro.props;
+type Slide = CollectionEntry<'home'>['data']['hero']['slides'][number];
+interface Props { data: CollectionEntry<'home'>['data']['product']; price: string; brand: string; slides: Slide[]; carouselLabel: string; score: number; vars: Vars }
+const { data, price, brand, slides, carouselLabel, score, vars } = Astro.props;
+// La photo produit, quand elle est fournie, devient la première image du carrousel.
+const allSlides: Slide[] = data.image
+  ? [{ label: data.imageLabel, alt: data.imageAlt, image: data.image, mockup: 'photo', photoNote: '', kitLines: [] }, ...slides]
+  : slides;
 ---
 
 <section class="section product" id="offres" aria-labelledby="product-title">
@@ -29,9 +34,7 @@ const { data, price, brand, kitLines, vars } = Astro.props;
         <p class="pilot caption" set:html={fmt(data.pilotNote, vars)} />
       </div>
       <div class="media" data-reveal>
-        <Visual image={data.image} alt={plain(data.imageAlt, vars)} placeholder={data.imageLabel} ratio="1 / 1">
-          <KitMockup brand={brand} lines={kitLines} vars={vars} />
-        </Visual>
+        <Carousel slides={allSlides} label={carouselLabel} brand={brand} score={score} vars={vars} />
       </div>
     </div>
 

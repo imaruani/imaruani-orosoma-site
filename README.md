@@ -150,13 +150,13 @@ public/admin/            Decap CMS
 
 **Design system** : toutes les couleurs, tailles et espacements sont des variables CSS définies une seule fois dans `src/styles/global.css`. Breakpoints : mobile jusqu'à 640 px, tablette jusqu'à 1024 px.
 
-**Charte graphique Sana Health (novembre 2026)** appliquée au site :
-- Couleurs : rose `#FE2C77` (aplats, chiffres, boutons, jauge, pouls), crème rosée `#F7EFEC` (fond), rose poudré `#F9DDE6` (cartes, respirations), bleu Sana `#00182C` (texte), blanc. Sur un aplat rose, le texte est bleu. Pour le petit texte rose, une nuance plus soutenue `#C80F57` garantit le contraste AA.
-- Typographies : Copperplate pour les titres (utilisée si elle est installée, sinon Marcellus SC), Gotham pour le texte (remplacée par Montserrat, Light pour le texte courant, Medium en capitales espacées pour les sous-titres et boutons), Cormorant Garamond italique pour les citations et les mots mis en avant. Dans les titres, `*mot*` passe le mot en italique rose.
-- Logo « Le Pouls » : monogramme S/O rose avec le pouls bleu (`src/components/Monogram.astro`), animé dans l'en-tête (le pouls se trace, le point bat). Version horizontale avec la signature « Mesurer · Prévenir · Durer » (`Logo.astro`).
-- Signes distinctifs : le trait-pouls (`PulseLine.astro`, sous les titres), la jauge-score en demi-cercle avec « sur 100 » (`ScoreGauge.astro`, animée, interactive dans la section « Lire votre score »), le carré arrondi (un seul rayon de 14 px partout).
-- Interactions : halo poudré sous la souris avec un fin cercle rose qui affiche « Voir » sur les liens et visuels (coupé sur téléphone et si l'on réduit les animations), microbiote animé discret dans le hero, mots du manifeste qui s'allument, parcours qui s'allume au défilement (`src/scripts/fx.ts`).
-- Temps forts : aplat rose + bleu (première carte « Le saviez-vous ? », liste d'attente). Pied de page en thème nuit (bleu + rose).
+**Charte graphique Sana Health (novembre 2026)** appliquée au site, avec les décisions prises depuis :
+- Couleurs : rose `#FE2C77` (aplats, chiffres, boutons, jauge, pouls), crème rosée `#F7EFEC` (fond), rose poudré `#F9DDE6` (cartes), bleu Sana `#00182C` (texte), blanc. Sur un aplat rose, le texte est bleu. Pour le petit texte rose, la nuance `#C80F57` garantit le contraste AA.
+- Typographies : Copperplate pour les titres (utilisée si elle est installée, sinon Marcellus SC) et Gotham pour le texte (remplacée par Montserrat). Pas d'italique. Dans les titres, `*mot*` passe le mot en rose.
+- Logotype : « SANA HEALTH » en Copperplate suivi du pouls animé (`src/components/Logo.astro`). Le monogramme S/O de Sana Oris n'est pas utilisé.
+- Signes : le trait-pouls (`PulseLine.astro`), la jauge-score en demi-cercle avec « sur 100 » (`ScoreGauge.astro`, interactive dans « Lire votre score »), le carré arrondi (un seul rayon de 14 px).
+- Univers futuriste : microbiote en 3D dans le hero (`src/scripts/sphere.ts`, sphère de particules qui tourne, suit la souris et qu'un anneau balaie), panneaux d'analyse en verre qui flottent, aurore rose animée, halo poudré sous la souris, boutons magnétiques, apparitions floutées en cascade, manifeste et parcours qui s'allument (`src/scripts/fx.ts`).
+- Le carrousel du kit est dans la fiche produit (`Carousel.astro`). Temps forts en aplat rose ; pied de page en thème nuit.
 - Tout s'arrête ou se fige si l'utilisateur a demandé moins d'animations.
 
 **Accessibilité** :

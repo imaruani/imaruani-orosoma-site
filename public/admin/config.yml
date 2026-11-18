@@ -73,7 +73,7 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: title, label: "Titre (H1). Mettez *un mot* entre astérisques pour l'italique rose", widget: string }
+              - { name: title, label: "Titre (H1). Mettez *un mot* entre astérisques pour le passer en rose", widget: string }
               - { name: tagline, label: Accroche, widget: text }
               - { name: text, label: Texte, widget: text }
               - { name: priceLabel, label: Libellé à côté du prix (facultatif), widget: string, required: false }
@@ -201,7 +201,7 @@ collections:
             collapsed: true
             fields:
               - { name: eyebrow, label: Surtitre, widget: string, required: false }
-              - { name: title, label: "Titre (*mot* en italique rose)", widget: string }
+              - { name: title, label: "Titre (*mot* en rose)", widget: string }
               - { name: text, label: Texte, widget: text }
               - { name: note, label: Mention sous la jauge, widget: string, required: false }
               - name: levels

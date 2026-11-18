@@ -1,0 +1,146 @@
+---
+/**
+ * Carrousel du kit : 4 visuels (le kit, au quotidien, l'application, le prélèvement).
+ * Défilement automatique toutes les 4,5 s, pause au survol, au focus et via le bouton,
+ * sans défilement si l'utilisateur réduit les animations.
+ */
+import Visual from './Visual.astro';
+import SlideMockup from './SlideMockup.astro';
+import { plain, type Vars } from '../lib/text';
+import type { CollectionEntry } from 'astro:content';
+
+type Slide = CollectionEntry<'home'>['data']['hero']['slides'][number];
+interface Props { slides: Slide[]; label: string; brand: string; score: number; vars: Vars; priority?: boolean }
+const { slides, label, brand, score, vars, priority = false } = Astro.props;
+const hero = { carouselLabel: label, scoreExample: score };
+---
+
+    <div
+      class="carousel"
+      role="region"
+      aria-roledescription="carrousel"
+      aria-label={plain(hero.carouselLabel, vars)}
+      data-carousel
+      data-interval="4500"
+    >
+      <div class="slides" aria-live="off" id="hero-slides">
+        {
+          slides.map((s, i) => (
+            <div
+              class="slide"
+              role="group"
+              aria-roledescription="diapositive"
+              aria-label={`${i + 1} sur ${slides.length} : ${s.label}`}
+              data-slide
+              data-label={s.label}
+              data-active={i === 0 ? '' : undefined}
+              aria-hidden={i === 0 ? undefined : 'true'}
+            >
+              <Visual
+                image={s.image}
+                alt={plain(s.alt, vars)}
+                placeholder={s.label}
+                ratio="4 / 5"
+                priority={priority && i === 0}
+                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 620px"
+              >
+                <SlideMockup slide={s} brand={brand} score={hero.scoreExample} vars={vars} />
+              </Visual>
+            </div>
+          ))
+        }
+      </div>
+      <p class="slide-label" aria-hidden="true" data-slide-label>{slides[0].label}</p>
+      <div class="controls">
+        <button type="button" class="toggle" data-toggle aria-label="Mettre en pause le défilement">
+          <span class="icon-pause" aria-hidden="true"></span>
+        </button>
+        <div class="dots" role="group" aria-label="Choisir une diapositive">
+          {
+            slides.map((s, i) => (
+              <button
+                type="button"
+                class="dot"
+                data-dot={i}
+                aria-controls="hero-slides"
+                aria-label={`Afficher la diapositive ${i + 1} : ${s.label}`}
+                aria-current={i === 0 ? 'true' : undefined}
+              >
+                <span aria-hidden="true" />
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+<style>
+  .carousel { position: relative; }
+  .slides { display: grid; }
+  .slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 700ms var(--ease), visibility 700ms;
+  }
+  .slide[data-active] { opacity: 1; visibility: visible; }
+  .slide-label {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.92);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  .controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+  }
+  .dots { display: flex; }
+  .dot, .toggle {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .dot span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-accent);
+    background: rgb(255 255 255 / 0.9);
+    transition: background-color var(--duration) var(--ease), transform var(--duration) var(--ease);
+  }
+  .dot[aria-current='true'] span { background: var(--color-accent); transform: scale(1.15); }
+  .dot:hover span { background: var(--color-blush); }
+  .dot[aria-current='true']:hover span { background: var(--color-accent); }
+  .toggle { position: absolute; right: 8px; }
+  .toggle .icon-pause, .toggle .icon-play { display: block; width: 12px; height: 12px; }
+  .toggle .icon-pause { border-left: 3px solid var(--color-accent); border-right: 3px solid var(--color-accent); }
+  .toggle .icon-play {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 6px 0 6px 11px;
+    border-color: transparent transparent transparent var(--color-accent);
+  }
+  .toggle[hidden] { display: none; }
+</style>
+
+<script>
+  import { initCarousel } from '../scripts/carousel';
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(initCarousel);
+</script>

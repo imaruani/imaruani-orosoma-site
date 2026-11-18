@@ -10,7 +10,7 @@ const link = (href: string) => (home || !href.startsWith('#') ? href : `/${href}
 
 <header class="site-header" data-header>
   <div class="container bar">
-    <a class="logo" href={home ? '#contenu' : '/'} ><Logo brand={settings.brand} sub={settings.baseline} animated size={38} /></a>
+    <a class="logo" href={home ? '#contenu' : '/'} ><Logo brand={settings.brand} sub={settings.baseline} animated /></a>
     <nav class="nav" aria-label="Navigation principale">
       <ul>
         {settings.nav.map((item) => <li><a href={link(item.href)}>{item.label}</a></li>)}

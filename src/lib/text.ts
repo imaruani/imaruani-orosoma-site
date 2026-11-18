@@ -18,7 +18,7 @@ export const interpolate = (s: string, vars: Vars) =>
 export const fmt = (s: string, vars: Vars) =>
   escape(interpolate(s, vars))
     .replace(/\[([^\]]+)\]/g, '<span class="placeholder">[$1]</span>')
-    // *mot* : mot en italique Cormorant (comme « au cœur » dans la charte)
+    // *mot* : mot mis en avant, en rose
     .replace(/\*([^*]+)\*/g, '<em class="it">$1</em>');
 
 /** Texte brut (attributs alt, meta…), sans balisage. */

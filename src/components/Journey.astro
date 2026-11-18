@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { fmt, type Vars } from '../lib/text';
 import PulseLine from './PulseLine.astro';
-import Monogram from './Monogram.astro';
+import Logo from './Logo.astro';
 
 interface Props { data: CollectionEntry<'home'>['data']['journey']; brand: string; vars: Vars }
 const { data, brand, vars } = Astro.props;
@@ -38,7 +38,7 @@ const screen = data.appScreen;
       <div class="phone" role="img" aria-label={`Aperçu de l'application ${brand} : suivi de votre test`}>
         <div class="phone-screen" aria-hidden="true">
           <div class="phone-notch"></div>
-          <p class="app-brand"><Monogram size={30} /></p>
+          <p class="app-brand"><Logo brand={brand} size="sm" /></p>
           <p class="app-title" set:html={fmt(screen.title, vars)} />
           <p class="app-sub" set:html={fmt(screen.status, vars)} />
           <ul class="track">

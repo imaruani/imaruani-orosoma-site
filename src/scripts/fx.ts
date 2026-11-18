@@ -32,6 +32,28 @@ if (halo && ring && finePointer && !reduce) {
   });
 }
 
+// Boutons magnétiques : le bouton principal se rapproche légèrement de la souris.
+if (finePointer && !reduce) {
+  document.querySelectorAll<HTMLElement>('.btn-primary').forEach((btn) => {
+    btn.classList.add('is-magnet');
+    btn.addEventListener('pointermove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
+      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+  });
+}
+
+// Apparitions en cascade : décale les éléments révélés d'une même grille.
+document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
+  Array.from(group.children).forEach((child, i) => {
+    (child as HTMLElement).setAttribute('data-reveal', '');
+    (child as HTMLElement).style.setProperty('--delay', `${Math.min(i, 6) * 90}ms`);
+  });
+});
+
 // Barre de progression + ligne du parcours
 const bar = document.querySelector<HTMLElement>('.scroll-progress');
 const timeline = document.querySelector<HTMLElement>('[data-timeline]');

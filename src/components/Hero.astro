@@ -1,107 +1,55 @@
 ---
-import Visual from './Visual.astro';
-import SlideMockup from './SlideMockup.astro';
 import Icon from './Icon.astro';
 import ScoreGauge from './ScoreGauge.astro';
-import { fmt, plain, type Vars } from '../lib/text';
+import { fmt, type Vars } from '../lib/text';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   hero: CollectionEntry<'home'>['data']['hero'];
   keyPoints: { value: string; label: string; icon: string }[];
   price: string;
-  brand: string;
   pilotDate: string;
   delay: string;
   marquee: string[];
   vars: Vars;
 }
-const { hero, keyPoints, price, brand, pilotDate, delay, marquee, vars } = Astro.props;
-const slides = hero.slides;
+const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <canvas class="hero-canvas" data-microbiome aria-hidden="true"></canvas>
-  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="badge"><span class="pulse" aria-hidden="true"></span>Liste d'attente ouverte · Pilote {pilotDate}</p>
       <h1 id="hero-title" set:html={fmt(hero.title, vars)} />
       <p class="tagline" set:html={fmt(hero.tagline, vars)} />
       <p class="hero-text muted" set:html={fmt(hero.text, vars)} />
-      <p class="price">
-        <span class="price-value">{price}</span>
-        {hero.priceLabel && <span class="caption">{hero.priceLabel}</span>}
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
-        <a class="link-arrow" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
-      </div>
-    </div>
-
-    <div class="carousel-wrap">
-      <div class="score-card" aria-hidden="true">
-        <span class="eyebrow">Votre score</span>
-        <ScoreGauge value={hero.scoreExample} size={150} label="Exemple de score" />
-      </div>
-    <div
-      class="carousel"
-      role="region"
-      aria-roledescription="carrousel"
-      aria-label={plain(hero.carouselLabel, vars)}
-      data-carousel
-      data-interval="4500"
-    >
-      <div class="slides" aria-live="off" id="hero-slides">
-        {
-          slides.map((s, i) => (
-            <div
-              class="slide"
-              role="group"
-              aria-roledescription="diapositive"
-              aria-label={`${i + 1} sur ${slides.length} : ${s.label}`}
-              data-slide
-              data-label={s.label}
-              data-active={i === 0 ? '' : undefined}
-              aria-hidden={i === 0 ? undefined : 'true'}
-            >
-              <Visual
-                image={s.image}
-                alt={plain(s.alt, vars)}
-                placeholder={s.label}
-                ratio="4 / 5"
-                priority={i === 0}
-                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 620px"
-              >
-                <SlideMockup slide={s} brand={brand} score={hero.scoreExample} vars={vars} />
-              </Visual>
-            </div>
-          ))
-        }
-      </div>
-      <p class="slide-label" aria-hidden="true" data-slide-label>{slides[0].label}</p>
-      <div class="controls">
-        <button type="button" class="toggle" data-toggle aria-label="Mettre en pause le défilement">
-          <span class="icon-pause" aria-hidden="true"></span>
-        </button>
-        <div class="dots" role="group" aria-label="Choisir une diapositive">
-          {
-            slides.map((s, i) => (
-              <button
-                type="button"
-                class="dot"
-                data-dot={i}
-                aria-controls="hero-slides"
-                aria-label={`Afficher la diapositive ${i + 1} : ${s.label}`}
-                aria-current={i === 0 ? 'true' : undefined}
-              >
-                <span aria-hidden="true" />
-              </button>
-            ))
-          }
+      <div class="buy">
+        <p class="price"><span class="price-value">{price}</span>{hero.priceLabel && <span class="caption">{hero.priceLabel}</span>}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
+          <a class="link-arrow" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
         </div>
       </div>
     </div>
+
+    <div class="stage" aria-hidden="true">
+      <canvas class="sphere" data-sphere></canvas>
+      <div class="hud hud-score float">
+        <span class="hud-k">Votre score</span>
+        <ScoreGauge value={hero.scoreExample} size={132} />
+        <span class="hud-note">Exemple</span>
+      </div>
+      <div class="hud hud-bact float float-2">
+        <span class="hud-k">Microbiote oral</span>
+        <span class="hud-v">500+</span>
+        <span class="hud-note">bactéries analysées</span>
+      </div>
+      <div class="hud hud-delay float float-3">
+        <span class="hud-k">Résultats</span>
+        <span class="hud-v">{delay}</span>
+        <span class="hud-bar"><i></i></span>
+      </div>
     </div>
   </div>
 
@@ -126,165 +74,93 @@ const slides = hero.slides;
 </section>
 
 <style>
-  .hero { position: relative; isolation: isolate; margin-top: -86px; padding-top: 150px; overflow: hidden; }
-  .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.7; }
-  @media (max-width: 640px) { .hero-canvas { opacity: 0.35; } }
-  .hero-glow {
-    position: absolute;
-    z-index: -1;
-    inset: -10% -10% auto auto;
-    width: 60vw;
-    height: 60vw;
-    max-width: 820px;
-    max-height: 820px;
-    background: radial-gradient(closest-side, rgb(249 221 230 / 0.95), rgb(249 221 230 / 0.35) 60%, transparent);
-    pointer-events: none;
+  .hero { position: relative; isolation: isolate; margin-top: -86px; padding-top: 140px; overflow: hidden; }
+
+  /* Aurore : trois halos rose et poudré qui dérivent lentement */
+  .aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .aurora span { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.7; }
+  .aurora span:nth-child(1) { width: 52vw; height: 52vw; max-width: 760px; max-height: 760px; right: -8%; top: -12%; background: radial-gradient(circle, rgb(249 221 230 / 1), transparent 70%); }
+  .aurora span:nth-child(2) { width: 34vw; height: 34vw; max-width: 520px; max-height: 520px; right: 18%; top: 30%; background: radial-gradient(circle, rgb(254 44 119 / 0.22), transparent 70%); }
+  .aurora span:nth-child(3) { width: 40vw; height: 40vw; max-width: 600px; max-height: 600px; left: -14%; bottom: -20%; background: radial-gradient(circle, rgb(249 221 230 / 0.9), transparent 70%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .aurora span:nth-child(1) { animation: drift 18s ease-in-out infinite alternate; }
+    .aurora span:nth-child(2) { animation: drift 14s ease-in-out infinite alternate-reverse; }
+    .aurora span:nth-child(3) { animation: drift 22s ease-in-out infinite alternate; }
   }
+  @keyframes drift { to { transform: translate3d(-6%, 8%, 0) scale(1.12); } }
+
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; min-height: min(720px, calc(100svh - 160px)); }
   .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 16px 9px 12px;
-    margin-bottom: 28px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--white);
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--blue);
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 16px 9px 12px; margin-bottom: 28px;
+    border-radius: var(--radius); border: 1px solid var(--line);
+    background: rgb(255 255 255 / 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue);
   }
   .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
   .pulse::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--rose); opacity: 0; }
-  @media (prefers-reduced-motion: no-preference) {
-    .pulse::after { animation: pulse 2s ease-out infinite; }
-  }
+  @media (prefers-reduced-motion: no-preference) { .pulse::after { animation: pulse 2s ease-out infinite; } }
   @keyframes pulse { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(2.2); opacity: 0; } }
-  .carousel-wrap { position: relative; }
-  .score-card {
-    position: absolute;
-    z-index: 4;
-    left: -56px;
-    bottom: 64px;
-    display: grid;
-    justify-items: center;
-    padding: 16px 22px 18px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: rgb(255 255 255 / 0.9);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+
+  h1 { font-size: clamp(42px, 6.2vw, 92px); }
+  .tagline { margin-top: 26px; font-size: 21px; font-weight: 400; line-height: 1.45; color: var(--blue); max-width: 30em; }
+  .hero-text { margin-top: 14px; max-width: 34em; }
+  .buy { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
+  .price { display: flex; align-items: baseline; gap: 10px; }
+  .price-value { font-family: var(--font-display); font-size: 44px; line-height: 1; letter-spacing: 0.02em; color: var(--blue); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+
+  /* Scène 3D et panneaux d'analyse */
+  .stage { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 640px; justify-self: center; }
+  .sphere { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hud {
+    position: absolute; z-index: 2; display: grid; gap: 4px; justify-items: start;
+    padding: 14px 18px; border-radius: var(--radius);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
     box-shadow: 0 24px 60px -30px rgb(0 24 44 / 0.35);
   }
-  .score-card .eyebrow { margin-bottom: 8px; font-size: 10.5px; }
-  @media (max-width: 1100px) { .score-card { left: 12px; bottom: 56px; } }
-  @media (max-width: 640px) { .score-card { display: none; } }
-  .keypoints { margin-bottom: 72px; }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 64px;
-    align-items: center;
+  .hud-k { font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose-ink); }
+  .hud-v { font-family: var(--font-display); font-size: 34px; line-height: 1; color: var(--blue); letter-spacing: 0.02em; }
+  .hud-note { font-size: 12px; color: var(--text-2); }
+  .hud-score { top: 4%; left: 0; justify-items: center; }
+  .hud-bact { top: 40%; right: -2%; }
+  .hud-delay { bottom: 6%; left: 8%; min-width: 180px; }
+  .hud-bar { display: block; width: 100%; height: 3px; margin-top: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .hud-bar i { display: block; height: 100%; width: 100%; background: var(--rose); transform-origin: left; }
+  @media (prefers-reduced-motion: no-preference) {
+    .float { animation: float 6s ease-in-out infinite; }
+    .float-2 { animation-delay: -2s; }
+    .float-3 { animation-delay: -4s; }
+    .hud-bar i { animation: load 3.2s var(--ease) infinite; }
   }
-  .tagline {
-    margin-top: 28px;
-    font-family: var(--font-quote);
-    font-style: italic;
-    font-weight: 400;
-    font-size: 30px;
-    line-height: 1.2;
-    color: var(--rose-ink);
-  }
-  .hero-text { margin-top: 20px; max-width: 34em; }
-  .price { margin-top: 32px; display: flex; align-items: baseline; gap: 12px; }
-  .price-value { font-family: var(--font-display); font-weight: var(--fw-display); font-size: 40px; line-height: 1; letter-spacing: -0.01em; }
-  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  @keyframes load { 0% { transform: scaleX(0); } 70%, 100% { transform: scaleX(1); } }
 
-  .carousel { position: relative; }
-  .slides { display: grid; }
-  .slide {
-    grid-area: 1 / 1;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 700ms var(--ease), visibility 700ms;
-  }
-  .slide[data-active] { opacity: 1; visibility: visible; }
-  .slide-label {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.92);
-    font-size: var(--fs-small);
-    font-weight: 500;
-    color: var(--color-text);
-  }
-  .controls {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-  }
-  .dots { display: flex; }
-  .dot, .toggle {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-  }
-  .dot span {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    border: 1.5px solid var(--color-accent);
-    background: rgb(255 255 255 / 0.9);
-    transition: background-color var(--duration) var(--ease), transform var(--duration) var(--ease);
-  }
-  .dot[aria-current='true'] span { background: var(--color-accent); transform: scale(1.15); }
-  .dot:hover span { background: var(--color-blush); }
-  .dot[aria-current='true']:hover span { background: var(--color-accent); }
-  .toggle { position: absolute; right: 8px; }
-  .toggle .icon-pause, .toggle .icon-play { display: block; width: 12px; height: 12px; }
-  .toggle .icon-pause { border-left: 3px solid var(--color-accent); border-right: 3px solid var(--color-accent); }
-  .toggle .icon-play {
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 6px 0 6px 11px;
-    border-color: transparent transparent transparent var(--color-accent);
-  }
-  .toggle[hidden] { display: none; }
-
-  .keypoints { margin-top: 72px; }
+  .keypoints { margin-top: 48px; margin-bottom: 72px; }
 
   @media (max-width: 1024px) {
-    .hero-grid { gap: 40px; }
-    .tagline { font-size: 24px; }
+    .hero-grid { grid-template-columns: 1fr; min-height: 0; }
+    .stage { max-width: 520px; }
   }
   @media (max-width: 640px) {
     .hero { padding-top: 112px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-    .tagline { margin-top: 20px; font-size: 22px; }
-    .price-value { font-size: 34px; }
-    .actions .btn { width: 100%; }
-    .actions { gap: 8px; justify-content: center; }
-    .keypoints { margin-top: 48px; }
+    .tagline { font-size: 18px; }
+    .price-value { font-size: 36px; }
+    .actions, .actions .btn { width: 100%; }
+    .actions { justify-content: center; }
+    .stage { margin-top: 8px; }
+    .hud { padding: 10px 12px; }
+    .hud-v { font-size: 24px; }
+    .hud-score :global(.gauge) { --size: 96px !important; }
+    .hud-bact { right: 0; }
+    .hud-delay { min-width: 0; left: 4%; }
+    .keypoints { margin-top: 24px; }
   }
 </style>
 
 <script>
-  import { initCarousel } from '../scripts/carousel';
-  import { initMicrobiome } from '../scripts/microbiome';
-  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(initCarousel);
-  document.querySelectorAll<HTMLCanvasElement>('[data-microbiome]').forEach(initMicrobiome);
+  import { initSphere } from '../scripts/sphere';
+  document.querySelectorAll<HTMLCanvasElement>('[data-sphere]').forEach(initSphere);
 </script>

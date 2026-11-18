@@ -1,24 +1,42 @@
 ---
-// Logo horizontal : monogramme + SANA HEALTH (en-tête du site, signature).
-import Monogram from './Monogram.astro';
-interface Props { brand: string; sub?: string; animated?: boolean; negative?: boolean; size?: number }
-const { brand, sub, animated = false, negative = false, size = 40 } = Astro.props;
+/**
+ * Logotype Sana Health : le nom en Copperplate suivi du pouls (un seul battement, point final).
+ * animated : le pouls se trace puis le point bat, en boucle (environ 4 s).
+ */
+interface Props { brand: string; sub?: string; animated?: boolean; negative?: boolean; size?: 'sm' | 'md' | 'lg' }
+const { brand, sub, animated = false, negative = false, size = 'md' } = Astro.props;
 ---
 
-<span class:list={['logo-h', { 'is-negative': negative }]}>
-  <Monogram size={size} animated={animated} negative={negative} />
-  <span class="logo-text">
+<span class:list={['logo-h', `is-${size}`, { 'is-negative': negative, 'is-animated': animated }]}>
+  <span class="logo-row">
     <span class="logo-name">{brand}</span>
-    {sub && <span class="logo-sub">{sub}</span>}
+    <svg class="logo-pulse" viewBox="0 0 44 14" aria-hidden="true">
+      <path pathLength="100" d="M1 8 H14 L17 4 L20 13 L23 1 L26 9 L28 8 H38" />
+      <circle cx="41" cy="8" r="2.2" />
+    </svg>
   </span>
+  {sub && <span class="logo-sub">{sub}</span>}
 </span>
 
 <style>
-  .logo-h { display: inline-flex; align-items: center; gap: 12px; color: var(--blue); }
-  .logo-text { display: grid; gap: 2px; }
-  .logo-name { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.12em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
-  .logo-sub { font-size: 9.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
+  .logo-h { display: inline-grid; gap: 4px; color: var(--blue); }
+  .logo-row { display: inline-flex; align-items: center; gap: 8px; }
+  .logo-name { font-family: var(--font-display); letter-spacing: 0.14em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+  .is-sm .logo-name { font-size: 15px; }
+  .is-md .logo-name { font-size: 20px; }
+  .is-lg .logo-name { font-size: 28px; }
+  .logo-pulse { width: 2.2em; height: auto; overflow: visible; font-size: inherit; }
+  .is-sm .logo-pulse { width: 30px; } .is-md .logo-pulse { width: 40px; } .is-lg .logo-pulse { width: 54px; }
+  .logo-pulse path { fill: none; stroke: var(--rose); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .logo-pulse circle { fill: var(--rose); transform-box: fill-box; transform-origin: center; }
+  .logo-sub { font-size: 9.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
   .is-negative { color: var(--white); }
   .is-negative .logo-sub { color: rgb(255 255 255 / 0.7); }
-  @media (max-width: 640px) { .logo-name { font-size: 16px; } .logo-sub { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-animated .logo-pulse path { stroke-dasharray: 100; animation: lg-trace 4s ease-in-out infinite; }
+    .is-animated .logo-pulse circle { animation: lg-beat 4s ease-in-out infinite; }
+  }
+  @keyframes lg-trace { 0% { stroke-dashoffset: 100; } 40%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+  @keyframes lg-beat { 0%, 38% { opacity: 0; transform: scale(0.4); } 45% { opacity: 1; transform: scale(1.6); } 55% { transform: scale(1); } 65% { transform: scale(1.35); } 75%, 88% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+  @media (max-width: 640px) { .is-md .logo-name { font-size: 16px; } .logo-sub { display: none; } }
 </style>
