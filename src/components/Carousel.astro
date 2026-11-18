@@ -93,7 +93,7 @@ const hero = { carouselLabel: label, scoreExample: score };
     background: rgb(255 255 255 / 0.92);
     font-size: var(--fs-small);
     font-weight: 500;
-    color: var(--color-text);
+    color: var(--blue);
   }
   .controls {
     position: absolute;
@@ -125,7 +125,7 @@ const hero = { carouselLabel: label, scoreExample: score };
     transition: background-color var(--duration) var(--ease), transform var(--duration) var(--ease);
   }
   .dot[aria-current='true'] span { background: var(--color-accent); transform: scale(1.15); }
-  .dot:hover span { background: var(--color-blush); }
+  .dot:hover span { background: var(--surface-2); }
   .dot[aria-current='true']:hover span { background: var(--color-accent); }
   .toggle { position: absolute; right: 8px; }
   .toggle .icon-pause, .toggle .icon-play { display: block; width: 12px; height: 12px; }

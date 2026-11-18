@@ -11,7 +11,7 @@ const { brand, lines, vars } = Astro.props;
 ---
 
 <div class="kit" aria-hidden="true">
-  <div class="lid">
+  <div class="lid theme-light">
     <Logo brand={brand} sub="Mesurer · Prévenir · Durer" size="sm" />
   </div>
   <div class="foam">
@@ -31,7 +31,7 @@ const { brand, lines, vars } = Astro.props;
     gap: 6px;
     padding: 20px 16px 16px;
     background: linear-gradient(160deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.75));
-    border: 1px solid var(--line);
+    border: 1px solid var(--edge);
     box-shadow: 0 20px 50px -30px rgb(0 24 44 / 0.35);
   }
   .foam {
@@ -46,10 +46,10 @@ const { brand, lines, vars } = Astro.props;
     gap: 26px;
   }
   .tube { position: relative; width: 26px; height: 96px; border-radius: 6px 6px 14px 14px; background: rgb(255 255 255 / 0.85); border: 1px solid rgb(255 255 255 / 0.9); overflow: hidden; }
-  .cap { position: absolute; inset: 0 0 auto; height: 18px; background: #ffffff; border-bottom: 1px solid var(--line); }
+  .cap { position: absolute; inset: 0 0 auto; height: 18px; background: #ffffff; border-bottom: 1px solid var(--edge); }
   .liq { position: absolute; inset: auto 3px 4px; height: 26px; border-radius: 0 0 10px 10px; background: rgb(249 221 230 / 0.9); }
   .tab { width: 22px; height: 82px; border-radius: 4px; background: #f2c14e; display: grid; place-items: end center; padding-bottom: 6px; }
-  .tab span { font-size: 7px; font-weight: 600; color: var(--blue); writing-mode: vertical-rl; }
+  .tab span { font-size: 7px; font-weight: 600; color: var(--fg); writing-mode: vertical-rl; }
   .slot { position: absolute; right: 22%; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: rgb(0 0 0 / 0.18); transform: translateY(-50%); }
-  .kit-caption { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); text-align: center; }
+  .kit-caption { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); text-align: center; }
 </style>

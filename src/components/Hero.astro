@@ -73,9 +73,9 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
   /* Aurore : trois halos rose et poudré qui dérivent lentement */
   .aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
   .aurora span { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.7; }
-  .aurora span:nth-child(1) { width: 52vw; height: 52vw; max-width: 760px; max-height: 760px; right: -8%; top: -12%; background: radial-gradient(circle, rgb(249 221 230 / 1), transparent 70%); }
-  .aurora span:nth-child(2) { width: 34vw; height: 34vw; max-width: 520px; max-height: 520px; right: 18%; top: 30%; background: radial-gradient(circle, rgb(254 44 119 / 0.22), transparent 70%); }
-  .aurora span:nth-child(3) { width: 40vw; height: 40vw; max-width: 600px; max-height: 600px; left: -14%; bottom: -20%; background: radial-gradient(circle, rgb(249 221 230 / 0.9), transparent 70%); }
+  .aurora span:nth-child(1) { width: 52vw; height: 52vw; max-width: 760px; max-height: 760px; right: -8%; top: -12%; background: radial-gradient(circle, rgb(254 44 119 / 0.28), transparent 70%); }
+  .aurora span:nth-child(2) { width: 34vw; height: 34vw; max-width: 520px; max-height: 520px; right: 18%; top: 30%; background: radial-gradient(circle, rgb(60 120 200 / 0.25), transparent 70%); }
+  .aurora span:nth-child(3) { width: 40vw; height: 40vw; max-width: 600px; max-height: 600px; left: -14%; bottom: -20%; background: radial-gradient(circle, rgb(254 44 119 / 0.16), transparent 70%); }
   @media (prefers-reduced-motion: no-preference) {
     .aurora span:nth-child(1) { animation: drift 18s ease-in-out infinite alternate; }
     .aurora span:nth-child(2) { animation: drift 14s ease-in-out infinite alternate-reverse; }
@@ -87,9 +87,9 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
   .badge {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 9px 16px 9px 12px; margin-bottom: 28px;
-    border-radius: var(--radius); border: 1px solid var(--line);
-    background: rgb(255 255 255 / 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue);
+    border-radius: var(--radius); border: 1px solid var(--edge);
+    background: var(--surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg);
   }
   .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
   .pulse::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--rose); opacity: 0; }
@@ -97,11 +97,11 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
   @keyframes pulse { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(2.2); opacity: 0; } }
 
   h1 { font-size: clamp(42px, 6.2vw, 92px); }
-  .tagline { margin-top: 26px; font-size: 21px; font-weight: 400; line-height: 1.45; color: var(--blue); max-width: 30em; }
+  .tagline { margin-top: 26px; font-size: 21px; font-weight: 400; line-height: 1.45; color: var(--fg); max-width: 30em; }
   .hero-text { margin-top: 14px; max-width: 34em; }
   .buy { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
   .price { display: flex; align-items: baseline; gap: 10px; }
-  .price-value { font-family: var(--font-display); font-size: 44px; line-height: 1; letter-spacing: 0.02em; color: var(--blue); }
+  .price-value { font-family: var(--font-display); font-size: 44px; line-height: 1; letter-spacing: 0.02em; color: var(--fg); }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 
   /* Scène 3D et panneaux d'analyse */
@@ -110,18 +110,18 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
   .hud {
     position: absolute; z-index: 2; display: grid; gap: 4px; justify-items: start;
     padding: 14px 18px; border-radius: var(--radius);
-    border: 1px solid rgb(255 255 255 / 0.9);
-    background: rgb(255 255 255 / 0.72);
+    border: 1px solid var(--edge-strong);
+    background: rgb(0 24 44 / 0.55);
     backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    box-shadow: 0 24px 60px -30px rgb(0 24 44 / 0.35);
+    box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.7);
   }
-  .hud-k { font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose-ink); }
-  .hud-v { font-family: var(--font-display); font-size: 34px; line-height: 1; color: var(--blue); letter-spacing: 0.02em; }
-  .hud-note { font-size: 12px; color: var(--text-2); }
+  .hud-k { font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); }
+  .hud-v { font-family: var(--font-display); font-size: 34px; line-height: 1; color: var(--fg); letter-spacing: 0.02em; }
+  .hud-note { font-size: 12px; color: var(--fg-2); }
   .hud-score { top: 4%; left: 0; justify-items: center; }
   .hud-bact { top: 40%; right: -2%; }
   .hud-delay { bottom: 6%; left: 8%; min-width: 180px; }
-  .hud-bar { display: block; width: 100%; height: 3px; margin-top: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .hud-bar { display: block; width: 100%; height: 3px; margin-top: 6px; border-radius: 3px; background: var(--edge); overflow: hidden; }
   .hud-bar i { display: block; height: 100%; width: 100%; background: var(--rose); transform-origin: left; }
   @media (prefers-reduced-motion: no-preference) {
     .float { animation: float 6s ease-in-out infinite; }

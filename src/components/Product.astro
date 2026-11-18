@@ -14,7 +14,7 @@ const allSlides: Slide[] = data.image
   : slides;
 ---
 
-<section class="section band band-white product" id="offres" aria-labelledby="product-title">
+<section class="section band theme-navy product" id="offres" aria-labelledby="product-title">
   <div class="container">
     <div class="grid">
       <div class="copy" data-reveal>
@@ -75,10 +75,10 @@ const allSlides: Slide[] = data.image
   }
   /* Desktop : photo à gauche, texte à droite (le texte reste premier dans le HTML). */
   .media { order: -1; }
-  .subtitle { margin-top: 18px; font-size: 13.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.5; color: var(--blue); }
+  .subtitle { margin-top: 18px; font-size: 13.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.5; color: var(--fg); }
   .desc { margin-top: 20px; display: grid; gap: 14px; max-width: 34em; }
   .price { margin-top: 32px; display: flex; align-items: baseline; gap: 12px; }
-  .price-value { font-family: var(--font-display); font-size: 48px; line-height: 1; letter-spacing: 0.02em; color: var(--blue); }
+  .price-value { font-family: var(--font-display); font-size: 48px; line-height: 1; letter-spacing: 0.02em; color: var(--fg); }
   .cta { margin-top: 24px; }
   .pilot { margin-top: 16px; max-width: 34em; }
   .highlights { margin-top: 64px; }
@@ -90,7 +90,7 @@ const allSlides: Slide[] = data.image
     gap: 14px;
     align-items: flex-start;
     padding: 16px 0;
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid var(--edge);
   }
   .check { flex: none; color: var(--rose); margin-top: 3px; }
 

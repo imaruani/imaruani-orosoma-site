@@ -58,14 +58,14 @@ export function initSphere(canvas: HTMLCanvasElement) {
 
     // halo intérieur
     const g = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.25);
-    g.addColorStop(0, 'rgba(254,44,119,0.20)');
-    g.addColorStop(0.55, 'rgba(249,221,230,0.35)');
-    g.addColorStop(1, 'rgba(249,221,230,0)');
+    g.addColorStop(0, 'rgba(254,44,119,0.32)');
+    g.addColorStop(0.55, 'rgba(254,44,119,0.08)');
+    g.addColorStop(1, 'rgba(254,44,119,0)');
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, Math.PI * 2); ctx.fill();
 
     // orbites
-    ctx.strokeStyle = 'rgba(0,24,44,0.12)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
     ctx.lineWidth = 1;
     [1.32, 1.55].forEach((k, i) => {
       ctx.beginPath();
@@ -86,7 +86,7 @@ export function initSphere(canvas: HTMLCanvasElement) {
       const s = near ? 2.6 : 0.8 + depth * 1.6;
       if (near) ctx.fillStyle = 'rgba(254,44,119,0.95)';
       else if (depth > 0.55) ctx.fillStyle = `rgba(254,44,119,${0.25 + depth * 0.55})`;
-      else ctx.fillStyle = `rgba(0,24,44,${0.08 + depth * 0.25})`;
+      else ctx.fillStyle = `rgba(255,255,255,${0.08 + depth * 0.3})`;
       ctx.beginPath(); ctx.arc(sx2, sy2, s / 2 + 0.3, 0, Math.PI * 2); ctx.fill();
     }
 

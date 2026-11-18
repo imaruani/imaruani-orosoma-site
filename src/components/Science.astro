@@ -8,7 +8,7 @@ const { data, vars } = Astro.props;
 const e = data.expert;
 ---
 
-<section class="section band band-white science" id="science" aria-labelledby="science-title">
+<section class="section band theme-light science" id="science" aria-labelledby="science-title">
   <div class="container">
     <div class="head" data-reveal>
       {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
@@ -58,18 +58,18 @@ const e = data.expert;
     gap: 48px;
     align-items: center;
     padding: 32px;
-    background: var(--white);
-    border: 1px solid var(--line);
+    background: var(--surface);
+    border: 1px solid var(--edge);
     border-radius: var(--radius);
   }
   .expert-body h3 { font-size: 40px; }
   .expert-role { margin-bottom: 12px; }
-  .expert-spec { margin-top: 12px; font-weight: 500; color: var(--color-text-2); }
+  .expert-spec { margin-top: 12px; font-weight: 500; color: var(--fg-2); }
   .expert-bio { margin-top: 20px; display: grid; gap: 12px; max-width: 40em; }
   .points { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
   .points li { padding-top: 24px; border-top: 2px solid var(--rose); }
   .pt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-  .pt-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--powder); color: var(--rose-ink); }
+  .pt-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--surface-2); color: var(--accent-text); }
   .pt-num { font-size: 28px; line-height: 1; }
   .monogram { display: grid; place-items: center; gap: 8px; text-align: center; }
   .mono-letter {
@@ -78,8 +78,8 @@ const e = data.expert;
     width: 132px;
     height: 132px;
     border-radius: var(--radius);
-    background: var(--white);
-    border: 1px solid var(--line);
+    background: var(--surface);
+    border: 1px solid var(--edge);
     font-family: var(--font-display);
     font-size: 64px;
     color: var(--rose);

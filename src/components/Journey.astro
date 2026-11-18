@@ -9,7 +9,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const screen = data.appScreen;
 ---
 
-<section class="section journey" id="parcours" aria-labelledby="journey-title">
+<section class="section band theme-light journey" id="parcours" aria-labelledby="journey-title">
   <div class="container grid">
     <div class="copy" data-reveal>
       {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
@@ -64,7 +64,7 @@ const screen = data.appScreen;
     gap: 64px;
     align-items: center;
   }
-  .phone-stage { order: -1; display: grid; place-items: center; padding: 64px 24px; aspect-ratio: 4 / 5; background: var(--powder); }
+  .phone-stage { order: -1; display: grid; place-items: center; padding: 64px 24px; aspect-ratio: 4 / 5; background: var(--surface-2); }
   .intro { margin-top: 20px; }
   .steps { position: relative; margin-top: 40px; --p: 0; }
   .steps::before, .steps::after {
@@ -74,7 +74,7 @@ const screen = data.appScreen;
     top: 28px;
     bottom: 28px;
     width: 1px;
-    background: var(--color-line);
+    background: var(--edge);
   }
   .steps::after {
     background: var(--rose);
@@ -90,9 +90,9 @@ const screen = data.appScreen;
   }
   .steps li > div {
     padding: 20px 22px;
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--edge);
     border-radius: var(--radius);
-    background: var(--white);
+    background: var(--surface);
     transition: border-color 0.5s var(--ease), background-color 0.5s var(--ease);
   }
   .steps li.is-lit > div { border-color: var(--rose); }
@@ -104,14 +104,14 @@ const screen = data.appScreen;
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    border: 1px solid var(--color-line-strong);
+    border: 1px solid var(--edge-strong);
     background: var(--color-bg);
-    color: var(--color-text-3);
+    color: var(--fg-3);
     transition: color 0.5s, border-color 0.5s, box-shadow 0.5s;
   }
-  .steps li.is-lit .step-num { color: var(--blue); background: var(--rose); border-color: var(--rose); }
+  .steps li.is-lit .step-num { color: var(--fg); background: var(--rose); border-color: var(--rose); }
   .step-num { font-family: var(--font-display); font-size: 17px; line-height: 1; }
-  .time { font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose-ink); margin-bottom: 6px; }
+  .time { font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 6px; }
   .steps h3 { font-size: 22px; letter-spacing: 0.03em; line-height: 1.2; margin-bottom: 6px; }
   .steps p.muted { font-size: var(--fs-body-sm); }
   .cta { margin-top: 36px; }
@@ -123,15 +123,15 @@ const screen = data.appScreen;
     align-items: center;
     gap: 10px;
     padding: 11px 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--edge);
     font-size: 12.5px;
   }
   .dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--color-accent); background: transparent; }
   .done .dot { background: var(--rose); border-color: var(--rose); }
-  .track-label { font-weight: 500; color: var(--color-text); }
-  .track-state { color: var(--color-text-3); white-space: nowrap; }
-  .done .track-state { color: var(--color-accent); font-weight: 600; }
-  .app-note { margin-top: auto; padding: 12px; border-radius: 10px; background: var(--color-blush); font-size: 12px; line-height: 1.4; color: var(--color-text-2); }
+  .track-label { font-weight: 500; color: var(--fg); }
+  .track-state { color: var(--fg-3); white-space: nowrap; }
+  .done .track-state { color: var(--accent-text); font-weight: 600; }
+  .app-note { margin-top: auto; padding: 12px; border-radius: 10px; background: var(--surface-2); font-size: 12px; line-height: 1.4; color: var(--fg-2); }
 
   @media (max-width: 1024px) { .grid { gap: 40px; } }
   @media (max-width: 640px) {

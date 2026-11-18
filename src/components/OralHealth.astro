@@ -6,7 +6,7 @@ interface Props { data: CollectionEntry<'home'>['data']['oralHealth']; vars: Var
 const { data, vars } = Astro.props;
 ---
 
-<section class="section oral" id="sante-orale" aria-labelledby="oral-title">
+<section class="section band theme-light oral" id="sante-orale" aria-labelledby="oral-title">
   <div class="container">
     <div class="two-col">
       <div class="lead-col" data-reveal>
@@ -18,7 +18,7 @@ const { data, vars } = Astro.props;
 
       <div class="dyk" data-reveal>
         <h3 class="dyk-title" id="dyk-title">{data.didYouKnowTitle}</h3>
-        <div class="dyk-featured">
+        <div class="dyk-featured theme-rose">
           <p class="f-title" set:html={fmt(data.didYouKnow[0].title, vars)} />
           <p class="f-text" set:html={fmt(data.didYouKnow[0].text, vars)} />
         </div>
@@ -56,25 +56,25 @@ const { data, vars } = Astro.props;
 <style>
   .two-col { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 80px; align-items: start; }
   .lead-col { position: sticky; top: calc(var(--header-h) + 48px); }
-  .intro { margin-top: 32px; display: grid; gap: 18px; max-width: 28em; font-size: calc(var(--fs-body) + 1px); color: var(--text-2); }
-  .intro p:first-child { color: var(--blue); font-weight: 400; }
+  .intro { margin-top: 32px; display: grid; gap: 18px; max-width: 28em; font-size: calc(var(--fs-body) + 1px); color: var(--fg-2); }
+  .intro p:first-child { color: var(--fg); font-weight: 400; }
 
   .dyk-title { font-size: 28px; }
-  .dyk-featured { margin-top: 24px; padding: 40px 36px; border-radius: var(--radius); background: var(--rose); color: var(--blue); }
+  .dyk-featured { margin-top: 24px; padding: 40px 36px; border-radius: var(--radius); background: var(--rose); color: var(--fg); }
   .f-title { font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 46px); line-height: 1.05; letter-spacing: 0.02em; }
   .f-text { margin-top: 16px; font-size: var(--fs-body); font-weight: 400; max-width: 32em; }
-  .dyk-featured :global(.placeholder) { text-decoration-color: var(--blue); }
+  .dyk-featured :global(.placeholder) { text-decoration-color: var(--fg); }
   .dyk-list { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-  .dyk-list li { padding: 26px 0; border-bottom: 1px solid var(--line-strong); }
+  .dyk-list li { padding: 26px 0; border-bottom: 1px solid var(--edge-strong); }
   .dyk-list h4 { font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.35; margin-bottom: 8px; }
-  .dyk-list p { font-size: 15.5px; color: var(--text-2); }
+  .dyk-list p { font-size: 15.5px; color: var(--fg-2); }
 
-  .why { margin-top: 112px; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 80px; padding: 56px; border-radius: var(--radius); background: var(--white); }
+  .why { margin-top: 112px; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 80px; padding: 56px; border-radius: var(--radius); background: var(--surface-2); }
   .why-title { font-size: clamp(30px, 3.4vw, 46px); }
-  .why-list li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; padding: 26px 0; border-top: 1px solid var(--line); }
+  .why-list li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; padding: 26px 0; border-top: 1px solid var(--edge); }
   .why-list li:first-child { border-top: 0; padding-top: 0; }
   .why-list h4 { font-size: 22px; line-height: 1.2; }
-  .why-list p { color: var(--text-2); }
+  .why-list p { color: var(--fg-2); }
 
   @media (max-width: 1024px) {
     .two-col, .why { grid-template-columns: 1fr; gap: 40px; }

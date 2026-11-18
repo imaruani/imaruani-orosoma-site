@@ -34,7 +34,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#f7efec" />
+    <meta name="theme-color" content="#00182c" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
@@ -55,7 +55,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <script is:inline>document.documentElement.classList.add('js');</script>
     <slot name="head" />
   </head>
-  <body>
+  <body class="theme-navy">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="halo" aria-hidden="true"></div>

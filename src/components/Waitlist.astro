@@ -13,9 +13,9 @@ const messages = {
 };
 ---
 
-<section class="section waitlist" id="liste" aria-labelledby="waitlist-title">
+<section class="section band theme-navy waitlist" id="liste" aria-labelledby="waitlist-title">
   <div class="container">
-    <div class="panel" data-reveal>
+    <div class="panel theme-rose" data-reveal>
       <svg class="panel-pulse" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
         <path pathLength="100" d="M0 120 H520 L545 90 L575 175 L610 20 L640 140 L660 120 H1180" />
         <circle cx="1188" cy="120" r="8" />
@@ -101,16 +101,16 @@ const messages = {
     isolation: isolate;
     border-radius: var(--radius);
     background: var(--rose);
-    color: var(--blue);
+    color: var(--fg);
   }
-  .panel-pulse { position: absolute; z-index: -1; left: 0; right: 0; bottom: 8%; width: 100%; height: 40%; pointer-events: none; opacity: 0.55; }
+  .panel-pulse { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; width: 100%; height: 22%; pointer-events: none; opacity: 0.35; }
   .panel-pulse path { fill: none; stroke: var(--white); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
   .panel-pulse circle { fill: var(--white); }
   @media (prefers-reduced-motion: no-preference) {
     .panel-pulse path { stroke-dasharray: 100; animation: wl-trace 6s ease-in-out infinite; }
   }
   @keyframes wl-trace { 0% { stroke-dashoffset: 100; } 50%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
-  .panel :global(h2), .panel :global(.lead), .panel :global(.eyebrow), .panel :global(.caption), .panel :global(.muted) { color: var(--blue); }
+  .panel :global(h2), .panel :global(.lead), .panel :global(.eyebrow), .panel :global(.caption), .panel :global(.muted) { color: var(--fg); }
   .panel h2 { font-size: clamp(36px, 4.6vw, 64px); }
   .text { margin-top: 20px; max-width: 28em; }
   .form { display: grid; gap: 16px; }
@@ -123,21 +123,21 @@ const messages = {
     padding: 12px 16px;
     font: inherit;
     font-size: 16px; /* jamais sous 16 px : évite le zoom auto sur iPhone */
-    color: var(--blue);
-    background: var(--white);
+    color: var(--fg);
+    background: var(--surface);
     border: 1px solid var(--white);
     border-radius: var(--radius-btn);
     transition: border-color var(--duration) var(--ease);
   }
   input[type='email']::placeholder { color: #8a7577; }
   input[type='email']:focus-visible { box-shadow: 0 0 0 4px rgb(255 116 184 / 0.15); }
-  input[type='email']:hover { border-color: var(--color-text-3); }
-  input[type='email']:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; border-color: var(--color-accent); }
+  input[type='email']:hover { border-color: var(--fg-3); }
+  input[type='email']:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; border-color: var(--accent-text); }
   input[aria-invalid='true'] { border-color: var(--color-error); }
 
   .consent { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; margin-top: 4px; }
-  .consent label { font-weight: 400; color: var(--blue); line-height: 1.5; padding-top: 1px; }
-  .consent a { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
+  .consent label { font-weight: 400; color: var(--fg); line-height: 1.5; padding-top: 1px; }
+  .consent a { color: var(--fg); font-weight: 600; text-underline-offset: 3px; }
   input[type='checkbox'] {
     appearance: none;
     -webkit-appearance: none;
@@ -154,7 +154,7 @@ const messages = {
   }
   /* zone cliquable élargie à 44 px */
   input[type='checkbox']::before { content: ''; position: absolute; inset: -10px; }
-  input[type='checkbox']:checked { background: var(--blue); border-color: var(--blue); }
+  input[type='checkbox']:checked { background: var(--blue); border-color: var(--fg); }
   input[type='checkbox']:checked::after {
     content: '';
     width: 6px;
@@ -164,9 +164,9 @@ const messages = {
     transform: translateY(-1px) rotate(45deg);
   }
   input[type='checkbox'][aria-invalid='true'] { border-color: var(--color-error); }
-  .req { color: var(--blue); }
+  .req { color: var(--fg); }
 
-  .error { font-size: 14px; color: var(--blue); font-weight: 600; background: rgb(255 255 255 / 0.85); padding: 6px 10px; border-radius: 8px; }
+  .error { font-size: 14px; color: var(--fg); font-weight: 600; background: rgb(255 255 255 / 0.85); padding: 6px 10px; border-radius: 8px; }
   .error:empty { display: none; }
   .error:not(:empty)::before { content: '⚠ '; }
 
@@ -186,10 +186,10 @@ const messages = {
 
   .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
-  .success { display: grid; gap: 12px; color: var(--blue); align-content: center; height: 100%; }
+  .success { display: grid; gap: 12px; color: var(--fg); align-content: center; height: 100%; }
   .success[hidden] { display: none; }
   .success:focus { outline: none; }
-  .success-title { font-family: var(--font-display); font-weight: var(--fw-display); font-size: 32px; line-height: 1.15; color: var(--color-text); }
+  .success-title { font-family: var(--font-display); font-weight: var(--fw-display); font-size: 32px; line-height: 1.15; color: var(--fg); }
 
   @media (max-width: 1024px) {
     .panel { grid-template-columns: 1fr; gap: 40px; padding: 56px; }
