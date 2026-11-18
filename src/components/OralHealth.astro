@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
 import Microbiome from './illustrations/Microbiome.astro';
+import PulseLine from './PulseLine.astro';
 import { fmt, paragraphs, type Vars } from '../lib/text';
 
 interface Props { data: CollectionEntry<'home'>['data']['oralHealth']; vars: Vars }
@@ -14,6 +15,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="two-col">
       <div class="lead-col" data-reveal>
         <h2 id="oral-title" set:html={fmt(data.title, vars)} />
+        <PulseLine />
         <div class="intro">
           {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
         </div>
@@ -25,10 +27,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <ul class="dyk-grid" aria-labelledby="dyk-title">
           {
             data.didYouKnow.map((item, i) => (
-              <li class:list={['dyk-card', 'spot', 'scan', { featured: i === 0 }]} style={`--d: ${i * 1.1}s`}>
+              <li class:list={['dyk-card', 'spot', { featured: i === 0 }]}>
                 <div class="card-top">
                   <span class="dyk-icon"><Icon name={item.icon || 'check'} size={i === 0 ? 26 : 22} /></span>
-                  <span class="mono card-num">{pad(i + 1)}</span>
+                  <span class="num card-num">{pad(i + 1)}</span>
                 </div>
                 <h3 set:html={fmt(item.title, vars)} />
                 <p set:html={fmt(item.text, vars)} />
@@ -62,93 +64,61 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </section>
 
 <style>
-  .two-col {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 72px;
-    align-items: start;
-  }
-  .lead-col { position: sticky; top: calc(var(--header-h) + 32px); }
-  .intro { margin-top: 28px; display: grid; gap: 16px; max-width: 30em; font-size: calc(var(--fs-body) + 1px); color: var(--color-text-2); }
-  .illu { margin-top: 40px; max-width: 440px; }
+  .two-col { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: start; }
+  .lead-col { position: sticky; top: calc(var(--header-h) + 40px); }
+  .intro { margin-top: 28px; display: grid; gap: 16px; max-width: 30em; font-size: calc(var(--fs-body) + 1px); color: var(--text-2); }
+  .illu { margin-top: 40px; max-width: 420px; }
 
   .dyk-title { margin-bottom: 20px; }
-  .dyk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .dyk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .dyk-card {
-    display: grid;
-    align-content: start;
-    gap: 10px;
-    padding: 24px;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
-    background: var(--color-mist);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease);
-  }
-  .dyk-card:hover { border-color: rgb(255 116 184 / 0.4); transform: translateY(-3px); }
-  .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-  .card-num { color: var(--color-text-3); }
-  .dyk-card h3 { font-size: 24px; line-height: 1.1; letter-spacing: -0.03em; }
-  .dyk-card p { font-size: 15.5px; line-height: 1.5; color: var(--color-text-2); }
-  .dyk-icon {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--color-glow-soft);
-    color: var(--color-accent);
-  }
-  .featured {
-    grid-column: 1 / -1;
-    background: radial-gradient(120% 140% at 100% 0%, #ff8cc4 0%, var(--color-accent) 45%, var(--color-deep) 100%);
-    border-color: transparent;
-    color: #fff;
-    box-shadow: 0 30px 80px -30px rgb(185 38 120 / 0.6);
-    padding: 32px;
-    min-height: 280px;
     display: flex;
     flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease);
   }
-  .featured h3, .featured p { color: #fff; }
-  .featured p { opacity: 0.92; }
-  .featured h3 { font-size: clamp(32px, 3.6vw, 52px); max-width: 14em; margin-top: auto; }
-  .featured p { font-size: var(--fs-body); max-width: 34em; }
-  .featured .dyk-icon { background: rgb(255 255 255 / 0.12); color: #fff; width: 52px; height: 52px; }
-  .featured .card-num { color: #fff; opacity: 0.8; }
+  .dyk-card:hover { border-color: var(--rose); transform: translateY(-3px); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; }
+  .card-num { font-size: 30px; line-height: 1; color: var(--rose-ink); }
+  .dyk-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--radius); background: var(--powder); color: var(--rose-ink); }
+  .dyk-card h3 { font-size: 21px; line-height: 1.15; letter-spacing: 0.03em; }
+  .dyk-card p { font-size: 15.5px; line-height: 1.55; color: var(--text-2); }
+
+  /* Temps fort : aplat rose, texte bleu (charte) */
+  .featured { grid-column: 1 / -1; background: var(--rose); border-color: var(--rose); padding: 32px; min-height: 260px; }
+  .featured:hover { border-color: var(--rose); }
+  .featured h3 { font-size: clamp(30px, 3.2vw, 44px); max-width: 15em; margin-top: auto; }
+  .featured p { font-size: var(--fs-body); max-width: 34em; color: var(--blue); font-weight: 400; }
+  .featured .dyk-icon { background: var(--white); color: var(--blue); width: 50px; height: 50px; }
+  .featured .card-num { color: var(--blue); }
+  .featured :global(.placeholder) { text-decoration-color: var(--blue); }
 
   .why { margin-top: 120px; }
-  .why-title { font-size: 44px; max-width: 16em; }
-  .why-list { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .why-list li { padding: 28px; border-radius: var(--radius-card); background: var(--color-mist); border: 1px solid var(--color-line); transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
-  .why-list li:hover { border-color: rgb(255 116 184 / 0.4); transform: translateY(-3px); }
-  .why-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-  .why-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-glow-soft); color: var(--color-accent); }
-  .why-num { font-size: 28px; line-height: 1; }
-  .why-list h4 {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: var(--fs-body);
-    letter-spacing: 0;
-    line-height: 1.35;
-    margin-bottom: 8px;
-  }
-  .why-list p { font-size: 16px; }
+  .why-title { font-size: var(--fs-h2); max-width: 16em; }
+  .why-list { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .why-list li { padding: 28px; border-radius: var(--radius); background: var(--powder); border: 1px solid transparent; transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
+  .why-list li:hover { border-color: var(--rose); transform: translateY(-3px); }
+  .why-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+  .why-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--radius); background: var(--white); color: var(--rose-ink); }
+  .why-num { font-size: 40px; line-height: 1; color: var(--rose-ink); }
+  .why-list h4 { font-family: var(--font-sans); font-weight: 600; font-size: 13.5px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4; margin-bottom: 10px; }
+  .why-list p { font-size: 16px; color: var(--text-2); }
 
   @media (max-width: 1024px) {
     .two-col { grid-template-columns: 1fr; gap: 40px; }
     .lead-col { position: static; }
     .illu { display: none; }
-    .why-list { gap: 16px; }
   }
   @media (max-width: 640px) {
     .dyk-grid { grid-template-columns: 1fr; gap: 12px; }
     .dyk-card { padding: 20px; }
-    .featured { padding: 24px; }
+    .featured { padding: 24px; min-height: 0; }
     .featured h3 { font-size: 26px; }
     .why { margin-top: 72px; }
-    .why-title { font-size: 30px; }
     .why-list { grid-template-columns: 1fr; margin-top: 28px; gap: 12px; }
     .why-list li { padding: 22px; }
     .why-head { margin-bottom: 16px; }

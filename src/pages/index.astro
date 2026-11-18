@@ -7,6 +7,7 @@ import Journey from '../components/Journey.astro';
 import Science from '../components/Science.astro';
 import Faq from '../components/Faq.astro';
 import Manifesto from '../components/Manifesto.astro';
+import ScoreSection from '../components/ScoreSection.astro';
 import Waitlist from '../components/Waitlist.astro';
 import { interpolate, loadSite } from '../lib/text';
 
@@ -49,6 +50,7 @@ const jsonLd = [
     kitLines={home.hero.slides.find((s) => s.mockup === 'kit')?.kitLines ?? []}
     vars={vars}
   />
+  <ScoreSection data={home.score} vars={vars} />
   <Journey data={home.journey} brand={settings.brand} vars={vars} />
   <Manifesto data={home.manifesto} vars={vars} />
   <Science data={home.science} vars={vars} />

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Visual from './Visual.astro';
 import Icon from './Icon.astro';
+import PulseLine from './PulseLine.astro';
 import { fmt, paragraphs, plain, type Vars } from '../lib/text';
 
 interface Props { data: CollectionEntry<'home'>['data']['science']; vars: Vars }
@@ -15,6 +16,7 @@ const e = data.expert;
     <div class="head" data-reveal>
       {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
       <h2 id="science-title" set:html={fmt(data.title, vars)} />
+      <PulseLine />
       <div class="lead intro">
         {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
       </div>
@@ -64,9 +66,9 @@ const e = data.expert;
     gap: 48px;
     align-items: center;
     padding: 32px;
-    background: var(--color-mist-2);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
   }
   .expert-body h3 { font-size: 40px; }
   .expert-role { margin-bottom: 12px; }
@@ -75,7 +77,7 @@ const e = data.expert;
   .points { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
   .points li { padding-top: 24px; border-top: 1px solid var(--color-line); }
   .pt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-  .pt-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-blush); color: var(--color-accent); }
+  .pt-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--powder); color: var(--rose-ink); }
   .pt-num { font-size: 28px; line-height: 1; }
   .monogram { display: grid; place-items: center; gap: 8px; text-align: center; }
   .mono-letter {
@@ -83,14 +85,12 @@ const e = data.expert;
     place-items: center;
     width: 132px;
     height: 132px;
-    border-radius: 50%;
-    background: var(--color-glow-soft);
-    border: 1px solid rgb(255 116 184 / 0.35);
-    box-shadow: 0 0 40px rgb(255 116 184 / 0.25);
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid var(--line);
     font-family: var(--font-display);
-    font-weight: var(--fw-display);
     font-size: 64px;
-    color: var(--color-accent);
+    color: var(--rose);
   }
   .points h3 { font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-body); letter-spacing: 0; line-height: 1.35; margin-bottom: 10px; }
   .points p { font-size: var(--fs-body-sm); }

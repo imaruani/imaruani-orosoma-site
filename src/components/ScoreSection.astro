@@ -1,0 +1,104 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ScoreGauge from './ScoreGauge.astro';
+import PulseLine from './PulseLine.astro';
+import { fmt, type Vars } from '../lib/text';
+
+interface Props { data?: CollectionEntry<'home'>['data']['score']; vars: Vars }
+const { data, vars } = Astro.props;
+---
+
+{
+  data && (
+    <section class="section score" id="score" aria-labelledby="score-title">
+      <div class="container grid">
+        <div class="copy" data-reveal>
+          {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+          <h2 id="score-title" set:html={fmt(data.title, vars)} />
+          <PulseLine />
+          <p class="lead text" set:html={fmt(data.text, vars)} />
+          <div class="levels" role="radiogroup" aria-label="Zones de score" data-score-levels>
+            {data.levels.map((l, i) => (
+              <button
+                type="button"
+                class="level"
+                role="radio"
+                aria-checked={i === 0 ? 'true' : 'false'}
+                data-example={l.example}
+                tabindex={i === 0 ? 0 : -1}
+              >
+                <span class="range">{l.range}</span>
+                <span class="label">{l.label}</span>
+                <span class="ltext" set:html={fmt(l.text, vars)} />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="stage" data-reveal>
+          <ScoreGauge value={data.levels[0].example} size={300} label="Exemple de score" id="score-gauge" />
+          {data.note && <p class="caption note" set:html={fmt(data.note, vars)} />}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .text { margin-top: 22px; max-width: 32em; }
+  .levels { margin-top: 32px; display: grid; gap: 10px; }
+  .level {
+    display: grid;
+    grid-template-columns: 96px 130px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 60px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+  }
+  .level:hover { border-color: var(--rose); }
+  .level[aria-checked='true'] { background: var(--powder); border-color: var(--rose); }
+  .range { font-family: var(--font-display); font-size: 18px; color: var(--rose-ink); white-space: nowrap; }
+  .label { font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+  .ltext { font-size: 15px; color: var(--text-2); }
+  .stage { display: grid; justify-items: center; gap: 16px; padding: 56px 32px 40px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); }
+  .note { text-align: center; }
+  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
+  @media (max-width: 640px) {
+    .level { grid-template-columns: 1fr; gap: 4px; }
+    .stage { padding: 36px 16px 28px; }
+  }
+</style>
+
+<script>
+  import { setGauge } from '../scripts/fx';
+  document.querySelectorAll<HTMLElement>('[data-score-levels]').forEach((group) => {
+    const gauge = document.getElementById('score-gauge');
+    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('.level'));
+    const select = (btn: HTMLButtonElement, focus = false) => {
+      buttons.forEach((b) => {
+        const on = b === btn;
+        b.setAttribute('aria-checked', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      if (focus) btn.focus();
+      const v = Number(btn.dataset.example);
+      if (gauge) { gauge.dataset.target = String(v); setGauge(gauge, v); }
+    };
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => select(b));
+      b.addEventListener('keydown', (e) => {
+        if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
+        e.preventDefault();
+        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
+        select(buttons[(i + d + buttons.length) % buttons.length], true);
+      });
+    });
+  });
+</script>

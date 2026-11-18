@@ -1,12 +1,14 @@
 ---
-import '@fontsource/schibsted-grotesk/latin-400.css';
-import '@fontsource/schibsted-grotesk/latin-500.css';
-import '@fontsource/schibsted-grotesk/latin-600.css';
-import '@fontsource/jetbrains-mono/latin-400.css';
-import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/montserrat/latin-300.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-600.css';
+import '@fontsource/marcellus-sc/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
 import '../styles/global.css';
-import displayFont from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-500-normal.woff2?url';
-import sansFont from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2?url';
+import displayFont from '@fontsource/marcellus-sc/files/marcellus-sc-latin-400-normal.woff2?url';
+import sansFont from '@fontsource/montserrat/files/montserrat-latin-300-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { loadSite } from '../lib/text';
@@ -34,7 +36,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#12060c" />
+    <meta name="theme-color" content="#f7efec" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
@@ -58,7 +60,8 @@ const ogImage = new URL('/og-image.png', Astro.site);
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="scroll-progress" aria-hidden="true"></div>
-    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="halo" aria-hidden="true"></div>
+    <div class="halo-ring" aria-hidden="true"><span>Voir</span></div>
     <Header home={home} />
     <main id="contenu" tabindex="-1">
       <slot />

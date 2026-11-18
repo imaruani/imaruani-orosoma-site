@@ -1,0 +1,9 @@
+---
+// Le trait-pouls : séparateur et souligné de titre. Toujours fin, un seul battement.
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<svg class:list={['pulse-line', className]} viewBox="0 0 220 14" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+  <path d="M0 7 H86 L90 4 L94 12 L98 1 L102 9 L105 7 H214" />
+  <circle cx="216.5" cy="7" r="2.5" />
+</svg>

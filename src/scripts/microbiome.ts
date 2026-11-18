@@ -5,7 +5,7 @@
  */
 type P = { x: number; y: number; vx: number; vy: number; r: number; rod: boolean; a: number; spin: number; c: string };
 
-const COLORS = ['185,38,120', '255,116,184', '122,22,80', '231,140,190'];
+const COLORS = ['254,44,119', '249,160,190', '254,44,119', '255,140,180'];
 
 export function initMicrobiome(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
@@ -48,17 +48,17 @@ export function initMicrobiome(canvas: HTMLCanvasElement) {
         const d2 = dx * dx + dy * dy;
         if (d2 < max * max) {
           const d = Math.sqrt(d2);
-          ctx.strokeStyle = `rgba(185,38,120,${0.13 * (1 - d / max)})`;
+          ctx.strokeStyle = `rgba(254,44,119,${0.12 * (1 - d / max)})`;
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
         }
       }
     }
     for (const p of parts) {
-      ctx.fillStyle = `rgba(${p.c},0.55)`;
+      ctx.fillStyle = `rgba(${p.c},0.4)`;
       if (p.rod) {
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
-        ctx.strokeStyle = `rgba(${p.c},0.5)`; ctx.lineWidth = p.r * 1.6; ctx.lineCap = 'round';
+        ctx.strokeStyle = `rgba(${p.c},0.35)`; ctx.lineWidth = p.r * 1.6; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(-p.r * 2.2, 0); ctx.lineTo(p.r * 2.2, 0); ctx.stroke();
         ctx.restore();
       } else {

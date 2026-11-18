@@ -1,0 +1,33 @@
+---
+/**
+ * La jauge-score : le score de 0 à 100 en demi-cercle rose, toujours avec « sur 100 ».
+ * La valeur s'anime à l'apparition (src/scripts/fx.ts) ; data-gauge permet de la changer.
+ */
+interface Props { value: number; label?: string; size?: number; id?: string; class?: string }
+const { value, label, size = 200, id, class: className } = Astro.props;
+const LEN = 157.08; // longueur du demi-cercle (r = 50)
+---
+
+<figure class:list={['gauge', className]} style={`--size: ${size}px`} data-gauge data-value={value} id={id}>
+  <svg viewBox="0 0 120 70" aria-hidden="true">
+    <path class="g-track" d="M10 62 A50 50 0 0 1 110 62" />
+    <path class="g-fill" d="M10 62 A50 50 0 0 1 110 62" style={`stroke-dasharray: ${LEN}; stroke-dashoffset: ${LEN * (1 - value / 100)}`} data-gauge-fill />
+  </svg>
+  <figcaption>
+    <span class="g-value" data-gauge-value>{value}</span>
+    <span class="g-sur">sur 100</span>
+    {label && <span class="g-label">{label}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .gauge { position: relative; width: var(--size); max-width: 100%; margin: 0; }
+  .gauge svg { width: 100%; height: auto; overflow: visible; }
+  .g-track, .g-fill { fill: none; stroke-width: 9; stroke-linecap: round; }
+  .g-track { stroke: var(--line); }
+  .g-fill { stroke: var(--rose); transition: stroke-dashoffset 1.6s var(--ease); }
+  figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: grid; justify-items: center; line-height: 1; }
+  .g-value { font-family: var(--font-display); font-size: calc(var(--size) * 0.24); letter-spacing: 0.02em; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .g-sur { margin-top: 6px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-2); }
+  .g-label { margin-top: 6px; font-family: var(--font-quote); font-style: italic; font-size: 14px; color: var(--text-2); }
+</style>

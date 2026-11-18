@@ -1,6 +1,6 @@
 {
   "hero": {
-    "title": "Un nouveau regard sur votre santé.",
+    "title": "Un nouveau regard *sur* votre santé.",
     "tagline": "Et si un simple test salivaire vous permettait de mieux comprendre votre santé ?",
     "text": "Découvrez {marque}, une nouvelle approche de la prévention qui explore votre microbiote oral et ses liens avec votre santé globale.",
     "priceLabel": "",
@@ -74,7 +74,8 @@
       "Prélèvement à domicile",
       "Recommandations validées par des chirurgiens-dentistes",
       "Sans engagement"
-    ]
+    ],
+    "scoreExample": 72
   },
   "keyPoints": [
     {
@@ -191,6 +192,32 @@
       "Votre score de risque de 0 à 100 et le détail de chacun de vos indicateurs",
       "Des recommandations personnalisées, validées par des chirurgiens-dentistes",
       "Vos résultats dans l'application, à partager avec votre dentiste"
+    ]
+  },
+  "score": {
+    "eyebrow": "Votre score",
+    "title": "Un score sur 100, *expliqué*.",
+    "text": "Votre microbiote oral est résumé en un score de 0 à 100, avec le détail de chaque indicateur. Voici comment le lire.",
+    "note": "Exemples de scores, à titre indicatif.",
+    "levels": [
+      {
+        "range": "70 – 100",
+        "label": "Équilibre",
+        "text": "Votre microbiote est équilibré : on entretient.",
+        "example": 82
+      },
+      {
+        "range": "40 – 69",
+        "label": "Fragile",
+        "text": "Quelques déséquilibres apparaissent : on corrige.",
+        "example": 55
+      },
+      {
+        "range": "0 – 39",
+        "label": "Déséquilibre",
+        "text": "Un déséquilibre marqué : on agit avec un praticien.",
+        "example": 28
+      }
     ]
   },
   "journey": {

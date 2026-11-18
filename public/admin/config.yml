@@ -73,10 +73,11 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: title, label: Titre (H1), widget: string }
+              - { name: title, label: "Titre (H1). Mettez *un mot* entre astérisques pour l'italique rose", widget: string }
               - { name: tagline, label: Accroche, widget: text }
               - { name: text, label: Texte, widget: text }
               - { name: priceLabel, label: Libellé à côté du prix (facultatif), widget: string, required: false }
+              - { name: scoreExample, label: "Exemple de score (jauge du hero, 0 à 100)", widget: number, value_type: int, min: 0, max: 100, default: 72 }
               - name: primaryCta
                 label: Bouton principal
                 widget: object
@@ -193,6 +194,25 @@ collections:
                   - { name: icon, label: Icône, widget: select, required: false, options: [{ label: "Goutte", value: drop }, { label: "Bactérie", value: microbe }, { label: "Horloge", value: clock }, { label: "Courbe", value: trend }, { label: "Cœur", value: heart }, { label: "Dent", value: tooth }, { label: "Intestin", value: gut }, { label: "Silhouette", value: body }, { label: "Réseau", value: network }, { label: "Loupe", value: search }, { label: "Éclair", value: bolt }, { label: "Cible", value: target }, { label: "Maison", value: home }, { label: "Coche", value: check }, { label: "Téléphone", value: phone }, { label: "Bouclier", value: shield }, { label: "Fiole", value: flask }, { label: "Médaille", value: award }] }
               - { name: includedTitle, label: Titre « Ce qui est inclus », widget: string }
               - { name: included, label: Éléments inclus, widget: list, field: { name: item, label: Élément, widget: string } }
+
+          - name: score
+            label: "Lire votre score (jauge interactive)"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Surtitre, widget: string, required: false }
+              - { name: title, label: "Titre (*mot* en italique rose)", widget: string }
+              - { name: text, label: Texte, widget: text }
+              - { name: note, label: Mention sous la jauge, widget: string, required: false }
+              - name: levels
+                label: Zones de score
+                widget: list
+                summary: "{{fields.range}} · {{fields.label}}"
+                fields:
+                  - { name: range, label: "Plage (ex. 70 – 100)", widget: string }
+                  - { name: label, label: Nom, widget: string }
+                  - { name: text, label: Explication, widget: string }
+                  - { name: example, label: "Exemple de score affiché", widget: number, value_type: int, min: 0, max: 100 }
 
           - name: journey
             label: "5. Votre parcours"

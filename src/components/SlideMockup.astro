@@ -2,12 +2,14 @@
 import type { CollectionEntry } from 'astro:content';
 import { fmt, type Vars } from '../lib/text';
 import KitMockup from './KitMockup.astro';
+import Monogram from './Monogram.astro';
+import ScoreGauge from './ScoreGauge.astro';
 import Bathroom from './illustrations/Bathroom.astro';
 import Sample from './illustrations/Sample.astro';
 
 type Slide = CollectionEntry<'home'>['data']['hero']['slides'][number];
-interface Props { slide: Slide; brand: string; vars: Vars }
-const { slide, brand, vars } = Astro.props;
+interface Props { slide: Slide; brand: string; score?: number; vars: Vars }
+const { slide, brand, score = 72, vars } = Astro.props;
 ---
 
 {slide.mockup === 'kit' && <KitMockup brand={brand} lines={slide.kitLines} vars={vars} />}
@@ -16,15 +18,10 @@ const { slide, brand, vars } = Astro.props;
     <div class="phone" aria-hidden="true">
       <div class="phone-screen">
         <div class="phone-notch" />
-        <p class="app-brand">{brand}</p>
+        <p class="app-brand"><Monogram size={30} /></p>
         <p class="app-title" set:html={fmt(slide.app.title, vars)} />
-        <div class="gauge">
-          <svg viewBox="0 0 120 120" width="120" height="120">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#E6D2D1" stroke-width="8" />
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#B92678" stroke-width="8" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="70" transform="rotate(-90 60 60)" />
-          </svg>
-          <span class="gauge-status" set:html={fmt(slide.app.status, vars)} />
-        </div>
+        <div class="app-gauge"><ScoreGauge value={score} size={170} /></div>
+        <p class="app-status" set:html={fmt(slide.app.status, vars)} />
         <p class="app-sub center" set:html={fmt(slide.app.hint, vars)} />
         <ul class="indicators">
           {slide.app.indicators.map((ind) => (
@@ -50,9 +47,8 @@ const { slide, brand, vars } = Astro.props;
 
 <style>
   .illu-wrap { width: min(400px, 100%); height: 100%; display: grid; place-items: center; }
-  .gauge { position: relative; margin: 14px auto 0; width: 120px; height: 120px; }
-  .gauge svg { width: 120px; height: 120px; }
-  .gauge-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 22px; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--color-text); }
+  .app-gauge { display: grid; justify-items: center; margin-top: 16px; }
+  .app-status { margin-top: 8px; text-align: center; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose-ink); }
   .center { text-align: center; margin-top: 8px; }
   .indicators { margin-top: 14px; display: grid; gap: 6px; }
   .indicators li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--color-blush); font-size: 11.5px; font-weight: 500; }

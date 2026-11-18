@@ -16,10 +16,13 @@ export const interpolate = (s: string, vars: Vars) =>
  * n'a pas fourni la donnée.
  */
 export const fmt = (s: string, vars: Vars) =>
-  escape(interpolate(s, vars)).replace(/\[([^\]]+)\]/g, '<span class="placeholder">[$1]</span>');
+  escape(interpolate(s, vars))
+    .replace(/\[([^\]]+)\]/g, '<span class="placeholder">[$1]</span>')
+    // *mot* : mot en italique Cormorant (comme « au cœur » dans la charte)
+    .replace(/\*([^*]+)\*/g, '<em class="it">$1</em>');
 
 /** Texte brut (attributs alt, meta…), sans balisage. */
-export const plain = (s: string, vars: Vars) => interpolate(s, vars);
+export const plain = (s: string, vars: Vars) => interpolate(s, vars).replace(/\*([^*]+)\*/g, '$1');
 
 /** Découpe un texte multi-paragraphes (lignes vides) en paragraphes. */
 export const paragraphs = (s: string) => s.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);

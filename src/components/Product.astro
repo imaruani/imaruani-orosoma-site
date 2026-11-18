@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import Visual from './Visual.astro';
 import Icon from './Icon.astro';
 import KitMockup from './KitMockup.astro';
+import PulseLine from './PulseLine.astro';
 import { fmt, paragraphs, plain, type Vars } from '../lib/text';
 
 interface Props { data: CollectionEntry<'home'>['data']['product']; price: string; brand: string; kitLines: string[]; vars: Vars }
@@ -16,6 +17,7 @@ const { data, price, brand, kitLines, vars } = Astro.props;
         {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
         <h2 id="product-title" set:html={fmt(data.name, vars)} />
         <p class="subtitle" set:html={fmt(data.subtitle, vars)} />
+        <PulseLine />
         <div class="desc muted">
           {paragraphs(data.description).map((p) => <p set:html={fmt(p, vars)} />)}
         </div>
@@ -73,15 +75,15 @@ const { data, price, brand, kitLines, vars } = Astro.props;
   }
   /* Desktop : photo à gauche, texte à droite (le texte reste premier dans le HTML). */
   .media { order: -1; }
-  .subtitle { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-display); font-size: 26px; line-height: 1.25; }
+  .subtitle { margin-top: 18px; font-size: 13.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.5; color: var(--blue); }
   .desc { margin-top: 20px; display: grid; gap: 14px; max-width: 34em; }
   .price { margin-top: 32px; display: flex; align-items: baseline; gap: 12px; }
-  .price-value { font-family: var(--font-display); font-weight: var(--fw-display); font-size: 48px; line-height: 1; letter-spacing: -0.01em; }
+  .price-value { font-family: var(--font-display); font-size: 48px; line-height: 1; letter-spacing: 0.02em; color: var(--blue); }
   .cta { margin-top: 24px; }
   .pilot { margin-top: 16px; max-width: 34em; }
   .highlights { margin-top: 64px; }
   .included { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 64px; }
-  .included h3 { font-size: 36px; }
+  .included h3 { font-size: 34px; }
   .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
   .checklist li {
     display: flex;
@@ -90,7 +92,7 @@ const { data, price, brand, kitLines, vars } = Astro.props;
     padding: 16px 0;
     border-top: 1px solid var(--color-line);
   }
-  .check { flex: none; color: var(--color-accent); margin-top: 3px; }
+  .check { flex: none; color: var(--rose); margin-top: 3px; }
 
   @media (max-width: 1024px) {
     .grid { gap: 40px; }
@@ -99,7 +101,7 @@ const { data, price, brand, kitLines, vars } = Astro.props;
   @media (max-width: 640px) {
     .grid { grid-template-columns: 1fr; }
     .media { order: 0; }
-    .subtitle { font-size: 22px; }
+    .subtitle { font-size: 12.5px; }
     .price-value { font-size: 40px; }
     .cta { width: 100%; }
     .highlights { margin-top: 40px; }

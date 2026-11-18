@@ -2,6 +2,7 @@
 import Visual from './Visual.astro';
 import SlideMockup from './SlideMockup.astro';
 import Icon from './Icon.astro';
+import ScoreGauge from './ScoreGauge.astro';
 import { fmt, plain, type Vars } from '../lib/text';
 import type { CollectionEntry } from 'astro:content';
 
@@ -24,8 +25,8 @@ const slides = hero.slides;
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="badge glass"><span class="pulse" aria-hidden="true"></span>Liste d'attente ouverte · Pilote {pilotDate}</p>
-      <h1 id="hero-title" class="grad-text" set:html={fmt(hero.title, vars)} />
+      <p class="badge"><span class="pulse" aria-hidden="true"></span>Liste d'attente ouverte · Pilote {pilotDate}</p>
+      <h1 id="hero-title" set:html={fmt(hero.title, vars)} />
       <p class="tagline" set:html={fmt(hero.tagline, vars)} />
       <p class="hero-text muted" set:html={fmt(hero.text, vars)} />
       <p class="price">
@@ -34,21 +35,14 @@ const slides = hero.slides;
       </p>
       <div class="actions">
         <a class="btn btn-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
-        <a class="link-arrow" href={hero.secondaryCta.href}>{hero.secondaryCta.label}<span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
       </div>
     </div>
 
-    <div class="carousel-wrap corners">
-      <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
-      <div class="hud hud-a" aria-hidden="true">
-        <span class="mono">Analyse · microbiote</span>
-        <b><span data-hud-count="500">0</span>+<small>bactéries</small></b>
-        <div class="bar"><i data-hud-bar></i></div>
-      </div>
-      <div class="hud hud-b" aria-hidden="true">
-        <span class="mono">Résultats</span>
-        <b>{delay}</b>
-        <div class="bar"><i style="--w: 100%"></i></div>
+    <div class="carousel-wrap">
+      <div class="score-card" aria-hidden="true">
+        <span class="eyebrow">Votre score</span>
+        <ScoreGauge value={hero.scoreExample} size={150} label="Exemple de score" />
       </div>
     <div
       class="carousel"
@@ -79,7 +73,7 @@ const slides = hero.slides;
                 priority={i === 0}
                 sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 620px"
               >
-                <SlideMockup slide={s} brand={brand} vars={vars} />
+                <SlideMockup slide={s} brand={brand} score={hero.scoreExample} vars={vars} />
               </Visual>
             </div>
           ))
@@ -133,44 +127,59 @@ const slides = hero.slides;
 
 <style>
   .hero { position: relative; isolation: isolate; margin-top: -86px; padding-top: 150px; overflow: hidden; }
-  .carousel-wrap { position: relative; }
-  .hud-a { top: 18%; left: -48px; }
-  .hud-b { bottom: 18%; right: -36px; }
-  @media (max-width: 1100px) { .hud-a { left: 12px; top: 56px; } .hud-b { right: 12px; bottom: 64px; } }
-  @media (max-width: 640px) { .hud { min-width: 0; padding: 8px 10px; } .hud b { font-size: 16px; } .hud-b { display: none; } }
-  .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.7; }
+  @media (max-width: 640px) { .hero-canvas { opacity: 0.35; } }
   .hero-glow {
     position: absolute;
     z-index: -1;
-    inset: -20% -10% auto auto;
-    width: 70vw;
-    height: 70vw;
-    max-width: 900px;
-    max-height: 900px;
-    background: radial-gradient(closest-side, rgb(255 140 200 / 0.45), rgb(214 180 255 / 0.18) 55%, transparent);
-    filter: blur(20px);
+    inset: -10% -10% auto auto;
+    width: 60vw;
+    height: 60vw;
+    max-width: 820px;
+    max-height: 820px;
+    background: radial-gradient(closest-side, rgb(249 221 230 / 0.95), rgb(249 221 230 / 0.35) 60%, transparent);
     pointer-events: none;
   }
   .badge {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 16px 8px 12px;
+    padding: 9px 16px 9px 12px;
     margin-bottom: 28px;
-    border-radius: 999px;
-    font-size: 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--white);
+    font-size: 11.5px;
     font-weight: 500;
-    color: var(--color-text);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
   }
-  .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
-  .pulse::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--color-accent); opacity: 0; }
+  .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
+  .pulse::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--rose); opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
     .pulse::after { animation: pulse 2s ease-out infinite; }
   }
   @keyframes pulse { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(2.2); opacity: 0; } }
-  .hero :global(.carousel .visual) {
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.8), 0 40px 120px -30px rgb(185 38 120 / 0.45);
+  .carousel-wrap { position: relative; }
+  .score-card {
+    position: absolute;
+    z-index: 4;
+    left: -56px;
+    bottom: 64px;
+    display: grid;
+    justify-items: center;
+    padding: 16px 22px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: rgb(255 255 255 / 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 24px 60px -30px rgb(0 24 44 / 0.35);
   }
+  .score-card .eyebrow { margin-bottom: 8px; font-size: 10.5px; }
+  @media (max-width: 1100px) { .score-card { left: 12px; bottom: 56px; } }
+  @media (max-width: 640px) { .score-card { display: none; } }
   .keypoints { margin-bottom: 72px; }
   .hero-grid {
     display: grid;
@@ -180,11 +189,12 @@ const slides = hero.slides;
   }
   .tagline {
     margin-top: 28px;
-    font-family: var(--font-display);
-    font-weight: var(--fw-display);
-    font-size: 28px;
-    line-height: 1.25;
-    color: var(--color-text);
+    font-family: var(--font-quote);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--rose-ink);
   }
   .hero-text { margin-top: 20px; max-width: 34em; }
   .price { margin-top: 32px; display: flex; align-items: baseline; gap: 12px; }

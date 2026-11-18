@@ -50,6 +50,8 @@ const home = defineCollection({
         tagline: z.string(),
         text: z.string(),
         priceLabel: z.string().default(''),
+        // Exemple de score affiché dans la jauge du hero (toujours présenté comme un exemple)
+        scoreExample: z.number().min(0).max(100).default(72),
         primaryCta: cta,
         secondaryCta: cta,
         carouselLabel: z.string(),
@@ -101,6 +103,15 @@ const home = defineCollection({
         includedTitle: z.string(),
         included: z.array(z.string()),
       }),
+      score: z
+        .object({
+          eyebrow: z.string().default(''),
+          title: z.string(),
+          text: z.string(),
+          note: z.string().default(''),
+          levels: z.array(z.object({ range: z.string(), label: z.string(), text: z.string(), example: z.number().min(0).max(100) })).min(1),
+        })
+        .optional(),
       journey: z.object({
         eyebrow: z.string().default(''),
         title: z.string(),

@@ -1,5 +1,7 @@
 ---
 import { loadSite } from '../lib/text';
+import Logo from './Logo.astro';
+import PulseLine from './PulseLine.astro';
 
 const { settings } = await loadSite();
 const hasEmail = settings.contactEmail.includes('@') && !settings.contactEmail.startsWith('[');
@@ -18,8 +20,8 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="top">
       <div>
-        <a class="logo" href="/">{settings.brand}</a>
-        <p class="baseline">{settings.baseline}</p>
+        <a class="logo" href="/" ><Logo brand={settings.brand} sub={settings.baseline} negative size={52} /></a>
+        <PulseLine />
       </div>
       <nav aria-label="Liens de pied de page">
         <ul class="links">
@@ -47,26 +49,20 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .site-footer { margin-top: var(--section-space); padding-block: 64px 40px; background: var(--color-mist); }
+  /* Thème nuit : bleu Sana et rose */
+  .site-footer { margin-top: var(--section-space); padding-block: 72px 40px; background: var(--blue); color: var(--white); }
   .top { display: flex; justify-content: space-between; gap: 48px; padding-bottom: 48px; }
-  .logo { font-family: var(--font-display); font-weight: var(--fw-display); font-size: 32px; letter-spacing: -0.02em; text-decoration: none; }
-  .baseline { margin-top: 8px; color: var(--color-text-2); font-size: 16px; }
+  .logo { display: inline-flex; text-decoration: none; }
   .links { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 48px; }
-  .links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: 15px;
-    color: var(--color-text-2);
-    text-decoration: none;
-  }
-  .links a:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 4px; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255 255 255 / 0.85); text-decoration: none; }
+  .links a:hover { color: var(--rose); }
+  .site-footer :global(.rule) { border-top-color: rgb(255 255 255 / 0.15); }
+  .site-footer :global(:focus-visible) { outline-color: var(--rose); }
   .bottom { display: flex; justify-content: space-between; gap: 24px; padding-top: 24px; flex-wrap: wrap; }
-  .disclaimer { font-size: var(--fs-caption); color: var(--color-text-2); }
+  .disclaimer { font-size: var(--fs-caption); color: rgb(255 255 255 / 0.75); }
   @media (max-width: 640px) {
     .site-footer { padding-block: 48px 32px; }
     .top { flex-direction: column; gap: 24px; padding-bottom: 32px; }
     .links { grid-template-columns: 1fr; }
-    .bottom { flex-direction: column; gap: 12px; }
   }
 </style>
