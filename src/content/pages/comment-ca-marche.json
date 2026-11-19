@@ -1,0 +1,61 @@
+{
+  "order": 2,
+  "navLabel": "Comment ça marche",
+  "seoTitle": "Comment ça marche · Sana Health",
+  "seoDescription": "Du kit reçu chez vous à votre score dans l'application : le parcours Sana Health, étape par étape.",
+  "hero": {
+    "eyebrow": "Comment ça marche",
+    "title": "Simple, *de chez vous*, étape par étape.",
+    "text": "Pas de rendez-vous, pas de salle d'attente. Un kit, un peu de salive, et vos résultats expliqués simplement dans l'application.",
+    "cta": {
+      "label": "Rejoindre la liste d'attente",
+      "href": "/#liste"
+    }
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "Pensé pour vous simplifier la vie.",
+      "highlight": 1,
+      "items": [
+        {
+          "title": "Depuis chez vous",
+          "text": "Un prélèvement en une minute, sans rendez-vous."
+        },
+        {
+          "title": "Un score clair",
+          "text": "Votre microbiote oral résumé de 0 à 100."
+        },
+        {
+          "title": "Validé par des dentistes",
+          "text": "Des recommandations construites avec des chirurgiens-dentistes."
+        },
+        {
+          "title": "Données protégées",
+          "text": "Hébergées en France, jamais revendues. [certification HDS à confirmer]"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "name": "journey"
+    },
+    {
+      "type": "section",
+      "name": "faq"
+    },
+    {
+      "type": "cta",
+      "title": "Une autre question ?",
+      "text": "Écrivez-nous, nous vous répondons avec plaisir.",
+      "button": {
+        "label": "Rejoindre la liste d'attente",
+        "href": "/#liste"
+      },
+      "secondary": {
+        "label": "Nous contacter",
+        "href": "/mentions-legales/#contact"
+      }
+    }
+  ]
+}

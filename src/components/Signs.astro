@@ -1,0 +1,50 @@
+---
+/**
+ * « Les signaux à ne pas ignorer » : des signes concrets du quotidien,
+ * chacun s'ouvre sur une courte explication.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Accordion from './Accordion.astro';
+import { fmt, type Vars } from '../lib/text';
+
+interface Props { data?: CollectionEntry<'home'>['data']['signs']; vars: Vars }
+const { data, vars } = Astro.props;
+const items = data ? data.items.map((i) => ({ title: i.question, text: i.answer })) : [];
+---
+
+{
+  data && (
+    <section class="section band theme-navy signs" id="signes" aria-labelledby="signs-title">
+      <div class="container grid">
+        <div class="head" data-reveal>
+          <h2 id="signs-title" set:html={fmt(data.title, vars)} />
+          <p class="lead intro" set:html={fmt(data.intro, vars)} />
+          {data.cta && <a class="btn btn-primary" href={data.cta.href}>{data.cta.label}</a>}
+          {data.note && <p class="caption note" set:html={fmt(data.note, vars)} />}
+        </div>
+        <div class="list" data-reveal>
+          <Accordion id="signs" items={items} vars={vars} mode="collapsible" />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 80px; align-items: start; }
+  .head { position: sticky; top: calc(var(--header-h) + 48px); display: grid; justify-items: start; gap: 24px; }
+  .intro { max-width: 30em; }
+  .note { max-width: 32em; }
+  .list :global(.accordion-trigger) { font-size: 19px; min-height: 72px; }
+  .list :global(.accordion-label) { display: inline-flex; align-items: center; gap: 14px; }
+  .list :global(.accordion-label)::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 4px rgb(254 44 119 / 0.18); }
+  .list :global(.accordion-panel-inner) { padding-left: 22px; }
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: 1fr; gap: 40px; }
+    .head { position: static; }
+  }
+  @media (max-width: 640px) {
+    .head :global(.btn) { width: 100%; }
+    .list :global(.accordion-trigger) { font-size: 17px; }
+  }
+</style>

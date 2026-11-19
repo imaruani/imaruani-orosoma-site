@@ -8,6 +8,7 @@ import Science from '../components/Science.astro';
 import Faq from '../components/Faq.astro';
 import Manifesto from '../components/Manifesto.astro';
 import ScoreSection from '../components/ScoreSection.astro';
+import Signs from '../components/Signs.astro';
 import Waitlist from '../components/Waitlist.astro';
 import { interpolate, loadSite } from '../lib/text';
 
@@ -42,6 +43,7 @@ const jsonLd = [
     vars={vars}
   />
   <OralHealth data={home.oralHealth} vars={vars} />
+  <Signs data={home.signs} vars={vars} />
   <Product
     data={home.product}
     price={settings.price}

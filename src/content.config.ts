@@ -15,7 +15,7 @@ import { z } from 'astro/zod';
 const cta = z.object({ label: z.string(), href: z.string() });
 // Icône facultative (voir src/components/Icon.astro pour la liste des noms).
 const icon = z.string().default('');
-const stat = z.object({ value: z.string(), label: z.string(), icon });
+const stat = z.object({ value: z.string(), label: z.string(), text: z.string().default(''), icon });
 const point = z.object({ title: z.string(), text: z.string(), icon });
 
 // Les champs image facultatifs : Decap écrit « "" » quand l'image est retirée.
@@ -140,7 +140,22 @@ const home = defineCollection({
         points: z.array(point),
       }),
       manifesto: z
-        .object({ eyebrow: z.string().default(''), text: z.string(), highlight: z.array(z.string()).default([]) })
+        .object({
+          eyebrow: z.string().default(''),
+          text: z.string(),
+          highlight: z.array(z.string()).default([]),
+          reasonsTitle: z.string().default(''),
+          reasons: z.array(point).default([]),
+        })
+        .optional(),
+      signs: z
+        .object({
+          title: z.string(),
+          intro: z.string(),
+          note: z.string().default(''),
+          cta: cta.optional(),
+          items: z.array(z.object({ question: z.string(), answer: z.string() })),
+        })
         .optional(),
       faq: z.object({
         eyebrow: z.string().default(''),
@@ -180,4 +195,57 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { settings, home, legal };
+/**
+ * Pages secondaires (Le test, Comment ça marche, Notre approche, Notre science, À propos).
+ * Chaque page est une suite de blocs, réorganisables dans le CMS.
+ */
+const block = (image: any) =>
+  z.discriminatedUnion('type', [
+    z.object({
+      type: z.literal('split'),
+      title: z.string(),
+      text: z.string(),
+      reverse: z.boolean().default(false),
+      images: z.array(z.object({ image: optionalImage(image), label: z.string(), alt: z.string().default('') })).default([]),
+      link: cta.optional(),
+    }),
+    z.object({
+      type: z.literal('cards'),
+      title: z.string().default(''),
+      intro: z.string().default(''),
+      highlight: z.number().default(-1),
+      items: z.array(z.object({ title: z.string(), text: z.string(), href: z.string().default(''), linkLabel: z.string().default('') })),
+    }),
+    z.object({
+      type: z.literal('steps'),
+      title: z.string().default(''),
+      items: z.array(z.object({ title: z.string(), text: z.string() })),
+    }),
+    z.object({
+      type: z.literal('cta'),
+      title: z.string(),
+      text: z.string().default(''),
+      button: cta,
+      secondary: cta.optional(),
+    }),
+    z.object({
+      type: z.literal('section'),
+      // Réutilise une section de la page d'accueil
+      name: z.enum(['product', 'signs', 'score', 'journey', 'science', 'faq', 'waitlist', 'reasons', 'kpis']),
+    }),
+  ]);
+
+const pages = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/pages' }),
+  schema: ({ image }) =>
+    z.object({
+      order: z.number().default(0),
+      navLabel: z.string(),
+      seoTitle: z.string(),
+      seoDescription: z.string(),
+      hero: z.object({ eyebrow: z.string().default(''), title: z.string(), text: z.string(), cta: cta.optional() }),
+      blocks: z.array(block(image)),
+    }),
+});
+
+export const collections = { settings, home, legal, pages };

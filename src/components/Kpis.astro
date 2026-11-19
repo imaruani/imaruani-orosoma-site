@@ -1,0 +1,35 @@
+---
+// Les chiffres-clés en grandes cartes (l'une mise en avant en rose).
+import { fmt, type Vars } from '../lib/text';
+interface Props { items: { value: string; label: string; text: string }[]; vars: Vars; hot?: number }
+const { items, vars, hot = 2 } = Astro.props;
+---
+
+    <ul class="kpis" data-countup data-stagger>
+      {
+        items.map((k, i) => (
+          <li class:list={['kpi', 'spot', { 'kpi-hot': i === hot }]}>
+            <span class="stat-value kpi-value" set:html={fmt(k.value, vars)} />
+            <span class="kpi-label" set:html={fmt(k.label, vars)} />
+            {k.text && <span class="kpi-text" set:html={fmt(k.text, vars)} />}
+          </li>
+        ))
+      }
+    </ul>
+
+<style>
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .kpi { display: flex; flex-direction: column; gap: 6px; min-height: 200px; padding: 28px 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); }
+  .kpi-value { font-family: var(--font-display); font-size: clamp(38px, 3.6vw, 54px); line-height: 1; letter-spacing: 0.01em; color: var(--fg); margin-bottom: auto; padding-bottom: 20px; }
+  .kpi-label { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); }
+  .kpi-text { font-size: 14.5px; color: var(--fg-2); }
+  .kpi-hot { background: var(--rose); border-color: var(--rose); }
+  .kpi-hot .kpi-value, .kpi-hot .kpi-label, .kpi-hot .kpi-text { color: var(--blue); }
+  .kpi-hot .kpi-text { font-weight: 400; }
+  @media (max-width: 1024px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .kpis { gap: 10px; }
+    .kpi { min-height: 0; padding: 20px 18px; }
+    .kpi-value { padding-bottom: 14px; }
+  }
+</style>

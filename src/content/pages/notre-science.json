@@ -1,0 +1,34 @@
+{
+  "order": 4,
+  "navLabel": "Notre science",
+  "seoTitle": "Notre science · Sana Health",
+  "seoDescription": "Une méthode comparée, un score validé par des chirurgiens-dentistes, des données protégées : la science derrière Sana Health.",
+  "hero": {
+    "eyebrow": "Notre science",
+    "title": "Une méthode *solide*, expliquée simplement.",
+    "text": "Un test de prévention n'a de valeur que s'il repose sur une méthode rigoureuse. Voici comment nous avons construit le nôtre."
+  },
+  "blocks": [
+    {
+      "type": "section",
+      "name": "science"
+    },
+    {
+      "type": "section",
+      "name": "score"
+    },
+    {
+      "type": "cta",
+      "title": "Rejoignez le pilote.",
+      "text": "Les premiers kits partent en {pilote}.",
+      "button": {
+        "label": "Rejoindre la liste d'attente",
+        "href": "/#liste"
+      },
+      "secondary": {
+        "label": "Découvrir le test",
+        "href": "/le-test/"
+      }
+    }
+  ]
+}

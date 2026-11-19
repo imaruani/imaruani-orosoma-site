@@ -3,13 +3,14 @@ import type { CollectionEntry } from 'astro:content';
 import Visual from './Visual.astro';
 import { fmt, paragraphs, plain, type Vars } from '../lib/text';
 
-interface Props { data: CollectionEntry<'home'>['data']['science']; vars: Vars }
-const { data, vars } = Astro.props;
+interface Props { data: CollectionEntry<'home'>['data']['science']; vars: Vars; compact?: boolean }
+const { data, vars, compact = false } = Astro.props;
 const e = data.expert;
 ---
 
-<section class="section band theme-light science" id="science" aria-labelledby="science-title">
+<section class="section band theme-light science" id="science" aria-labelledby={compact ? "expert-name" : "science-title"}>
   <div class="container">
+    {!compact && (
     <div class="head" data-reveal>
       {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
       <h2 id="science-title" set:html={fmt(data.title, vars)} />
@@ -17,8 +18,9 @@ const e = data.expert;
         {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
       </div>
     </div>
+    )}
 
-    <article class="expert" aria-labelledby="expert-name" data-reveal>
+    <article class:list={["expert", { "is-first": compact }]} aria-labelledby="expert-name" data-reveal>
       <Visual image={e.photo} alt={plain(e.photoAlt, vars)} placeholder={`Photo du ${e.name}`} ratio="1 / 1" class="expert-photo" sizes="(max-width: 640px) 100vw, 320px">
         <div class="monogram" aria-hidden="true">
           <span class="mono-letter">{e.name.replace(/^Dr\.?\s*/i, '').charAt(0)}</span>
@@ -45,12 +47,15 @@ const e = data.expert;
         ))
       }
     </ol>
+    {!compact && <a class="btn btn-secondary more" href="/notre-science/">Découvrir notre science</a>}
   </div>
 </section>
 
 <style>
+  .more { margin-top: 48px; }
   .head { max-width: 760px; }
   .intro { margin-top: 24px; display: grid; gap: 16px; }
+  .expert.is-first { margin-top: 0; }
   .expert {
     margin-top: 64px;
     display: grid;

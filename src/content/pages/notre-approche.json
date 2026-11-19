@@ -1,0 +1,82 @@
+{
+  "order": 3,
+  "navLabel": "Notre approche",
+  "seoTitle": "Notre approche · Sana Health",
+  "seoDescription": "La santé orale reflète la santé globale. Sana Health mesure votre microbiote oral pour agir avant la maladie.",
+  "hero": {
+    "eyebrow": "Notre approche",
+    "title": "Votre santé orale *parle* de votre santé globale.",
+    "text": "On mesure, on suit, on agit avant la maladie. Une prévention concrète, qui commence par votre microbiote oral."
+  },
+  "blocks": [
+    {
+      "type": "split",
+      "title": "Le microbiote oral, un équilibre essentiel.",
+      "text": "Des centaines d'espèces de bactéries vivent dans votre bouche. Leur équilibre agit sur vos gencives, vos dents et bien au-delà.\n\nQuand cet équilibre se dérègle, certaines bactéries peuvent favoriser l'inflammation, les caries ou la mauvaise haleine.",
+      "images": [
+        {
+          "image": "",
+          "label": "Photo : textures, lumière naturelle",
+          "alt": ""
+        },
+        {
+          "image": "",
+          "label": "Photo : le geste du prélèvement",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "title": "Prévenir plutôt que réparer.",
+      "text": "Les maladies des gencives sont souvent silencieuses au début. La recherche les associe aussi au cœur, au diabète de type 2 ou à l'intestin.\n\nMesurer tôt, c'est se donner les moyens d'agir avant que les choses ne s'installent.",
+      "reverse": true,
+      "images": [
+        {
+          "image": "",
+          "label": "Photo : un moment du quotidien",
+          "alt": ""
+        },
+        {
+          "image": "",
+          "label": "Photo : lecture du bilan",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "title": "Un plan à votre mesure.",
+      "text": "Votre microbiote oral est unique. Vos recommandations le sont aussi : hygiène, alimentation, habitudes du quotidien.\n\nEt parce que la santé se suit dans le temps, vous pouvez refaire le test pour mesurer ce qui évolue.",
+      "images": [
+        {
+          "image": "",
+          "label": "Photo : l'application",
+          "alt": ""
+        },
+        {
+          "image": "",
+          "label": "Photo : le kit sur fond clair",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "name": "reasons"
+    },
+    {
+      "type": "cta",
+      "title": "Envie d'en savoir plus ?",
+      "text": "Découvrez le test et rejoignez le pilote.",
+      "button": {
+        "label": "Découvrir le test",
+        "href": "/le-test/"
+      },
+      "secondary": {
+        "label": "Rejoindre la liste d'attente",
+        "href": "/#liste"
+      }
+    }
+  ]
+}

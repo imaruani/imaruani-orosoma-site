@@ -1,0 +1,31 @@
+---
+import { fmt, type Vars } from '../../lib/text';
+interface Props { block: { title: string; text: string; button: { label: string; href: string }; secondary?: { label: string; href: string } }; vars: Vars }
+const { block, vars } = Astro.props;
+---
+
+<section class="section band theme-navy cta-b">
+  <div class="container">
+    <div class="panel theme-rose" data-reveal>
+      <div class="copy">
+        <h2 set:html={fmt(block.title, vars)} />
+        {block.text && <p class="lead" set:html={fmt(block.text, vars)} />}
+      </div>
+      <div class="actions">
+        <a class="btn btn-dark" href={block.button.href}>{block.button.label}</a>
+        {block.secondary && <a class="btn btn-secondary" href={block.secondary.href}>{block.secondary.label}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; padding: 56px; border-radius: var(--radius); background: var(--rose); }
+  .copy { display: grid; gap: 14px; max-width: 40em; }
+  h2 { font-size: clamp(28px, 3.2vw, 44px); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 640px) {
+    .panel { padding: 32px 22px; }
+    .actions, .actions .btn { width: 100%; }
+  }
+</style>

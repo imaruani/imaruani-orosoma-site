@@ -1,0 +1,36 @@
+---
+import { fmt, type Vars } from '../../lib/text';
+interface Props { hero: { eyebrow: string; title: string; text: string; cta?: { label: string; href: string } }; vars: Vars }
+const { hero, vars } = Astro.props;
+---
+
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="aurora" aria-hidden="true"><span></span><span></span></div>
+  <div class="container inner">
+    {hero.eyebrow && <p class="eyebrow">{hero.eyebrow}</p>}
+    <h1 id="page-title" set:html={fmt(hero.title, vars)} />
+    <p class="lead text" set:html={fmt(hero.text, vars)} />
+    {hero.cta && <a class="btn btn-primary" href={hero.cta.href}>{hero.cta.label}</a>}
+  </div>
+</section>
+
+<style>
+  .page-hero { position: relative; isolation: isolate; overflow: hidden; margin-top: -86px; padding: 190px 0 110px; }
+  .aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .aurora span { position: absolute; border-radius: 50%; filter: blur(60px); }
+  .aurora span:nth-child(1) { width: 50vw; height: 50vw; max-width: 720px; max-height: 720px; right: -10%; top: -30%; background: radial-gradient(circle, rgb(254 44 119 / 0.3), transparent 70%); }
+  .aurora span:nth-child(2) { width: 36vw; height: 36vw; max-width: 520px; max-height: 520px; left: 20%; bottom: -40%; background: radial-gradient(circle, rgb(60 120 200 / 0.22), transparent 70%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .aurora span:nth-child(1) { animation: drift 18s ease-in-out infinite alternate; }
+    .aurora span:nth-child(2) { animation: drift 14s ease-in-out infinite alternate-reverse; }
+  }
+  @keyframes drift { to { transform: translate3d(-6%, 8%, 0) scale(1.12); } }
+  .inner { display: grid; justify-items: start; gap: 24px; }
+  h1 { font-size: clamp(40px, 5.6vw, 80px); max-width: 15em; }
+  .text { max-width: 36em; }
+  .eyebrow { margin-bottom: 0; color: var(--rose); }
+  @media (max-width: 640px) {
+    .page-hero { padding: 140px 0 64px; }
+    .inner :global(.btn) { width: 100%; }
+  }
+</style>

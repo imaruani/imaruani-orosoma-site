@@ -79,24 +79,28 @@
   },
   "keyPoints": [
     {
-      "value": "Un prélèvement de salive",
-      "label": "Chez vous, en quelques minutes",
-      "icon": "drop"
+      "value": "~1 min",
+      "label": "Pour le prélèvement",
+      "text": "Un peu de salive, chez vous, sans rendez-vous.",
+      "icon": ""
     },
     {
-      "value": "Plus de 500 bactéries",
-      "label": "Analysées dans votre salive",
-      "icon": "microbe"
+      "value": "500+",
+      "label": "Bactéries analysées",
+      "text": "Un portrait détaillé de votre microbiote oral.",
+      "icon": ""
     },
     {
-      "value": "Résultats sous {delai}",
-      "label": "Directement dans l'application",
-      "icon": "clock"
+      "value": "0 à 100",
+      "label": "Votre score de risque",
+      "text": "Un chiffre clair, détaillé indicateur par indicateur.",
+      "icon": ""
     },
     {
-      "value": "Un suivi dans le temps",
-      "label": "Refaites le test pour voir ce qui évolue",
-      "icon": "trend"
+      "value": "{delai}",
+      "label": "Pour vos résultats",
+      "text": "Dans l'application, expliqués simplement.",
+      "icon": ""
     }
   ],
   "oralHealth": {
@@ -146,6 +150,45 @@
         "title": "Un plan à votre mesure",
         "text": "Des recommandations personnalisées : hygiène, alimentation, habitudes du quotidien.",
         "icon": "target"
+      }
+    ]
+  },
+  "signs": {
+    "title": "Les signaux à ne pas ignorer.",
+    "intro": "Certains petits signes du quotidien peuvent traduire un déséquilibre du microbiote oral. Le test vous aide à mieux les comprendre et à savoir quoi faire.",
+    "note": "Le test ne pose pas de diagnostic. En cas de symptôme, parlez-en à votre dentiste.",
+    "cta": {
+      "label": "Rejoindre la liste d'attente",
+      "href": "#liste"
+    },
+    "items": [
+      {
+        "question": "Gencives qui saignent",
+        "answer": "Au brossage ou au passage du fil, c'est souvent le premier signe d'une inflammation des gencives."
+      },
+      {
+        "question": "Mauvaise haleine persistante",
+        "answer": "Quand elle résiste à une bonne hygiène, elle peut être liée à certaines bactéries du microbiote oral."
+      },
+      {
+        "question": "Caries à répétition",
+        "answer": "Même avec un brossage régulier ? L'équilibre de votre microbiote oral peut jouer un rôle."
+      },
+      {
+        "question": "Gencives sensibles ou gonflées",
+        "answer": "Rougeurs, gonflement, sensibilité : des signes d'inflammation qui méritent d'être suivis."
+      },
+      {
+        "question": "Aphtes fréquents",
+        "answer": "Des petites lésions qui reviennent souvent sont un signal à prendre en compte."
+      },
+      {
+        "question": "Sécheresse buccale",
+        "answer": "Moins de salive, c'est un environnement qui change pour vos bactéries et pour vos dents."
+      },
+      {
+        "question": "Dents qui se déchaussent",
+        "answer": "Un signe que l'inflammation a pu atteindre les tissus qui maintiennent les dents : à faire vérifier par un praticien."
       }
     ]
   },
@@ -373,6 +416,25 @@
       "mesure.",
       "suit.",
       "avant"
-    ]
+    ],
+    "reasons": [
+      {
+        "title": "Depuis chez vous",
+        "text": "Un prélèvement en une minute, sans rendez-vous ni salle d'attente."
+      },
+      {
+        "title": "Un score clair",
+        "text": "Votre microbiote oral résumé de 0 à 100, puis détaillé indicateur par indicateur."
+      },
+      {
+        "title": "Validé par des dentistes",
+        "text": "Des recommandations construites et validées par des chirurgiens-dentistes."
+      },
+      {
+        "title": "Un suivi dans le temps",
+        "text": "Refaites le test pour mesurer ce qui évolue et ajuster vos habitudes."
+      }
+    ],
+    "reasonsTitle": "Pourquoi Sana Health"
   }
 }

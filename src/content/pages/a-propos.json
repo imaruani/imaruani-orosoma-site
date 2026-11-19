@@ -1,0 +1,62 @@
+{
+  "order": 5,
+  "navLabel": "À propos",
+  "seoTitle": "À propos · Sana Health",
+  "seoDescription": "Sana Health rend la santé orale mesurable, compréhensible et utile au quotidien.",
+  "hero": {
+    "eyebrow": "À propos",
+    "title": "La santé orale, *enfin* mesurable.",
+    "text": "Sana Health est née d'une conviction : la santé orale fait partie de la santé globale, et elle mérite d'être mesurée, suivie et expliquée."
+  },
+  "blocks": [
+    {
+      "type": "split",
+      "title": "Notre mission.",
+      "text": "Rendre votre microbiote oral lisible, pour vous aider à prendre les bonnes décisions, plus tôt.\n\n[Texte de l'équipe : pourquoi Sana Health, en quelques phrases.]",
+      "images": [
+        {
+          "image": "",
+          "label": "Photo : l'équipe",
+          "alt": ""
+        },
+        {
+          "image": "",
+          "label": "Photo : le lieu",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Pour aller plus loin.",
+      "items": [
+        {
+          "title": "Notre approche",
+          "text": "Pourquoi la santé orale reflète la santé globale.",
+          "href": "/notre-approche/",
+          "linkLabel": "Découvrir"
+        },
+        {
+          "title": "Notre science",
+          "text": "La méthode, le comité scientifique, le score.",
+          "href": "/notre-science/",
+          "linkLabel": "Découvrir"
+        },
+        {
+          "title": "Comment ça marche",
+          "text": "Du kit à votre score, étape par étape.",
+          "href": "/comment-ca-marche/",
+          "linkLabel": "Découvrir"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Mieux comprendre son corps, c'est déjà commencer à en prendre soin.",
+      "button": {
+        "label": "Rejoindre la liste d'attente",
+        "href": "/#liste"
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 ---
 import { interpolate, type Vars } from '../lib/text';
-interface Props { data?: { eyebrow: string; text: string; highlight: string[] }; vars: Vars }
+import Reasons from './Reasons.astro';
+interface Props { data?: { eyebrow: string; text: string; highlight: string[]; reasonsTitle: string; reasons: { title: string; text: string }[] }; vars: Vars }
 const { data, vars } = Astro.props;
 const words = data ? interpolate(data.text, vars).split(/\s+/).filter(Boolean) : [];
 ---
@@ -18,7 +19,9 @@ const words = data ? interpolate(data.text, vars).split(/\s+/).filter(Boolean) :
             </>
           ))}
         </p>
+        {data.reasons.length > 0 && <Reasons title={data.reasonsTitle} items={data.reasons} vars={vars} />}
       </div>
     </section>
   )
 }
+

@@ -1,12 +1,12 @@
 ---
-import Icon from './Icon.astro';
 import ScoreGauge from './ScoreGauge.astro';
+import Kpis from './Kpis.astro';
 import { fmt, type Vars } from '../lib/text';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   hero: CollectionEntry<'home'>['data']['hero'];
-  keyPoints: { value: string; label: string; icon: string }[];
+  keyPoints: { value: string; label: string; text: string; icon: string }[];
   price: string;
   pilotDate: string;
   delay: string;
@@ -49,16 +49,7 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
   </div>
 
   <div class="container">
-    <ul class="stats keypoints" data-reveal data-countup>
-      {
-        keyPoints.map((k) => (
-          <li>
-            <span class="stat-value" set:html={fmt(k.value, vars)} />
-            <span class="stat-label" set:html={fmt(k.label, vars)} />
-          </li>
-        ))
-      }
-    </ul>
+    <Kpis items={keyPoints} vars={vars} />
   </div>
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
@@ -132,7 +123,6 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
   @keyframes float { 50% { transform: translateY(-10px); } }
   @keyframes load { 0% { transform: scaleX(0); } 70%, 100% { transform: scaleX(1); } }
 
-  .keypoints { margin-top: 48px; margin-bottom: 72px; }
 
   @media (max-width: 1024px) {
     .hero-grid { grid-template-columns: 1fr; min-height: 0; }
@@ -150,7 +140,6 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
     .hud-score :global(.gauge) { --size: 96px !important; }
     .hud-bact { right: 0; }
     .hud-delay { min-width: 0; left: 4%; }
-    .keypoints { margin-top: 24px; }
   }
 </style>
 

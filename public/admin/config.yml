@@ -130,12 +130,13 @@ collections:
                       - { name: cta, label: Bouton, widget: string }
 
           - name: keyPoints
-            label: "2. Bandeau de 4 points clés"
+            label: "2. Chiffres-clés (4 grandes cartes)"
             widget: list
             summary: "{{fields.value}}"
             fields:
               - { name: value, label: Chiffre ou titre, widget: string }
               - { name: label, label: Libellé, widget: string }
+              - { name: text, label: Phrase courte, widget: string, required: false }
               - { name: icon, label: Icône, widget: select, required: false, options: [{ label: "Goutte", value: drop }, { label: "Bactérie", value: microbe }, { label: "Horloge", value: clock }, { label: "Courbe", value: trend }, { label: "Cœur", value: heart }, { label: "Dent", value: tooth }, { label: "Intestin", value: gut }, { label: "Silhouette", value: body }, { label: "Réseau", value: network }, { label: "Loupe", value: search }, { label: "Éclair", value: bolt }, { label: "Cible", value: target }, { label: "Maison", value: home }, { label: "Coche", value: check }, { label: "Téléphone", value: phone }, { label: "Bouclier", value: shield }, { label: "Fiole", value: flask }, { label: "Médaille", value: award }] }
 
           - name: oralHealth
@@ -279,11 +280,42 @@ collections:
                   - { name: text, label: Texte, widget: text }
                   - { name: icon, label: Icône, widget: select, required: false, options: [{ label: "Goutte", value: drop }, { label: "Bactérie", value: microbe }, { label: "Horloge", value: clock }, { label: "Courbe", value: trend }, { label: "Cœur", value: heart }, { label: "Dent", value: tooth }, { label: "Intestin", value: gut }, { label: "Silhouette", value: body }, { label: "Réseau", value: network }, { label: "Loupe", value: search }, { label: "Éclair", value: bolt }, { label: "Cible", value: target }, { label: "Maison", value: home }, { label: "Coche", value: check }, { label: "Téléphone", value: phone }, { label: "Bouclier", value: shield }, { label: "Fiole", value: flask }, { label: "Médaille", value: award }] }
 
-          - name: manifesto
-            label: "Manifeste (phrase qui s'allume au défilement)"
+          - name: signs
+            label: "Les signaux à ne pas ignorer"
             widget: object
             collapsed: true
             fields:
+              - { name: title, label: Titre, widget: string }
+              - { name: intro, label: Introduction, widget: text }
+              - { name: note, label: Mention, widget: string, required: false }
+              - name: cta
+                label: Bouton
+                widget: object
+                required: false
+                fields:
+                  - { name: label, label: Libellé, widget: string }
+                  - { name: href, label: Destination, widget: string }
+              - name: items
+                label: Signes
+                widget: list
+                summary: "{{fields.question}}"
+                fields:
+                  - { name: question, label: Signe, widget: string }
+                  - { name: answer, label: Explication, widget: text }
+
+          - name: manifesto
+            label: "Manifeste et « Pourquoi Sana Health »"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: reasonsTitle, label: "Titre « Pourquoi »", widget: string, required: false }
+              - name: reasons
+                label: Raisons (cartes)
+                widget: list
+                required: false
+                fields:
+                  - { name: title, label: Titre, widget: string }
+                  - { name: text, label: Texte, widget: text }
               - { name: eyebrow, label: Surtitre, widget: string, required: false }
               - { name: text, label: Phrase, widget: text }
               - { name: highlight, label: "Mots mis en lumière (tels qu'écrits, ponctuation comprise)", widget: list, required: false, field: { name: word, label: Mot, widget: string } }
@@ -326,6 +358,121 @@ collections:
               - { name: errorNetwork, label: "Erreur : réseau", widget: string }
               - { name: errorRateLimit, label: "Erreur : trop de tentatives", widget: string }
               - { name: note, label: Mention sous le formulaire (facultative), widget: text, required: false }
+
+  # ------------------------------------------------------------------ Pages
+  - name: pages
+    label: Pages (Le test, Comment ça marche…)
+    folder: src/content/pages
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: navLabel
+    editor: { preview: false }
+    fields:
+      - { name: navLabel, label: Nom de la page, widget: string }
+      - { name: order, label: Ordre, widget: number, value_type: int, default: 9 }
+      - { name: seoTitle, label: "SEO : titre", widget: string }
+      - { name: seoDescription, label: "SEO : description", widget: text }
+      - name: hero
+        label: En-tête de page
+        widget: object
+        fields:
+          - { name: eyebrow, label: Surtitre, widget: string, required: false }
+          - { name: title, label: "Titre (*mot* en rose)", widget: string }
+          - { name: text, label: Texte, widget: text }
+          - name: cta
+            label: Bouton
+            widget: object
+            required: false
+            fields:
+              - { name: label, label: Libellé, widget: string }
+              - { name: href, label: Destination, widget: string }
+      - name: blocks
+        label: Blocs de la page
+        widget: list
+        types:
+          - label: Texte et deux photos
+            name: split
+            widget: object
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Titre, widget: string }
+              - { name: text, label: Texte, widget: text }
+              - { name: reverse, label: "Photos à gauche (fond bleu marine)", widget: boolean, default: false }
+              - name: images
+                label: Photos (2)
+                widget: list
+                fields:
+                  - { name: image, label: Photo, widget: image, required: false, choose_url: false, media_folder: "/src/assets/uploads", public_folder: "../../assets/uploads" }
+                  - { name: label, label: Description de la photo attendue, widget: string }
+                  - { name: alt, label: Texte alternatif, widget: string, required: false }
+          - label: Cartes
+            name: cards
+            widget: object
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Titre, widget: string, required: false }
+              - { name: intro, label: Introduction, widget: text, required: false }
+              - { name: highlight, label: "Carte mise en rose (0 = première, -1 = aucune)", widget: number, value_type: int, default: -1 }
+              - name: items
+                label: Cartes
+                widget: list
+                fields:
+                  - { name: title, label: Titre, widget: string }
+                  - { name: text, label: Texte, widget: text }
+                  - { name: href, label: Lien (facultatif), widget: string, required: false }
+                  - { name: linkLabel, label: Libellé du lien, widget: string, required: false }
+          - label: Étapes
+            name: steps
+            widget: object
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Titre, widget: string, required: false }
+              - name: items
+                label: Étapes
+                widget: list
+                fields:
+                  - { name: title, label: Titre, widget: string }
+                  - { name: text, label: Texte, widget: text }
+          - label: Appel à l'action (bandeau rose)
+            name: cta
+            widget: object
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Titre, widget: string }
+              - { name: text, label: Texte, widget: text, required: false }
+              - name: button
+                label: Bouton principal
+                widget: object
+                fields:
+                  - { name: label, label: Libellé, widget: string }
+                  - { name: href, label: Destination, widget: string }
+              - name: secondary
+                label: Bouton secondaire
+                widget: object
+                required: false
+                fields:
+                  - { name: label, label: Libellé, widget: string }
+                  - { name: href, label: Destination, widget: string }
+          - label: Section de la page d'accueil
+            name: section
+            widget: object
+            summary: "{{fields.name}}"
+            fields:
+              - name: name
+                label: Section
+                widget: select
+                options:
+                  - { label: Fiche produit, value: product }
+                  - { label: Chiffres-clés, value: kpis }
+                  - { label: Les signaux à ne pas ignorer, value: signs }
+                  - { label: Lire votre score, value: score }
+                  - { label: Votre parcours, value: journey }
+                  - { label: Notre science (expert et points), value: science }
+                  - { label: Pourquoi Sana Health, value: reasons }
+                  - { label: FAQ, value: faq }
+                  - { label: Liste d'attente, value: waitlist }
 
   # ------------------------------------------------------------------ Pages légales
   - name: legal

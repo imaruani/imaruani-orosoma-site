@@ -14,6 +14,7 @@ const { data, vars } = Astro.props;
         <div class="intro">
           {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
         </div>
+        <a class="btn btn-secondary more" href="/notre-approche/">Notre approche</a>
       </div>
 
       <div class="dyk" data-reveal>
@@ -54,6 +55,7 @@ const { data, vars } = Astro.props;
 </section>
 
 <style>
+  .more { margin-top: 32px; }
   .two-col { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 80px; align-items: start; }
   .lead-col { position: sticky; top: calc(var(--header-h) + 48px); }
   .intro { margin-top: 32px; display: grid; gap: 18px; max-width: 28em; font-size: calc(var(--fs-body) + 1px); color: var(--fg-2); }

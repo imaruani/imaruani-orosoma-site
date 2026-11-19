@@ -1,0 +1,32 @@
+---
+// « Pourquoi Sana Health » : quatre cartes rassurantes.
+import { fmt, type Vars } from '../lib/text';
+interface Props { title?: string; items: { title: string; text: string }[]; vars: Vars }
+const { title, items, vars } = Astro.props;
+---
+
+<div class="reasons">
+            {title && <h2 class="reasons-title" set:html={fmt(title, vars)} />}
+            <ul class="reasons-grid" data-stagger>
+              {items.map((r, i) => (
+                <li class="reason spot">
+                  <span class="reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 set:html={fmt(r.title, vars)} />
+                  <p set:html={fmt(r.text, vars)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+<style>
+  .reasons { margin-top: 96px; }
+  .reasons-title { font-size: clamp(28px, 3vw, 40px); margin-bottom: 32px; }
+  .reasons-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .reason { display: flex; flex-direction: column; gap: 10px; padding: 28px 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
+  .reason:hover { border-color: var(--rose); transform: translateY(-3px); }
+  .reason-n { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: var(--rose); margin-bottom: 18px; }
+  .reason h3 { font-size: 22px; line-height: 1.15; }
+  .reason p { font-size: 15px; color: var(--fg-2); }
+  @media (max-width: 1024px) { .reasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .reasons { margin-top: 56px; } .reasons-grid { grid-template-columns: 1fr; } }
+</style>

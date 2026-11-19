@@ -1,0 +1,45 @@
+---
+// Texte d'un côté, deux visuels décalés de l'autre (photos aux coins arrondis).
+import Visual from '../Visual.astro';
+import { fmt, paragraphs, plain, type Vars } from '../../lib/text';
+interface Props {
+  block: { title: string; text: string; reverse: boolean; images: { image?: any; label: string; alt: string }[]; link?: { label: string; href: string } };
+  vars: Vars;
+}
+const { block, vars } = Astro.props;
+---
+
+<section class:list={['section band split', block.reverse ? 'theme-navy' : 'theme-light', { reverse: block.reverse }]}>
+  <div class="container grid">
+    <div class="copy" data-reveal>
+      <h2 set:html={fmt(block.title, vars)} />
+      <div class="text">{paragraphs(block.text).map((p) => <p set:html={fmt(p, vars)} />)}</div>
+      {block.link && <a class="btn btn-secondary" href={block.link.href}>{block.link.label}</a>}
+    </div>
+    {
+      block.images.length > 0 && (
+        <div class="duo" data-reveal>
+          {block.images.slice(0, 2).map((im) => (
+            <Visual image={im.image} alt={plain(im.alt || im.label, vars)} placeholder={im.label} ratio="3 / 4" sizes="(max-width: 640px) 50vw, 300px" />
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+  .reverse .duo { order: -1; }
+  .copy { display: grid; justify-items: start; gap: 24px; }
+  h2 { font-size: clamp(30px, 3.4vw, 46px); }
+  .text { display: grid; gap: 16px; max-width: 32em; color: var(--fg-2); }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .duo :global(.visual) { background: var(--white); box-shadow: 0 30px 60px -40px rgb(0 24 44 / 0.35); }
+  .duo :global(.visual:nth-child(2)) { margin-top: 56px; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; gap: 40px; }
+    .reverse .duo { order: 0; }
+  }
+  @media (max-width: 640px) { .duo :global(.visual:nth-child(2)) { margin-top: 32px; } }
+</style>

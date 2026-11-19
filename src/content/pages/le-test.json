@@ -1,0 +1,68 @@
+{
+  "order": 1,
+  "navLabel": "Le test",
+  "seoTitle": "Le test salivaire du microbiote oral · Sana Health",
+  "seoDescription": "Un prélèvement de salive à faire chez soi, plus de 500 bactéries analysées, un score de 0 à 100 et des recommandations validées par des chirurgiens-dentistes.",
+  "hero": {
+    "eyebrow": "Le test",
+    "title": "Un test salivaire, *une vue complète* de votre microbiote oral.",
+    "text": "Un simple prélèvement de salive, chez vous. Un score de 0 à 100. Des recommandations concrètes, validées par des chirurgiens-dentistes.",
+    "cta": {
+      "label": "Rejoindre la liste d'attente",
+      "href": "/#liste"
+    }
+  },
+  "blocks": [
+    {
+      "type": "section",
+      "name": "product"
+    },
+    {
+      "type": "section",
+      "name": "kpis"
+    },
+    {
+      "type": "section",
+      "name": "signs"
+    },
+    {
+      "type": "section",
+      "name": "score"
+    },
+    {
+      "type": "steps",
+      "title": "Quatre étapes, du kit au score.",
+      "items": [
+        {
+          "title": "Activez votre kit",
+          "text": "Créez votre compte et enregistrez le code du kit dans l'application."
+        },
+        {
+          "title": "Prélevez votre salive",
+          "text": "Le matin, chez vous, en quelques minutes."
+        },
+        {
+          "title": "Renvoyez l'échantillon",
+          "text": "Dans l'enveloppe retour prépayée, vers notre laboratoire partenaire."
+        },
+        {
+          "title": "Recevez votre score",
+          "text": "Sous {delai}, dans l'application, avec vos recommandations."
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Prêt à mesurer votre santé orale ?",
+      "text": "Le pilote démarre en {pilote}. Inscrivez-vous pour recevoir l'un des premiers kits.",
+      "button": {
+        "label": "Rejoindre la liste d'attente",
+        "href": "/#liste"
+      },
+      "secondary": {
+        "label": "Comment ça marche",
+        "href": "/comment-ca-marche/"
+      }
+    }
+  ]
+}

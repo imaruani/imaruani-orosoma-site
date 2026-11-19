@@ -1,0 +1,113 @@
+---
+/**
+ * Pages secondaires (src/content/pages/*.json) et pages légales (src/content/legal/*.md).
+ */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/blocks/PageHero.astro';
+import Split from '../components/blocks/Split.astro';
+import Cards from '../components/blocks/Cards.astro';
+import Steps from '../components/blocks/Steps.astro';
+import Cta from '../components/blocks/Cta.astro';
+import Product from '../components/Product.astro';
+import Signs from '../components/Signs.astro';
+import ScoreSection from '../components/ScoreSection.astro';
+import Journey from '../components/Journey.astro';
+import Science from '../components/Science.astro';
+import Faq from '../components/Faq.astro';
+import Waitlist from '../components/Waitlist.astro';
+import Reasons from '../components/Reasons.astro';
+import Kpis from '../components/Kpis.astro';
+import { loadSite, plain } from '../lib/text';
+
+export async function getStaticPaths() {
+  const legal = await getCollection('legal');
+  const pages = await getCollection('pages');
+  return [
+    ...legal.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'legal' as const, entry } })),
+    ...pages.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'page' as const, entry } })),
+  ];
+}
+
+type Props =
+  | { kind: 'legal'; entry: CollectionEntry<'legal'> }
+  | { kind: 'page'; entry: CollectionEntry<'pages'> };
+
+const { kind, entry } = Astro.props as Props;
+const { settings, home, vars } = await loadSite();
+const hasEmail = settings.contactEmail.includes('@') && !settings.contactEmail.startsWith('[');
+const contactHref = hasEmail ? `mailto:${settings.contactEmail}` : '/mentions-legales/#contact';
+const legalContent = kind === 'legal' ? (await render(entry)).Content : null;
+const page = kind === 'page' ? entry.data : null;
+---
+
+{
+  kind === 'legal' && legalContent ? (
+    <PageLayout
+      title={`${entry.data.title} · ${settings.brand}`}
+      description={entry.data.description}
+      heading={entry.data.title}
+      updated={entry.data.updated}
+    >
+      {entry.data.draft && (
+        <blockquote>
+          <p>
+            <strong>Contenu provisoire à faire valider.</strong> Ce texte est un modèle de travail : il doit être relu et
+            complété par un juriste avant la mise en ligne publique.
+          </p>
+        </blockquote>
+      )}
+      <legalContent />
+    </PageLayout>
+  ) : page ? (
+    <BaseLayout title={plain(page.seoTitle, vars)} description={plain(page.seoDescription, vars)}>
+      <PageHero hero={page.hero} vars={vars} />
+      {page.blocks.map((b) => {
+        if (b.type === 'split') return <Split block={b} vars={vars} />;
+        if (b.type === 'cards') return <Cards block={b} vars={vars} />;
+        if (b.type === 'steps') return <Steps block={b} vars={vars} />;
+        if (b.type === 'cta') return <Cta block={b} vars={vars} />;
+        switch (b.name) {
+          case 'product':
+            return (
+              <Product data={home.product} price={settings.price} brand={settings.brand} slides={home.hero.slides} carouselLabel={home.hero.carouselLabel} score={home.hero.scoreExample} vars={vars} />
+            );
+          case 'signs':
+            return <Signs data={home.signs} vars={vars} />;
+          case 'score':
+            return <ScoreSection data={home.score} vars={vars} />;
+          case 'journey':
+            return <Journey data={home.journey} brand={settings.brand} vars={vars} />;
+          case 'science':
+            return <Science data={home.science} vars={vars} compact />;
+          case 'faq':
+            return <Faq data={home.faq} contactHref={contactHref} vars={vars} />;
+          case 'waitlist':
+            return <Waitlist data={home.waitlist} vars={vars} />;
+          case 'reasons':
+            return home.manifesto && home.manifesto.reasons.length > 0 ? (
+              <section class="section band theme-navy reasons-band">
+                <div class="container">
+                  <Reasons title={home.manifesto.reasonsTitle} items={home.manifesto.reasons} vars={vars} />
+                </div>
+              </section>
+            ) : null;
+          case 'kpis':
+            return (
+              <section class="section band theme-navy kpis-band">
+                <div class="container">
+                  <Kpis items={home.keyPoints} vars={vars} />
+                </div>
+              </section>
+            );
+        }
+      })}
+    </BaseLayout>
+  ) : null
+}
+
+<style>
+  .reasons-band :global(.reasons) { margin-top: 0; }
+  .kpis-band { padding-block: 24px 72px; }
+</style>
