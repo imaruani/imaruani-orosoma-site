@@ -14,27 +14,27 @@
   "nav": [
     {
       "label": "Le test",
-      "href": "/le-test/"
+      "href": "#offres"
+    },
+    {
+      "label": "Les signaux",
+      "href": "#signes"
     },
     {
       "label": "Comment ça marche",
-      "href": "/comment-ca-marche/"
-    },
-    {
-      "label": "Notre approche",
-      "href": "/notre-approche/"
+      "href": "#parcours"
     },
     {
       "label": "Notre science",
-      "href": "/notre-science/"
+      "href": "#science"
     },
     {
-      "label": "À propos",
-      "href": "/a-propos/"
+      "label": "FAQ",
+      "href": "#faq"
     }
   ],
   "headerCta": {
     "label": "Rejoindre la liste d'attente",
-    "href": "/#liste"
+    "href": "#liste"
   }
 }

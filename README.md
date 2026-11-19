@@ -156,6 +156,7 @@ public/admin/            Decap CMS
 - Logotype : « SANA HEALTH » en Copperplate suivi du pouls animé (`src/components/Logo.astro`). Le monogramme S/O de Sana Oris n'est pas utilisé.
 - Signes : le trait-pouls (`PulseLine.astro`), la jauge-score en demi-cercle avec « sur 100 » (`ScoreGauge.astro`, interactive dans « Lire votre score »), le carré arrondi (un seul rayon de 14 px).
 - Univers futuriste : microbiote en 3D dans le hero (`src/scripts/sphere.ts`, sphère de particules qui tourne, suit la souris et qu'un anneau balaie), panneaux d'analyse en verre qui flottent, aurore rose animée, halo poudré sous la souris, boutons magnétiques, apparitions floutées en cascade, manifeste et parcours qui s'allument (`src/scripts/fx.ts`).
+- Site en une seule page pour le moment. Les pages secondaires (`src/content/pages/`) existent mais sont désactivées : passez `published` à `true` (ou cochez « Page en ligne » dans le CMS) pour en publier une, puis ajoutez-la au menu.
 - Le carrousel du kit est dans la fiche produit (`Carousel.astro`). Temps forts en aplat rose ; pied de page en thème nuit.
 - Tout s'arrête ou se fige si l'utilisateur a demandé moins d'animations.
 

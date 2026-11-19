@@ -239,6 +239,8 @@ const pages = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/pages' }),
   schema: ({ image }) =>
     z.object({
+      // false : la page n'est pas générée (site en une seule page pour le moment)
+      published: z.boolean().default(false),
       order: z.number().default(0),
       navLabel: z.string(),
       seoTitle: z.string(),

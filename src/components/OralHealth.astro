@@ -14,7 +14,6 @@ const { data, vars } = Astro.props;
         <div class="intro">
           {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
         </div>
-        <a class="btn btn-secondary more" href="/notre-approche/">Notre approche</a>
       </div>
 
       <div class="dyk" data-reveal>

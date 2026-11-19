@@ -370,6 +370,7 @@ collections:
     identifier_field: navLabel
     editor: { preview: false }
     fields:
+      - { name: published, label: "Page en ligne (sinon le site reste en une seule page)", widget: boolean, default: false }
       - { name: navLabel, label: Nom de la page, widget: string }
       - { name: order, label: Ordre, widget: number, value_type: int, default: 9 }
       - { name: seoTitle, label: "SEO : titre", widget: string }

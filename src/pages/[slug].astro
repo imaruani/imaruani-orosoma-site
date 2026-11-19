@@ -23,7 +23,7 @@ import { loadSite, plain } from '../lib/text';
 
 export async function getStaticPaths() {
   const legal = await getCollection('legal');
-  const pages = await getCollection('pages');
+  const pages = await getCollection('pages', (p) => p.data.published);
   return [
     ...legal.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'legal' as const, entry } })),
     ...pages.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'page' as const, entry } })),
