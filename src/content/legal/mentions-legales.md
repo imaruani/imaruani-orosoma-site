@@ -1,6 +1,6 @@
 ---
 title: Mentions légales
-description: Mentions légales du site Sana Health.
+description: Mentions légales du site.
 updated: "[date de validation]"
 draft: true
 ---
@@ -28,4 +28,4 @@ L'ensemble des contenus de ce site (textes, visuels, logo, marque) est la propri
 
 ## Avertissement
 
-Le test Sana Health est un outil de prévention et ne constitue pas un diagnostic médical. Les informations présentées sur ce site ne remplacent pas l'avis d'un professionnel de santé.
+Le test est un outil de prévention et ne constitue pas un diagnostic médical. Les informations présentées sur ce site ne remplacent pas l'avis d'un professionnel de santé.

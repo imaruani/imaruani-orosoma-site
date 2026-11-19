@@ -1,6 +1,6 @@
 ---
 title: Politique de cookies
-description: Les cookies et traceurs utilisés sur le site Sana Health.
+description: Les cookies et traceurs utilisés sur le site.
 updated: "[date de validation]"
 draft: true
 ---

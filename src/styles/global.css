@@ -1,15 +1,15 @@
 /* ==========================================================================
-   Sana Health : design system (d'après la charte graphique, novembre 2026)
+   Design system (d'après la charte graphique, novembre 2026)
    Toutes les couleurs, polices et mesures sont définies ici, une seule fois.
    Les composants n'utilisent que ces variables.
    ========================================================================== */
 
 :root {
   /* Les cinq couleurs de la charte */
-  --rose: #fe2c77;          /* Rose Sana Health : monogramme, aplats, chiffres, boutons */
+  --rose: #fe2c77;          /* Rose : monogramme, aplats, chiffres, boutons */
   --cream: #f7efec;         /* Crème rosée : fond principal */
   --powder: #f9dde6;        /* Rose poudré : respirations, cartes, encadrés */
-  --blue: #00182c;          /* Bleu Sana : texte, pouls */
+  --blue: #00182c;          /* Bleu marine : texte, pouls */
   --white: #ffffff;         /* Blanc : cartes, bilans */
 
   /* Nuances d'usage (lisibilité) */

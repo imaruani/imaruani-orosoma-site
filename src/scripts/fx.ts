@@ -1,5 +1,5 @@
 /**
- * Interactions de la charte Sana Health :
+ * Interactions de la charte graphique :
  * - halo poudré sous la souris (cercle qui grandit et affiche « Voir » sur les liens et visuels) ;
  * - barre de progression de lecture ;
  * - projecteur discret sur les cartes ;

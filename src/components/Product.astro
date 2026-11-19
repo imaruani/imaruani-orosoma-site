@@ -24,6 +24,12 @@ const allSlides: Slide[] = data.image
         <div class="desc muted">
           {paragraphs(data.description).map((p) => <p set:html={fmt(p, vars)} />)}
         </div>
+        <p class="price">
+          <span class="price-value">{price}</span>
+          {data.priceLabel && <span class="caption">{data.priceLabel}</span>}
+        </p>
+        <a class="btn btn-primary cta" href={data.cta.href}>{data.cta.label}</a>
+        <p class="pilot caption" set:html={fmt(data.pilotNote, vars)} />
         <div class="included">
           <h3 set:html={fmt(data.includedTitle, vars)} />
           <ul class="checklist">
@@ -40,12 +46,6 @@ const allSlides: Slide[] = data.image
             }
           </ul>
         </div>
-        <p class="price">
-          <span class="price-value">{price}</span>
-          {data.priceLabel && <span class="caption">{data.priceLabel}</span>}
-        </p>
-        <a class="btn btn-primary cta" href={data.cta.href}>{data.cta.label}</a>
-        <p class="pilot caption" set:html={fmt(data.pilotNote, vars)} />
       </div>
       <div class="media" data-reveal>
         <Carousel slides={allSlides} label={carouselLabel} brand={brand} score={score} vars={vars} />
@@ -71,7 +71,7 @@ const allSlides: Slide[] = data.image
   .subtitle { margin-top: 18px; font-size: 13.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.5; color: var(--fg); }
   .desc { margin-top: 20px; display: grid; gap: 14px; max-width: 34em; }
 
-  .included { margin-top: 28px; }
+  .included { margin-top: 36px; }
   .included h3 { font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 6px; }
   .checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid var(--edge); font-size: 15.5px; }
   .check { flex: none; color: var(--rose); margin-top: 2px; }

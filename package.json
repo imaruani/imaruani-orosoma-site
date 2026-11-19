@@ -1,9 +1,9 @@
 {
-  "name": "sana-health-site",
+  "name": "site-pilote",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Site pilote Sana Health (liste d'attente)",
+  "description": "Site pilote (liste d'attente)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

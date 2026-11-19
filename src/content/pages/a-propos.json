@@ -2,18 +2,18 @@
   "published": false,
   "order": 5,
   "navLabel": "À propos",
-  "seoTitle": "À propos · Sana Health",
-  "seoDescription": "Sana Health rend la santé orale mesurable, compréhensible et utile au quotidien.",
+  "seoTitle": "À propos",
+  "seoDescription": "Nous rendons la santé orale mesurable, compréhensible et utile au quotidien.",
   "hero": {
     "eyebrow": "À propos",
     "title": "La santé orale, *enfin* mesurable.",
-    "text": "Sana Health est née d'une conviction : la santé orale fait partie de la santé globale, et elle mérite d'être mesurée, suivie et expliquée."
+    "text": "Notre projet est né d'une conviction : la santé orale fait partie de la santé globale, et elle mérite d'être mesurée, suivie et expliquée."
   },
   "blocks": [
     {
       "type": "split",
       "title": "Notre mission.",
-      "text": "Rendre votre microbiote oral lisible, pour vous aider à prendre les bonnes décisions, plus tôt.\n\n[Texte de l'équipe : pourquoi Sana Health, en quelques phrases.]",
+      "text": "Rendre votre microbiote oral lisible, pour vous aider à prendre les bonnes décisions, plus tôt.\n\n[Texte de l'équipe : pourquoi ce projet, en quelques phrases.]",
       "images": [
         {
           "image": "",
