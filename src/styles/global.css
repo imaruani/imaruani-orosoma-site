@@ -353,15 +353,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .spot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 300ms var(--ease); background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgb(254 44 119 / 0.08), transparent 60%); }
 .spot:hover::after { opacity: 1; }
 
-/* Le halo poudré : une lumière rose qui suit la souris, un fin cercle rose au centre.
-   Sur les liens et les photos, le cercle grandit et affiche « Voir ». */
-.halo, .halo-ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 80; transform: translate3d(-200px, -200px, 0); }
-.halo { width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; background: radial-gradient(circle, rgb(249 221 230 / 0.75), rgb(254 44 119 / 0.08) 45%, transparent 70%); z-index: -1; }
-.halo-ring { width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 1px solid var(--rose); display: grid; place-items: center; transition: width 250ms var(--ease), height 250ms var(--ease), margin 250ms var(--ease), background-color 250ms var(--ease); }
-.halo-ring span { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); opacity: 0; transition: opacity 200ms; }
-.halo-ring.is-big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgb(254 44 119 / 0.9); border-color: transparent; }
-.halo-ring.is-big span { opacity: 1; }
-@media (hover: none), (prefers-reduced-motion: reduce) { .halo, .halo-ring { display: none; } }
+/* Curseur : une lumière rose qui suit la souris sans retard, un fin cercle rose au centre.
+   Sur les liens, boutons et photos, le cercle s'élargit ; au survol et au clic, une éclaboussure rose jaillit. */
+.halo, .halo-ring, .splash { position: fixed; left: 0; top: 0; pointer-events: none; }
+.halo { z-index: 79; width: 380px; height: 380px; margin: -190px 0 0 -190px; border-radius: 50%; background: radial-gradient(circle, rgb(254 44 119 / 0.16), rgb(254 44 119 / 0.05) 40%, transparent 70%); transform: translate3d(-400px, -400px, 0); }
+.halo-ring { z-index: 81; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 1.5px solid var(--rose); transform: translate3d(-400px, -400px, 0); transition: width 260ms var(--ease), height 260ms var(--ease), margin 260ms var(--ease), background-color 260ms var(--ease), border-color 260ms var(--ease); }
+.halo-ring::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--rose); transition: opacity 200ms; }
+.halo-ring.is-big { width: 54px; height: 54px; margin: -27px 0 0 -27px; background: rgb(254 44 119 / 0.18); border-color: rgb(254 44 119 / 0.7); }
+.halo-ring.is-big::after { opacity: 0; }
+.splash { z-index: 82; width: 0; height: 0; }
+.splash i { position: absolute; left: 0; top: 0; border-radius: 50%; background: var(--rose); }
+.splash .ring { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: transparent; border: 2px solid var(--rose); animation: splash-ring 620ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.splash .drop { width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); animation: splash-drop 620ms cubic-bezier(0.15, 0.8, 0.3, 1) forwards; }
+@keyframes splash-ring { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(var(--r, 4.5)); opacity: 0; } }
+@keyframes splash-drop { from { transform: translate(0, 0) scale(1); opacity: 1; } 70% { opacity: 0.9; } to { transform: translate(var(--x), var(--y)) scale(0.2); opacity: 0; } }
+@media (hover: none), (prefers-reduced-motion: reduce) { .halo, .halo-ring, .splash { display: none; } }
 
 /* Barre de progression de lecture */
 .scroll-progress { position: fixed; z-index: 60; top: 0; left: 0; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); background: var(--rose); pointer-events: none; }

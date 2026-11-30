@@ -2,7 +2,7 @@
   "hero": {
     "title": "Un nouveau regard *sur* votre santé.",
     "tagline": "Et si un simple test salivaire vous permettait de mieux comprendre votre santé ?",
-    "text": "Découvrez une nouvelle approche de la prévention qui explore votre microbiote oral et ses liens avec votre santé globale.",
+    "text": "Découvrez {marque}, une nouvelle approche de la prévention qui explore votre microbiote oral et ses liens avec votre santé globale.",
     "priceLabel": "",
     "primaryCta": {
       "label": "Découvrir le test",
@@ -12,11 +12,11 @@
       "label": "Comment ça marche",
       "href": "#parcours"
     },
-    "carouselLabel": "Découvrir le test en images",
+    "carouselLabel": "Découvrir {marque} en images",
     "slides": [
       {
         "label": "Le kit",
-        "alt": "Boîte du kit : test salivaire, votre score bucco-dentaire de 0 à 100, kit de prélèvement à domicile, 1 test",
+        "alt": "Boîte du kit {marque} : test salivaire, votre score bucco-dentaire de 0 à 100, kit de prélèvement à domicile, 1 test",
         "image": "",
         "mockup": "kit",
         "kitLines": [
@@ -35,7 +35,7 @@
       },
       {
         "label": "Aperçu de l'application",
-        "alt": "Aperçu de l'application : écran des résultats avec le score et les indicateurs",
+        "alt": "Aperçu de l'application {marque} : écran des résultats avec le score et les indicateurs",
         "image": "",
         "mockup": "app",
         "app": {
@@ -198,7 +198,7 @@
     "subtitle": "Test salivaire du microbiote oral, à faire chez soi",
     "description": "Un simple prélèvement de salive pour analyser votre microbiote oral, obtenir votre score de risque et recevoir des recommandations concrètes pour prendre soin de votre santé, en commençant par votre santé orale.",
     "image": "",
-    "imageAlt": "Le kit sur fond clair",
+    "imageAlt": "Le kit {marque} sur fond clair",
     "imageLabel": "Photo produit : le kit sur fond clair",
     "priceLabel": "",
     "cta": {
@@ -394,10 +394,10 @@
   "waitlist": {
     "eyebrow": "",
     "title": "Comprendre votre bouche, c'est comprendre votre corps.",
-    "text": "Inscrivez-vous pour être parmi les premiers à faire le test, et recevoir en avant-première les nouvelles du pilote et les conseils du Dr Demoulin sur le microbiote oral.",
+    "text": "Inscrivez-vous pour être parmi les premiers à tester {marque}, et recevoir en avant-première les nouvelles du pilote et les conseils du Dr Demoulin sur le microbiote oral.",
     "emailLabel": "Adresse e-mail",
     "emailPlaceholder": "prenom@exemple.fr",
-    "consentText": "J'accepte de recevoir des informations sur le lancement du test. Je peux me désinscrire à tout moment.",
+    "consentText": "J'accepte de recevoir des informations sur le lancement de {marque}. Je peux me désinscrire à tout moment.",
     "consentLinkLabel": "Politique de confidentialité",
     "submitLabel": "S'inscrire",
     "sendingLabel": "Envoi en cours…",
@@ -435,6 +435,6 @@
         "text": "Refaites le test pour mesurer ce qui évolue et ajuster vos habitudes."
       }
     ],
-    "reasonsTitle": "Pourquoi nous choisir"
+    "reasonsTitle": "Pourquoi {marque}"
   }
 }

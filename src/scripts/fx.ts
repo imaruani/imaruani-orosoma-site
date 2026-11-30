@@ -12,23 +12,51 @@
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// Halo poudré : suit la souris sans retard.
+// Curseur : halo rose et fin cercle qui suivent la souris sans retard,
+// éclaboussure rose au survol des liens et photos, et à chaque clic.
 const halo = document.querySelector<HTMLElement>('.halo');
 const ring = document.querySelector<HTMLElement>('.halo-ring');
+const splash = (x: number, y: number, big = false) => {
+  const el = document.createElement('div');
+  el.className = 'splash';
+  el.setAttribute('aria-hidden', 'true');
+  el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  const ringEl = document.createElement('i');
+  ringEl.className = 'ring';
+  ringEl.style.setProperty('--r', big ? '5.5' : '3.5');
+  el.appendChild(ringEl);
+  const n = big ? 10 : 7;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + Math.random() * 0.5;
+    const d = (big ? 38 : 26) + Math.random() * (big ? 26 : 14);
+    const drop = document.createElement('i');
+    drop.className = 'drop';
+    drop.style.setProperty('--x', `${Math.cos(a) * d}px`);
+    drop.style.setProperty('--y', `${Math.sin(a) * d}px`);
+    drop.style.setProperty('--s', `${(big ? 5 : 4) + Math.random() * 3}px`);
+    el.appendChild(drop);
+  }
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 700);
+};
 if (halo && ring && finePointer && !reduce) {
+  let current: Element | null = null;
   addEventListener(
     'pointermove',
     (e) => {
       const t = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       halo.style.transform = t;
       ring.style.transform = t;
-      const target = (e.target as Element | null)?.closest?.('a, button, .visual, [data-halo]');
-      ring.classList.toggle('is-big', !!target && !!target.closest('a[href], .visual'));
+      const target = (e.target as Element | null)?.closest?.('a[href], button, .visual, [data-halo]') ?? null;
+      ring.classList.toggle('is-big', !!target);
+      if (target && target !== current) splash(e.clientX, e.clientY);
+      current = target;
     },
     { passive: true },
   );
+  addEventListener('pointerdown', (e) => splash(e.clientX, e.clientY, true), { passive: true });
   document.addEventListener('pointerleave', () => {
-    halo.style.transform = ring.style.transform = 'translate3d(-200px, -200px, 0)';
+    halo.style.transform = ring.style.transform = 'translate3d(-400px, -400px, 0)';
   });
 }
 
