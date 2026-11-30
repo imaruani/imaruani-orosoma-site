@@ -36,7 +36,7 @@ collections:
         fields:
           - { name: brand, label: "Nom de la marque. Utilisable dans les textes avec {marque}", widget: string }
           - { name: baseline, label: Baseline (pied de page), widget: string }
-          - { name: price, label: "Prix (ex. 200 €). Utilisable dans les textes avec {prix}", widget: string }
+          - { name: price, label: "Prix (ex. 195 €). Utilisable dans les textes avec {prix}", widget: string }
           - { name: pilotDate, label: "Date du pilote (ex. février 2027). Utilisable avec {pilote}", widget: string }
           - { name: resultsDelay, label: "Délai des résultats (ex. 10 jours). Utilisable avec {delai}", widget: string }
           - { name: contactEmail, label: E-mail de contact, widget: string }
