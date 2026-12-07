@@ -270,7 +270,7 @@ collections:
                     required: false
                 summary: "{{label}}"
           - name: "keyPoints"
-            label: "02. Chiffres clés"
+            label: "02. Chiffres clés (sous l’accueil)"
             widget: "list"
             collapsed: true
             fields:
@@ -286,7 +286,7 @@ collections:
                 required: false
             summary: "{{value}}"
           - name: "oralHealth"
-            label: "03. Pourquoi se tester"
+            label: "03. Le constat"
             widget: "object"
             collapsed: true
             fields:
@@ -371,8 +371,81 @@ collections:
                 label: "Lien de la note"
                 widget: "string"
                 required: false
+          - name: "journey"
+            label: "04. Le test (comment ça marche)"
+            widget: "object"
+            collapsed: true
+            fields:
+              - name: "eyebrow"
+                label: "Petit titre au-dessus (facultatif)"
+                widget: "string"
+                required: false
+              - name: "title"
+                label: "Titre. Mettez *un mot* entre astérisques pour le passer en rose"
+                widget: "string"
+              - name: "intro"
+                label: "Texte"
+                widget: "text"
+                required: false
+              - name: "steps"
+                label: "Étapes"
+                widget: "list"
+                collapsed: true
+                fields:
+                  - name: "time"
+                    label: "Nom de l’étape (ex. Mesurer)"
+                    widget: "string"
+                  - name: "title"
+                    label: "Titre"
+                    widget: "string"
+                  - name: "text"
+                    label: "Texte"
+                    widget: "text"
+                summary: "{{time}}"
+              - name: "cta"
+                label: "Bouton"
+                widget: "object"
+                collapsed: false
+                fields:
+                  - name: "label"
+                    label: "Texte du bouton"
+                    widget: "string"
+                  - name: "href"
+                    label: "Lien (ex. #liste)"
+                    widget: "string"
+              - name: "appScreen"
+                label: "Écran de l’application"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - name: "title"
+                    label: "Titre"
+                    widget: "string"
+                  - name: "status"
+                    label: "Statut"
+                    widget: "string"
+                  - name: "rows"
+                    label: "Lignes"
+                    widget: "list"
+                    collapsed: true
+                    fields:
+                      - name: "label"
+                        label: "Étape"
+                        widget: "string"
+                      - name: "state"
+                        label: "État"
+                        widget: "string"
+                      - name: "done"
+                        label: "Fait"
+                        widget: "boolean"
+                        default: false
+                    summary: "{{label}}"
+                  - name: "note"
+                    label: "Message"
+                    widget: "text"
+                    required: false
           - name: "score"
-            label: "04. Vos résultats"
+            label: "05. Vos résultats"
             widget: "object"
             collapsed: true
             fields:
@@ -462,81 +535,8 @@ collections:
                 label: "Mention"
                 widget: "text"
                 required: false
-          - name: "journey"
-            label: "05. Comment ça marche"
-            widget: "object"
-            collapsed: true
-            fields:
-              - name: "eyebrow"
-                label: "Petit titre au-dessus (facultatif)"
-                widget: "string"
-                required: false
-              - name: "title"
-                label: "Titre. Mettez *un mot* entre astérisques pour le passer en rose"
-                widget: "string"
-              - name: "intro"
-                label: "Texte"
-                widget: "text"
-                required: false
-              - name: "steps"
-                label: "Étapes"
-                widget: "list"
-                collapsed: true
-                fields:
-                  - name: "time"
-                    label: "Nom de l’étape (ex. Mesurer)"
-                    widget: "string"
-                  - name: "title"
-                    label: "Titre"
-                    widget: "string"
-                  - name: "text"
-                    label: "Texte"
-                    widget: "text"
-                summary: "{{time}}"
-              - name: "cta"
-                label: "Bouton"
-                widget: "object"
-                collapsed: false
-                fields:
-                  - name: "label"
-                    label: "Texte du bouton"
-                    widget: "string"
-                  - name: "href"
-                    label: "Lien (ex. #liste)"
-                    widget: "string"
-              - name: "appScreen"
-                label: "Écran de l’application"
-                widget: "object"
-                collapsed: true
-                fields:
-                  - name: "title"
-                    label: "Titre"
-                    widget: "string"
-                  - name: "status"
-                    label: "Statut"
-                    widget: "string"
-                  - name: "rows"
-                    label: "Lignes"
-                    widget: "list"
-                    collapsed: true
-                    fields:
-                      - name: "label"
-                        label: "Étape"
-                        widget: "string"
-                      - name: "state"
-                        label: "État"
-                        widget: "string"
-                      - name: "done"
-                        label: "Fait"
-                        widget: "boolean"
-                        default: false
-                    summary: "{{label}}"
-                  - name: "note"
-                    label: "Message"
-                    widget: "text"
-                    required: false
           - name: "science"
-            label: "06. Approche médicale et experts"
+            label: "06. Du score au soin (experts + Sana Oris)"
             widget: "object"
             collapsed: true
             fields:
@@ -631,7 +631,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "product"
-            label: "07. Le test"
+            label: "Bloc produit (sous-pages uniquement)"
             widget: "object"
             collapsed: true
             fields:
@@ -697,7 +697,7 @@ collections:
                     widget: "text"
                 summary: "{{value}}"
           - name: "faq"
-            label: "08. FAQ"
+            label: "07. FAQ"
             widget: "object"
             collapsed: true
             fields:
@@ -727,7 +727,7 @@ collections:
                 label: "Lien contact"
                 widget: "string"
           - name: "waitlist"
-            label: "09. Liste d’attente (avant lancement)"
+            label: "08. Réserver : liste d’attente (avant lancement)"
             widget: "object"
             collapsed: true
             fields:
@@ -745,6 +745,18 @@ collections:
                 label: "Mention sous le prix"
                 widget: "string"
                 required: false
+              - name: "includedTitle"
+                label: "Titre de la liste « inclus »"
+                widget: "string"
+                required: false
+              - name: "included"
+                label: "Ce que comprend le bilan"
+                widget: "list"
+                required: false
+                field:
+                  label: "Élément"
+                  name: "item"
+                  widget: "string"
               - name: "emailLabel"
                 label: "Libellé e-mail"
                 widget: "string"
@@ -786,7 +798,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "finalCta"
-            label: "10. Dernière section (après lancement)"
+            label: "09. Dernière section (après lancement)"
             widget: "object"
             collapsed: true
             fields:

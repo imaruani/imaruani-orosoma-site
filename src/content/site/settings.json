@@ -16,19 +16,19 @@
   "disclaimer": "Le test Orosoma apporte des informations biologiques complémentaires et ne se substitue pas à un examen clinique, à un diagnostic ou à une prise en charge médicale.",
   "nav": [
     {
-      "label": "Pourquoi se tester",
+      "label": "Le constat",
       "href": "#probleme"
+    },
+    {
+      "label": "Le test",
+      "href": "#parcours"
     },
     {
       "label": "Vos résultats",
       "href": "#score"
     },
     {
-      "label": "Comment ça marche",
-      "href": "#parcours"
-    },
-    {
-      "label": "Nos experts",
+      "label": "Du score au soin",
       "href": "#experts"
     },
     {
@@ -45,15 +45,19 @@
   "brandDescription": "Orosoma propose une analyse du microbiote oral à domicile pour mieux comprendre les mécanismes bactériens associés aux maladies bucco-dentaires, agir en prévention et suivre leur évolution.",
   "footerNav": [
     {
-      "label": "Pourquoi se tester",
+      "label": "Le constat",
       "href": "#probleme"
     },
     {
       "label": "Le test",
-      "href": "#offres"
+      "href": "#parcours"
     },
     {
-      "label": "Nos experts",
+      "label": "Vos résultats",
+      "href": "#score"
+    },
+    {
+      "label": "Du score au soin",
       "href": "#experts"
     },
     {

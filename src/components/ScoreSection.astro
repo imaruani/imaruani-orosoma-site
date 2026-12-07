@@ -16,7 +16,7 @@ const short = (s: string) => s.split('—').pop()!.trim();
 
 {
   data && (
-    <section class="section band theme-navy navy-2 score" id="score" aria-labelledby="score-title">
+    <section class="section band theme-light score" id="score" aria-labelledby="score-title">
       <div class="container">
         <div class="head" data-reveal>
           {data.eyebrow && <p class="eyebrow" set:html={fmt(data.eyebrow, vars)} />}

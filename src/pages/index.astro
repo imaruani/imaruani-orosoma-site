@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import OralHealth from '../components/OralHealth.astro';
-import Product from '../components/Product.astro';
 import ScoreSection from '../components/ScoreSection.astro';
 import Journey from '../components/Journey.astro';
 import Science from '../components/Science.astro';
@@ -35,18 +34,9 @@ const price = { price: settings.price, priceOld: settings.priceOld, priceNote: s
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Hero hero={home.hero} keyPoints={home.keyPoints} {...price} vars={vars} />
   <OralHealth data={home.oralHealth} vars={vars} />
-  <ScoreSection data={home.score} vars={vars} />
   <Journey data={home.journey} brand={settings.brand} vars={vars} />
+  <ScoreSection data={home.score} vars={vars} />
   <Science data={home.science} vars={vars} />
-  <Product
-    data={home.product}
-    {...price}
-    brand={settings.brand}
-    slides={home.hero.slides}
-    carouselLabel={home.hero.carouselLabel}
-    score={home.hero.scoreExample}
-    vars={vars}
-  />
   <Faq data={home.faq} contactHref={contactHref} vars={vars} />
   {settings.launched ? <FinalCta data={home.finalCta} vars={vars} /> : <Waitlist data={home.waitlist} vars={vars} {...price} />}
 </BaseLayout>

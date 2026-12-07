@@ -75,13 +75,13 @@
     {
       "value": "1 sur 2",
       "label": "Adultes concernés",
-      "text": "Par la parodontite après 30 ans. Et la plupart l'ignorent.",
+      "text": "Par la parodontite après 30 ans. La plupart l'ignorent.",
       "icon": ""
     },
     {
-      "value": "700+",
-      "label": "Espèces bactériennes",
-      "text": "Vivent dans votre microbiote oral.",
+      "value": "Chez vous",
+      "label": "Prélèvement à domicile",
+      "text": "Un peu de salive, sans rendez-vous.",
       "icon": ""
     },
     {
@@ -98,9 +98,9 @@
     }
   ],
   "oralHealth": {
-    "eyebrow": "Pourquoi se tester",
+    "eyebrow": "01 · Le constat",
     "title": "Une maladie qui ne *prévient pas*.",
-    "intro": "La parodontite est une inflammation chronique des gencives, entretenue par certaines bactéries. Elle touche près d'un adulte sur deux¹.\n\nPas de douleur pendant des années. Quand elle se voit, l'os qui tient vos dents a déjà commencé à reculer. La seule façon de la prendre de vitesse : la mesurer.",
+    "intro": "Près d'un adulte sur deux a une parodontite¹. La plupart l'ignorent : elle ne fait pas mal.\n\nQuand elle se voit, l'os qui tient vos dents a déjà commencé à reculer. La seule façon de la prendre de vitesse : la mesurer.",
     "stagesTitle": "",
     "stages": [
       {
@@ -116,18 +116,11 @@
         "text": "Les tissus et l'os qui soutiennent les dents se détruisent peu à peu."
       }
     ],
-    "signsTitle": "Des signes qu'on a *tort d'ignorer*",
-    "signs": [
-      "Gencives qui saignent",
-      "Mauvaise haleine persistante",
-      "Gencives sensibles",
-      "Caries à répétition",
-      "Sécheresse buccale",
-      "Dents qui se déchaussent"
-    ],
-    "signsNote": "Aucun symptôme ? C'est justement le bon moment pour faire le point.",
+    "signsTitle": "",
+    "signs": [],
+    "signsNote": "",
     "bodyTitle": "Le miroir de votre *santé globale*.",
-    "bodyIntro": "Les bactéries parodontales peuvent passer dans la circulation sanguine. La recherche étudie de près leurs liens avec plusieurs maladies chroniques.",
+    "bodyIntro": "Ce qui se passe dans vos gencives ne reste pas dans vos gencives. Les bactéries parodontales peuvent passer dans le sang, et la recherche étudie leurs liens avec plusieurs maladies chroniques.",
     "linkLabel": "Lire l'étude",
     "bodyItems": [
       {
@@ -156,9 +149,9 @@
     "noteUrl": "https://journals.sagepub.com/doi/10.1177/0022034512457373"
   },
   "score": {
-    "eyebrow": "Vos résultats",
+    "eyebrow": "03 · Vos résultats",
     "title": "Un score. *Six dimensions.* Zéro jargon.",
-    "text": "{marque} transforme votre salive en un bilan clair : un score de risque de 0 à 100, détaillé dimension par dimension, et des recommandations pour savoir quoi faire.",
+    "text": "Votre salive devient un bilan clair : un score de risque de 0 à 100, détaillé en six dimensions, et des recommandations pour savoir quoi faire.",
     "scoreTitle": "Votre score de risque",
     "scoreText": "Plus il monte, plus votre santé orale demande de l'attention.",
     "example": 54,
@@ -203,29 +196,29 @@
     "note": "Écran d'exemple, à titre indicatif."
   },
   "journey": {
-    "eyebrow": "Comment ça marche",
-    "title": "Savoir tôt. Traiter la cause. *Prouver le résultat.*",
-    "intro": "Quatre étapes, de votre salle de bain à la preuve.",
+    "eyebrow": "02 · Le test",
+    "title": "Un test. *Chez vous.* Sans rendez-vous.",
+    "intro": "Vous prélevez, le laboratoire analyse, vous comprenez.",
     "steps": [
       {
-        "time": "Mesurer",
-        "title": "Chez vous, en quelques minutes.",
-        "text": "Recevez votre kit, faites votre prélèvement de salive et renvoyez-le avec l'enveloppe prépayée. Le laboratoire fait le reste."
+        "time": "Prélevez",
+        "title": "Un peu de salive, chez vous.",
+        "text": "Votre kit arrive avec un guide pas à pas. Pas de rendez-vous, pas d'aiguille."
       },
       {
-        "time": "Comprendre",
-        "title": "Votre bilan, expliqué simplement.",
-        "text": "Votre score, vos six dimensions et vos recommandations, dans votre espace personnel."
+        "time": "Renvoyez",
+        "title": "L'enveloppe est prépayée.",
+        "text": "Votre échantillon part au laboratoire pour analyse."
       },
       {
-        "time": "Agir",
-        "title": "Les bons gestes, le bon praticien.",
-        "text": "Des conseils adaptés à vos résultats, et un bilan à partager avec votre dentiste ou votre parodontologue."
+        "time": "Découvrez",
+        "title": "Votre score sous {delai}.",
+        "text": "Votre bilan et vos recommandations, dans votre espace personnel."
       },
       {
-        "time": "Suivre",
-        "title": "À 6 mois, on compare.",
-        "text": "Refaites le test pour mesurer l'évolution. Les chiffres parlent."
+        "time": "Comparez",
+        "title": "À 6 mois, on refait le test.",
+        "text": "Pour mesurer l'évolution. Les chiffres parlent."
       }
     ],
     "cta": {
@@ -266,9 +259,9 @@
     }
   },
   "science": {
-    "eyebrow": "L'approche médicale",
-    "title": "Traiter *la cause*, pas le symptôme.",
-    "intro": "La parodontie médicale s'attaque aux bactéries qui entretiennent la maladie, pas seulement à ses effets. {marque} lui donne une cible précise, et vous donne les clés pour en parler avec votre praticien.",
+    "eyebrow": "04 · Du score au soin",
+    "title": "Un score ne soigne pas. *Il montre où agir.*",
+    "intro": "Votre bilan donne à votre parodontologue une cible précise : les bactéries qui entretiennent la maladie, pas seulement ses effets. On traite la cause, pas le symptôme.",
     "points": [
       {
         "title": "Repérer",
@@ -286,7 +279,7 @@
         "icon": ""
       }
     ],
-    "tester": "Une démarche développée avec le pôle parodontie de Sana Oris.",
+    "tester": "",
     "expertTitle": "Derrière le score, *des experts*.",
     "expert": {
       "role": "Membre du comité scientifique",
@@ -298,8 +291,8 @@
     },
     "clinic": {
       "eyebrow": "Après votre bilan",
-      "title": "Passez du score au soin, chez *Sana Oris*.",
-      "text": "Vos résultats en main, prenez rendez-vous au pôle parodontie de la clinique Sana Oris : un examen complet et un plan de traitement adapté à votre profil.",
+      "title": "Prenez rendez-vous au pôle parodontie de *Sana Oris*.",
+      "text": "Vos résultats en main, un parodontologue de la clinique réalise un examen complet et vous propose un plan de traitement adapté.",
       "cta": {
         "label": "Prendre rendez-vous chez Sana Oris",
         "href": "[lien de prise de rendez-vous Sana Oris]"
@@ -352,13 +345,9 @@
     ]
   },
   "faq": {
-    "eyebrow": "FAQ",
+    "eyebrow": "05 · FAQ",
     "title": "Vos questions, *nos réponses*.",
     "items": [
-      {
-        "question": "Qu'est-ce que la maladie parodontale ?",
-        "answer": "Une inflammation chronique des gencives et des tissus qui soutiennent les dents, entretenue par certaines bactéries. Elle peut évoluer des années sans douleur et, sans prise en charge, entraîner une perte osseuse et un déchaussement des dents."
-      },
       {
         "question": "À qui s'adresse le test ?",
         "answer": "À toute personne qui veut mieux connaître sa santé orale, avec ou sans symptômes. Certaines maladies parodontales évoluent pendant des années sans douleur : c'est justement là que la prévention a le plus d'intérêt."
@@ -386,17 +375,13 @@
       {
         "question": "Combien coûte le test, et quand pourrai-je commander ?",
         "answer": "Le bilan {marque} est proposé à {prixBarre}. Pour le lancement, nos Founding Members bénéficient d'un tarif exclusif de {prix}. Les commandes ouvrent le {lancement}, premiers kits dès le {livraison}."
-      },
-      {
-        "question": "Que deviennent mes données ?",
-        "answer": "Vos informations personnelles et de santé sont traitées dans le respect de la réglementation. Tout est détaillé dans notre politique de confidentialité."
       }
     ],
     "contactText": "Une autre question ?",
     "contactLabel": "Contactez-nous."
   },
   "waitlist": {
-    "eyebrow": "",
+    "eyebrow": "06 · Réserver",
     "title": "Devenez l'un de nos *Founding Members*.",
     "text": "Soyez parmi les premiers à découvrir ce que votre salive dit de vous, au tarif de lancement.",
     "emailLabel": "Adresse e-mail",
@@ -412,7 +397,14 @@
     "errorNetwork": "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.",
     "errorRateLimit": "Trop de tentatives. Merci de réessayer dans quelques minutes.",
     "note": "Premiers kits dès le {livraison}.",
-    "priceNote": "Ouverture des commandes le {lancement}."
+    "priceNote": "Ouverture des commandes le {lancement}.",
+    "includedTitle": "Votre bilan comprend",
+    "included": [
+      "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",
+      "L'analyse en laboratoire de votre microbiote oral.",
+      "Votre score de 0 à 100, détaillé en six dimensions.",
+      "Des recommandations adaptées, à partager avec votre praticien."
+    ]
   },
   "finalCta": {
     "title": "Prenez soin de votre santé orale *avant les premiers symptômes*.",

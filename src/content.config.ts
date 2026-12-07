@@ -187,6 +187,8 @@ const home = defineCollection({
         title: z.string(),
         text: z.string(),
         priceNote: z.string().default(''),
+        includedTitle: z.string().default(''),
+        included: z.array(z.string()).default([]),
         emailLabel: z.string(),
         emailPlaceholder: z.string(),
         consentText: z.string(),

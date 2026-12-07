@@ -29,6 +29,14 @@ const messages = {
         </div>
         {price && <div class="wl-price"><PriceTag price={price} old={priceOld} note={priceNote} size="md" /></div>}
         {data.priceNote && <p class="wl-open" set:html={fmt(data.priceNote, vars)} />}
+        {data.included.length > 0 && (
+          <div class="wl-inc">
+            {data.includedTitle && <p class="wl-inc-title" set:html={fmt(data.includedTitle, vars)} />}
+            <ul>
+              {data.included.map((i) => <li set:html={fmt(i, vars)} />)}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div class="form-wrap">
@@ -95,6 +103,14 @@ const messages = {
 </section>
 
 <style>
+  .panel { padding-bottom: 120px; }
+  @media (max-width: 760px) { .panel-pulse { display: none; } .panel { padding-bottom: 40px; } }
+  .wl-inc { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(0, 24, 44, 0.18); }
+  .wl-inc-title { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
+  .wl-inc ul { display: grid; gap: 10px; }
+  .wl-inc li { position: relative; padding-left: 28px; font-size: 15px; line-height: 1.45; }
+  .wl-inc li::before { content: ''; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #00182C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+
   /* Temps fort : aplat rose, texte bleu (charte) */
   .panel {
     display: grid;
