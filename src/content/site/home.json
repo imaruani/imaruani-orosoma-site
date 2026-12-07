@@ -1,11 +1,11 @@
 {
   "hero": {
     "title": "La prise de sang de votre *santé orale*.",
-    "tagline": "1 personne sur 2 est touchée par la maladie parodontale. La plupart ne le savent pas.",
-    "text": "{marque} est un examen biologique simple : un prélèvement de salive à la maison, analysé en laboratoire, qui mesure les bactéries de la maladie parodontale et vous donne un score de risque.",
+    "tagline": "1 adulte sur 2 a une maladie des gencives. Et ne le sait pas.",
+    "text": "Un peu de salive, un laboratoire, un score. {marque} révèle les bactéries qui attaquent vos gencives, bien avant la douleur.",
     "priceLabel": "",
     "primaryCta": {
-      "label": "Être prévenu de l'ouverture",
+      "label": "Réserver ma place",
       "href": "#liste"
     },
     "secondaryCta": {
@@ -75,55 +75,55 @@
     {
       "value": "1 sur 2",
       "label": "Adultes concernés",
-      "text": "Par la maladie parodontale, souvent sans le savoir.",
+      "text": "Et la plupart l'ignorent.",
       "icon": ""
     },
     {
       "value": "0 à 100",
-      "label": "Score de risque",
-      "text": "Plus il est haut, plus le risque est élevé.",
+      "label": "Votre score de risque",
+      "text": "Plus il monte, plus il faut agir.",
       "icon": ""
     },
     {
       "value": "{delai}",
       "label": "Pour vos résultats",
-      "text": "Après analyse en laboratoire.",
+      "text": "Analysés en laboratoire, expliqués simplement.",
       "icon": ""
     },
     {
       "value": "6 mois",
-      "label": "Test de suivi",
-      "text": "Pour vérifier que le traitement fonctionne.",
+      "label": "Pour prouver le résultat",
+      "text": "On refait le test, on compare.",
       "icon": ""
     }
   ],
   "oralHealth": {
-    "title": "Une maladie *massive et silencieuse*.",
-    "intro": "La maladie parodontale est une infection des gencives, entretenue par certaines bactéries. Elle touche 1 personne sur 2¹.\n\nElle ne fait pas mal pendant des années. Quand elle se voit, l'os qui tient les dents a déjà commencé à partir. Le seul moyen de la prendre de vitesse, c'est de la mesurer.",
-    "didYouKnowTitle": "Bien au-delà des gencives",
+    "title": "Une maladie qui ne *prévient pas*.",
+    "intro": "La maladie parodontale est une infection des gencives, entretenue par des bactéries. Elle touche 1 adulte sur 2¹.\n\nPas de douleur pendant des années. Quand elle se voit, l'os qui tient vos dents a déjà commencé à reculer. La seule façon de la prendre de vitesse : la mesurer.",
+    "didYouKnowTitle": "Elle ne s'arrête pas aux gencives",
     "didYouKnow": [
       {
-        "title": "Les gencives, porte d'entrée de la santé globale",
-        "text": "La recherche étudie de près les liens entre la maladie parodontale et plusieurs maladies chroniques. Mesurer sa santé orale, c'est prendre soin de tout le corps.",
+        "title": "Vos gencives parlent pour tout votre corps",
+        "text": "Les bactéries de la maladie parodontale sont étudiées de près pour leurs liens avec plusieurs maladies chroniques.",
         "icon": ""
       },
       {
         "title": "Diabète",
-        "text": "Le lien va dans les deux sens : le diabète augmente le risque de maladie parodontale, et l'inflammation des gencives peut compliquer le contrôle de la glycémie.",
+        "text": "Le lien joue dans les deux sens : le diabète favorise la maladie parodontale, et l'inflammation des gencives complique le contrôle de la glycémie.",
         "source": "Preshaw et al., Diabetologia, 2012",
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/22057194/",
         "icon": ""
       },
       {
         "title": "Maladies cardiovasculaires",
-        "text": "Un consensus européen de parodontologues et de cardiologues conclut que la parodontite est associée à un risque accru de maladies cardiovasculaires.",
+        "text": "Parodontologues et cardiologues européens sont d'accord : la parodontite est associée à un risque accru de maladies cardiovasculaires.",
         "source": "Sanz et al., Journal of Clinical Periodontology, 2020",
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32011025/",
         "icon": ""
       },
       {
         "title": "Maladie d'Alzheimer",
-        "text": "Des traces d'une bactérie de la parodontite ont été retrouvées dans le cerveau de patients atteints d'Alzheimer. Le lien fait encore l'objet de recherches.",
+        "text": "Des traces d'une bactérie de la parodontite ont été retrouvées dans le cerveau de patients atteints d'Alzheimer. La recherche continue.",
         "source": "Dominy et al., Science Advances, 2019",
         "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6357742/",
         "icon": ""
@@ -135,11 +135,11 @@
     "noteUrl": "https://journals.sagepub.com/doi/10.1177/0022034512457373"
   },
   "signs": {
-    "title": "Les signaux à surveiller.",
-    "intro": "La maladie parodontale reste longtemps silencieuse. Quand des signes apparaissent, ils méritent d'être mesurés.",
+    "title": "Des signes qu'on a *tort d'ignorer*.",
+    "intro": "Longtemps, rien. Puis quelques signes discrets. Chacun mérite mieux qu'un haussement d'épaules : une vraie mesure.",
     "note": "Le test ne pose pas de diagnostic. En cas de symptôme, parlez-en à votre dentiste.",
     "cta": {
-      "label": "Être prévenu de l'ouverture",
+      "label": "Réserver ma place",
       "href": "#liste"
     },
     "items": [
@@ -174,20 +174,20 @@
     ]
   },
   "medical": {
-    "title": "La parodontie médicale : traiter *la cause*, pas le symptôme.",
-    "intro": "La maladie parodontale est une infection. La parodontie médicale traite les bactéries qui l'entretiennent, avec un parodontologue. {marque} lui apporte ce qui manquait : une analyse biologique pour savoir quoi cibler.",
+    "title": "Traiter *la cause*, pas le symptôme.",
+    "intro": "La maladie parodontale est une infection. La parodontie médicale s'attaque aux bactéries qui l'entretiennent. {marque} lui donne enfin une cible précise.",
     "points": [
       {
-        "title": "Identifier les bactéries",
-        "text": "Le test mesure en laboratoire les bactéries pathogènes présentes dans votre salive."
+        "title": "Repérer",
+        "text": "Le laboratoire mesure les bactéries pathogènes présentes dans votre salive."
       },
       {
-        "title": "Cibler le traitement",
-        "text": "Votre parodontologue sait quelles bactéries viser, au lieu de traiter à l'aveugle."
+        "title": "Cibler",
+        "text": "Votre parodontologue sait exactement quoi viser. Fini le traitement à l'aveugle."
       },
       {
-        "title": "Rééquilibrer la flore",
-        "text": "Le traitement fait baisser les bactéries pathogènes et aide à retrouver un équilibre durable."
+        "title": "Rééquilibrer",
+        "text": "Les bactéries pathogènes reculent, votre flore retrouve son équilibre."
       }
     ],
     "tester": "Testé par le pôle parodontie de Sana Oris.",
@@ -197,16 +197,16 @@
     "eyebrow": "",
     "name": "{marque}",
     "subtitle": "Le bilan biologique de votre santé orale",
-    "description": "Comme une prise de sang, le test quantifie. Un simple prélèvement de salive, analysé en laboratoire : les bactéries pathogènes de la maladie parodontale sont mesurées, pour passer d'une impression à des chiffres objectifs.",
+    "description": "Votre salive en dit long. Une minute de prélèvement chez vous, et le laboratoire mesure les bactéries de la maladie parodontale. Des chiffres, pas des impressions.",
     "image": "",
     "imageAlt": "Le kit {marque} sur fond clair",
     "imageLabel": "Photo produit : le kit sur fond clair",
     "priceLabel": "",
     "cta": {
-      "label": "Être prévenu de l'ouverture",
+      "label": "Réserver ma place",
       "href": "#liste"
     },
-    "pilotNote": "Ouverture le {lancement}. Réception de votre kit à partir du {livraison}.",
+    "pilotNote": "Ouverture le {lancement}. Votre kit chez vous dès le {livraison}.",
     "highlights": [
       {
         "value": "~1 min",
@@ -240,14 +240,14 @@
   },
   "score": {
     "eyebrow": "",
-    "title": "Un score de risque, *expliqué axe par axe*.",
-    "text": "Votre résultat tient en un score de 0 à 100 : plus il est haut, plus le risque de maladie parodontale est élevé. Chaque axe est détaillé, pour savoir quoi cibler.",
+    "title": "Un score. *Cinq axes.* Zéro jargon.",
+    "text": "De 0 à 100 : plus il monte, plus le risque est élevé. Chaque axe est détaillé, pour savoir exactement quoi faire.",
     "note": "Exemples d'écrans de résultats, à titre indicatif.",
     "levels": [
       {
         "range": "0 – 39",
         "label": "Risque faible",
-        "text": "On entretient, et on refait le test à 6 mois.",
+        "text": "Tout va bien : on entretient, et on se revoit dans 6 mois.",
         "example": 22,
         "axisLevels": [
           "Faible",
@@ -260,7 +260,7 @@
       {
         "range": "40 – 69",
         "label": "Risque modéré",
-        "text": "Certaines bactéries sont à surveiller : on corrige.",
+        "text": "Quelques bactéries à surveiller : on corrige le tir.",
         "example": 54,
         "axisLevels": [
           "Modéré",
@@ -295,31 +295,31 @@
   "journey": {
     "eyebrow": "",
     "title": "Savoir tôt. Traiter la cause. *Prouver le résultat.*",
-    "intro": "{marque} est la première étape d'un parcours de santé orale complet.",
+    "intro": "Quatre étapes, de votre salle de bain à la preuve.",
     "steps": [
       {
         "time": "Chez vous",
         "title": "Mesurer",
-        "text": "Un prélèvement de salive à la maison, analysé en laboratoire."
+        "text": "Une minute de prélèvement chez vous. Le laboratoire fait le reste."
       },
       {
         "time": "Dans l'application",
         "title": "Comprendre",
-        "text": "Un score de risque de 0 à 100, expliqué axe par axe."
+        "text": "Votre score de 0 à 100, décrypté axe par axe dans l'application."
       },
       {
         "time": "Avec un parodontologue",
         "title": "Traiter",
-        "text": "La parodontie médicale cible les bactéries et rééquilibre la flore."
+        "text": "Avec un parodontologue, on cible les bactéries responsables."
       },
       {
         "time": "À 6 mois",
         "title": "Suivre",
-        "text": "Un nouveau test pour mesurer les progrès, comme un bilan sanguin."
+        "text": "Six mois plus tard, on refait le test. Les chiffres parlent."
       }
     ],
     "cta": {
-      "label": "Être prévenu de l'ouverture",
+      "label": "Réserver ma place",
       "href": "#liste"
     },
     "appScreen": {
@@ -357,8 +357,8 @@
   },
   "science": {
     "eyebrow": "",
-    "title": "Une méthode rigoureuse, *un board scientifique*.",
-    "intro": "Un examen de santé n'a de valeur que s'il repose sur une méthode solide et sur des experts reconnus.",
+    "title": "Derrière le score, *des experts*.",
+    "intro": "Un examen de santé ne vaut que par sa méthode. La nôtre est construite et validée par des spécialistes de la parodontie.",
     "expert": {
       "role": "Membre du board scientifique",
       "name": "Dr Julie Demoulin",
@@ -392,7 +392,7 @@
   },
   "faq": {
     "eyebrow": "",
-    "title": "Questions fréquentes.",
+    "title": "Vos questions, *nos réponses*.",
     "items": [
       {
         "question": "Qu'est-ce que la maladie parodontale ?",
@@ -440,16 +440,16 @@
   },
   "waitlist": {
     "eyebrow": "",
-    "title": "Soyez parmi les *premiers*.",
-    "text": "{marque} ouvre le {lancement}, au prix de lancement de {prix}. Inscrivez-vous pour être prévenu et recevoir votre kit dès le {livraison}.",
+    "title": "Soyez parmi *les premiers*.",
+    "text": "{marque} ouvre le {lancement}. Réservez votre place : prix de lancement à {prix} au lieu de {prixBarre}, et votre kit chez vous dès le {livraison}.",
     "emailLabel": "Adresse e-mail",
     "emailPlaceholder": "prenom@exemple.fr",
     "consentText": "J'accepte de recevoir des informations sur le lancement de {marque}. Je peux me désinscrire à tout moment.",
     "consentLinkLabel": "Politique de confidentialité",
-    "submitLabel": "S'inscrire",
+    "submitLabel": "Réserver ma place",
     "sendingLabel": "Envoi en cours…",
     "successTitle": "Merci, votre inscription est confirmée.",
-    "successText": "Nous vous écrirons dès l'ouverture, le {lancement}.",
+    "successText": "Rendez-vous le {lancement}. Nous vous écrivons dès l'ouverture.",
     "errorEmail": "Veuillez saisir une adresse e-mail valide.",
     "errorConsent": "Veuillez cocher la case pour continuer.",
     "errorNetwork": "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.",

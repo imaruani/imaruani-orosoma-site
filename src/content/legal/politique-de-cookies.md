@@ -1,6 +1,6 @@
 ---
 title: Politique de cookies
-description: Les cookies et traceurs utilisés sur le site Nagumi.
+description: Les cookies et traceurs utilisés sur le site Orosoma.
 updated: "[date de validation]"
 draft: true
 ---

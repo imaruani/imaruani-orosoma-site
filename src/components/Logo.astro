@@ -1,42 +1,44 @@
 ---
 /**
- * Logotype : le nom de la marque en Copperplate suivi du pouls (un seul battement, point final).
- * animated : le pouls se trace puis le point bat, en boucle (environ 4 s).
+ * Logo Orosoma : « ORO » au-dessus de « SOMA », le M dessiné par le pouls rose.
+ * Le texte prend la couleur courante (blanc sur bleu marine, bleu sur clair).
+ * animated : le pouls se trace en boucle (environ 4 s).
  */
-interface Props { brand: string; sub?: string; animated?: boolean; negative?: boolean; size?: 'sm' | 'md' | 'lg' }
-const { brand, sub, animated = false, negative = false, size = 'md' } = Astro.props;
+interface Props { brand?: string; sub?: string; animated?: boolean; negative?: boolean; size?: 'sm' | 'md' | 'lg' }
+const { brand = 'Orosoma', sub, animated = false, negative = false, size = 'md' } = Astro.props;
 ---
 
-<span class:list={['logo-h', `is-${size}`, { 'is-negative': negative, 'is-animated': animated }]}>
-  <span class="logo-row">
-    <span class="logo-name">{brand}</span>
-    <svg class="logo-pulse" viewBox="0 0 44 14" aria-hidden="true">
-      <path pathLength="100" d="M1 8 H14 L17 4 L20 13 L23 1 L26 9 L28 8 H38" />
-      <circle cx="41" cy="8" r="2.2" />
-    </svg>
-  </span>
-  {sub && <span class="logo-sub">{sub}</span>}
+<span class:list={['logo-o', `is-${size}`, { 'is-negative': negative, 'is-animated': animated }]}>
+  <svg class="mark" viewBox="110 30 420 215" role="img" aria-label={brand}>
+    <g class="letters">
+      <text x="300" y="112" text-anchor="middle">ORO</text>
+      <text x="128" y="222">SO</text>
+      <text x="420" y="222">A</text>
+    </g>
+    <path class="pulse" d="M122 147 H282 C298 147 300 200 311 200 C322 200 322 150 334 150 C346 150 346 222 357 222 C368 222 368 150 380 150 C392 150 392 218 404 230 C410 236 418 237 430 237 H520"
+    />
+    {animated && <path class="spark" pathLength="100" d="M122 147 H282 C298 147 300 200 311 200 C322 200 322 150 334 150 C346 150 346 222 357 222 C368 222 368 150 380 150 C392 150 392 218 404 230 C410 236 418 237 430 237 H520" />}
+  </svg>
+  {sub && <span class="sub">{sub}</span>}
 </span>
 
 <style>
-  .logo-h { display: inline-grid; gap: 4px; color: var(--fg); }
-  .logo-row { display: inline-flex; align-items: center; gap: 8px; }
-  .logo-name { font-family: var(--font-display); letter-spacing: 0.14em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
-  .is-sm .logo-name { font-size: 15px; }
-  .is-md .logo-name { font-size: 20px; }
-  .is-lg .logo-name { font-size: 28px; }
-  .logo-pulse { width: 2.2em; height: auto; overflow: visible; font-size: inherit; }
-  .is-sm .logo-pulse { width: 30px; } .is-md .logo-pulse { width: 40px; } .is-lg .logo-pulse { width: 54px; }
-  .logo-pulse path { fill: none; stroke: var(--rose); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .logo-pulse circle { fill: var(--rose); transform-box: fill-box; transform-origin: center; }
-  .logo-sub { font-size: 9.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--fg-3); white-space: nowrap; }
+  .logo-o { display: inline-flex; align-items: center; gap: 14px; color: var(--fg); }
   .is-negative { color: var(--white); }
-  .is-negative .logo-sub { color: rgb(255 255 255 / 0.7); }
+  .mark { display: block; height: auto; overflow: visible; }
+  .is-sm .mark { width: 64px; }
+  .is-md .mark { width: 92px; }
+  .is-lg .mark { width: 150px; }
+  .letters { font-family: var(--font-display); font-size: 104px; letter-spacing: 6px; fill: currentColor; }
+  .pulse { fill: none; stroke: var(--rose); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .sub { font-size: 9.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--fg-3); max-width: 9em; line-height: 1.5; }
+  .is-negative .sub { color: rgb(255 255 255 / 0.7); }
   @media (prefers-reduced-motion: no-preference) {
-    .is-animated .logo-pulse path { stroke-dasharray: 100; animation: lg-trace 4s ease-in-out infinite; }
-    .is-animated .logo-pulse circle { animation: lg-beat 4s ease-in-out infinite; }
+    /* Une étincelle claire parcourt le pouls, comme sur un moniteur */
+    .spark { fill: none; stroke: #ffd0e3; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 8 92; stroke-dashoffset: 100; filter: drop-shadow(0 0 6px rgb(254 44 119 / 0.9)); animation: oro-spark 3.2s ease-in-out infinite; }
   }
-  @keyframes lg-trace { 0% { stroke-dashoffset: 100; } 40%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
-  @keyframes lg-beat { 0%, 38% { opacity: 0; transform: scale(0.4); } 45% { opacity: 1; transform: scale(1.6); } 55% { transform: scale(1); } 65% { transform: scale(1.35); } 75%, 88% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
-  @media (max-width: 640px) { .is-md .logo-name { font-size: 16px; } .logo-sub { display: none; } }
+  .spark { display: none; }
+  @media (prefers-reduced-motion: no-preference) { .spark { display: block; } }
+  @keyframes oro-spark { 0% { stroke-dashoffset: 100; opacity: 0; } 8% { opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 78%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @media (max-width: 640px) { .is-md .mark { width: 76px; } .sub { display: none; } }
 </style>

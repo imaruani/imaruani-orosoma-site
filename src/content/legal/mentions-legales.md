@@ -1,6 +1,6 @@
 ---
 title: Mentions légales
-description: Mentions légales du site Nagumi.
+description: Mentions légales du site Orosoma.
 updated: "[date de validation]"
 draft: true
 ---
@@ -28,4 +28,4 @@ L'ensemble des contenus de ce site (textes, visuels, logo, marque) est la propri
 
 ## Avertissement
 
-Le test Nagumi est un outil de prévention et ne constitue pas un diagnostic médical. Les informations présentées sur ce site ne remplacent pas l'avis d'un professionnel de santé.
+Le test Orosoma est un outil de prévention et ne constitue pas un diagnostic médical. Les informations présentées sur ce site ne remplacent pas l'avis d'un professionnel de santé.

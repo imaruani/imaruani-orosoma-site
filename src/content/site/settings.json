@@ -1,8 +1,8 @@
 {
-  "brand": "Nagumi",
+  "brand": "Orosoma",
   "baseline": "Mesurer · Prévenir · Durer",
-  "seoTitle": "Nagumi · La prise de sang de votre santé orale",
-  "seoDescription": "Nagumi est un examen biologique simple : un prélèvement de salive à la maison, analysé en laboratoire, pour mesurer les bactéries de la maladie parodontale et obtenir un score de risque de 0 à 100.",
+  "seoTitle": "Orosoma · La prise de sang de votre santé orale",
+  "seoDescription": "1 adulte sur 2 a une maladie des gencives sans le savoir. Orosoma mesure en laboratoire les bactéries de la maladie parodontale, à partir d'un peu de salive prélevée chez vous, et vous donne un score de risque de 0 à 100.",
   "price": "195 €",
   "priceOld": "210 €",
   "priceNote": "Prix de lancement",
@@ -12,7 +12,7 @@
   "contactEmail": "[adresse e-mail de contact]",
   "instagramUrl": "#",
   "linkedinUrl": "#",
-  "copyright": "© 2027 Nagumi.",
+  "copyright": "© 2027 Orosoma.",
   "disclaimer": "Ce test est un outil de prévention et ne constitue pas un diagnostic médical.",
   "nav": [
     {
@@ -37,7 +37,7 @@
     }
   ],
   "headerCta": {
-    "label": "Être prévenu de l'ouverture",
+    "label": "Réserver ma place",
     "href": "#liste"
   }
 }

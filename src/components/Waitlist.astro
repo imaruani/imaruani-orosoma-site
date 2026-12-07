@@ -112,6 +112,7 @@ const messages = {
   @keyframes wl-trace { 0% { stroke-dashoffset: 100; } 50%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
   .panel :global(h2), .panel :global(.lead), .panel :global(.eyebrow), .panel :global(.caption), .panel :global(.muted) { color: var(--fg); }
   .panel h2 { font-size: clamp(36px, 4.6vw, 64px); }
+  .panel h2 :global(.it) { color: var(--fg); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; text-decoration-color: rgba(255,255,255,.75); }
   .text { margin-top: 20px; max-width: 28em; }
   .form { display: grid; gap: 16px; }
   .field { display: grid; gap: 8px; }

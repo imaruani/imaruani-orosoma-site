@@ -2,16 +2,19 @@
 import sharp from 'sharp';
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <rect width="1200" height="630" fill="#F7EFEC"/>
-  <rect x="760" y="0" width="440" height="630" fill="#FE2C77"/>
-  <path d="M800 330 H930 L950 290 L975 400 L1005 200 L1030 350 L1045 330 H1120" fill="none" stroke="#00182C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="1140" cy="330" r="12" fill="#00182C"/>
-  <text x="80" y="140" font-family="Helvetica, Arial, sans-serif" font-size="22" letter-spacing="5" fill="#C80F57">NAGUMI · MESURER · PRÉVENIR · DURER</text>
-  <text x="80" y="290" font-family="Georgia, serif" font-size="64" letter-spacing="3" fill="#00182C">UN NOUVEAU REGARD</text>
-  <text x="80" y="370" font-family="Georgia, serif" font-size="64" letter-spacing="3" fill="#00182C">SUR VOTRE SANTÉ.</text>
-  <text x="80" y="470" font-family="Georgia, serif" font-size="34" fill="#C80F57">Rejoignez la liste d'attente du pilote.</text>
-  <path d="M80 540 H260 L266 534 L272 548 L278 530 L284 542 H440" fill="none" stroke="#FE2C77" stroke-width="2"/>
-  <circle cx="446" cy="540" r="4" fill="#FE2C77"/>
+  <rect width="1200" height="630" fill="#00182C"/>
+  <circle cx="1000" cy="80" r="420" fill="#FE2C77" opacity="0.10"/>
+  <g transform="translate(40 110) scale(1.15)">
+    <g font-family="Georgia, serif" font-size="104" letter-spacing="6" fill="#FFFFFF">
+      <text x="300" y="112" text-anchor="middle">ORO</text>
+      <text x="128" y="222">SO</text>
+      <text x="420" y="222">A</text>
+    </g>
+    <path d="M122 147 H282 C298 147 300 200 311 200 C322 200 322 150 334 150 C346 150 346 222 357 222 C368 222 368 150 380 150 C392 150 392 218 404 230 C410 236 418 237 430 237 H520" fill="none" stroke="#FE2C77" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="690" y="270" font-family="Georgia, serif" font-size="46" fill="#FFFFFF">La prise de sang</text>
+  <text x="690" y="330" font-family="Georgia, serif" font-size="46" fill="#FFFFFF">de votre santé orale.</text>
+  <text x="690" y="410" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#FE2C77">1 adulte sur 2 est concerné.</text>
 </svg>`;
 
 await sharp(Buffer.from(svg)).png().toFile('public/og-image.png');
