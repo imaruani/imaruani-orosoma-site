@@ -1,105 +1,103 @@
 ---
+/**
+ * La maladie parodontale : texte d'explication et les trois stades
+ * (gencive saine → gingivite → parodontite), illustrés.
+ */
 import type { CollectionEntry } from 'astro:content';
 import { fmt, paragraphs, type Vars } from '../lib/text';
 
 interface Props { data: CollectionEntry<'home'>['data']['oralHealth']; vars: Vars }
 const { data, vars } = Astro.props;
+// Pour chaque stade : niveau de la gencive et de l'os (plus bas = plus de recul), couleur de la gencive.
+const looks = [
+  { gum: 118, bone: 150, color: '#f7a8c0', swell: 0 },
+  { gum: 122, bone: 150, color: '#ff5a8f', swell: 8 },
+  { gum: 150, bone: 180, color: '#e0245e', swell: 4 },
+];
 ---
 
 <section class="section band theme-light oral" id="probleme" aria-labelledby="oral-title">
   <div class="container">
     <div class="two-col">
       <div class="lead-col" data-reveal>
+        {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
         <h2 id="oral-title" set:html={fmt(data.title, vars)} />
-        <div class="intro">
-          {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
-        </div>
-        {data.note && (
-          <p class="footnote">
-            {data.noteUrl ? <a href={data.noteUrl} target="_blank" rel="noopener noreferrer" set:html={fmt(data.note, vars)} /> : <span set:html={fmt(data.note, vars)} />}
-          </p>
-        )}
       </div>
-
-      <div class="dyk" data-reveal>
-        <h3 class="dyk-title" id="dyk-title">{data.didYouKnowTitle}</h3>
-        <div class="dyk-featured theme-rose">
-          <p class="f-title" set:html={fmt(data.didYouKnow[0].title, vars)} />
-          <p class="f-text" set:html={fmt(data.didYouKnow[0].text, vars)} />
-        </div>
-        <ul class="dyk-list" aria-labelledby="dyk-title" data-stagger>
-          {
-            data.didYouKnow.slice(1).map((item) => (
-              <li>
-                <h4 set:html={fmt(item.title, vars)} />
-                <p set:html={fmt(item.text, vars)} />
-                {item.source && (
-                  <p class="src">
-                    Source :{' '}
-                    {item.sourceUrl ? <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.source}<span class="visually-hidden"> (nouvelle fenêtre)</span></a> : item.source}
-                  </p>
-                )}
-              </li>
-            ))
-          }
-        </ul>
+      <div class="intro" data-reveal>
+        {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
       </div>
     </div>
 
     {
-      data.why.length > 0 && (
-        <div class="why" data-reveal>
-          <h3 class="why-title" set:html={fmt(data.whyTitle, vars)} />
-          <ol class="why-list" data-stagger>
-            {data.why.map((w) => (
-              <li>
-                <h4 set:html={fmt(w.title, vars)} />
-                <p set:html={fmt(w.text, vars)} />
-              </li>
-            ))}
+      data.stages.length > 0 && (
+        <div class="stages-wrap" data-reveal>
+          {data.stagesTitle && <h3 class="stages-title" set:html={fmt(data.stagesTitle, vars)} />}
+          <ol class="stages" data-stagger>
+            {data.stages.map((s, i) => {
+              const l = looks[Math.min(i, looks.length - 1)];
+              return (
+                <li class="stage">
+                  <svg class="tooth" viewBox="0 0 200 220" aria-hidden="true">
+                    <rect x="0" y={l.bone} width="200" height={220 - l.bone} fill="#efe3d6" />
+                    <path d={`M0 ${l.bone} Q100 ${l.bone - 10} 200 ${l.bone}`} fill="none" stroke="#d9c6b2" stroke-width="2" />
+                    <path d="M66 20 C66 6 134 6 134 20 L140 118 C140 140 132 205 116 205 C108 205 104 180 100 160 C96 180 92 205 84 205 C68 205 60 140 60 118 Z" fill="#ffffff" stroke="#c9d3dc" stroke-width="2" />
+                    <path d={`M0 ${l.gum + 20} L0 ${l.gum} Q30 ${l.gum - 8 - l.swell} 62 ${l.gum - 4 - l.swell} L62 220 L0 220 Z M200 ${l.gum + 20} L200 ${l.gum} Q170 ${l.gum - 8 - l.swell} 138 ${l.gum - 4 - l.swell} L138 220 L200 220 Z`} fill={l.color} opacity="0.92" />
+                    {i > 0 && <g class="bact" fill="#00182C">{[[70, l.gum - 10], [128, l.gum - 6], [76, l.gum + 8], [124, l.gum + 14]].slice(0, i * 2).map(([x, y]) => <circle cx={x} cy={y} r="3.2" />)}</g>}
+                  </svg>
+                  <div class="stage-body">
+                    <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <h4 set:html={fmt(s.title, vars)} />
+                    <p set:html={fmt(s.text, vars)} />
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
       )
     }
+
+    {data.note && (
+      <p class="footnote" data-reveal>
+        {data.noteUrl ? <a href={data.noteUrl} target="_blank" rel="noopener noreferrer" set:html={fmt(data.note, vars)} /> : <span set:html={fmt(data.note, vars)} />}
+      </p>
+    )}
   </div>
 </section>
 
 <style>
-  .footnote { margin-top: 20px; font-size: 13px; color: var(--fg-3); max-width: 32em; }
-  .footnote a, .src a { color: inherit; text-underline-offset: 3px; }
-  .footnote a:hover, .src a:hover { color: var(--accent-text); }
-  .src { margin-top: 10px; font-size: 12.5px !important; color: var(--fg-3) !important; font-style: normal; }
-  .more { margin-top: 32px; }
-  .two-col { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 80px; align-items: start; }
+  .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: start; }
   .lead-col { position: sticky; top: calc(var(--header-h) + 48px); }
-  .intro { margin-top: 32px; display: grid; gap: 18px; max-width: 28em; font-size: calc(var(--fs-body) + 1px); color: var(--fg-2); }
-  .intro p:first-child { color: var(--fg); font-weight: 400; }
+  .lead-col h2 { font-size: clamp(32px, 3.8vw, 54px); }
+  .intro { display: grid; gap: 18px; font-size: calc(var(--fs-body) + 1px); color: var(--fg-2); }
+  .intro p:first-child { color: var(--fg); font-size: calc(var(--fs-body) + 3px); line-height: 1.5; }
 
-  .dyk-title { font-size: 28px; }
-  .dyk-featured { margin-top: 24px; padding: 40px 36px; border-radius: var(--radius); background: var(--rose); color: var(--fg); }
-  .f-title { font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 46px); line-height: 1.05; letter-spacing: 0.02em; }
-  .f-text { margin-top: 16px; font-size: var(--fs-body); font-weight: 400; max-width: 32em; }
-  .dyk-featured :global(.placeholder) { text-decoration-color: var(--fg); }
-  .dyk-list { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-  .dyk-list li { padding: 26px 0; border-bottom: 1px solid var(--edge-strong); }
-  .dyk-list h4 { font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.35; margin-bottom: 8px; }
-  .dyk-list p { font-size: 15.5px; color: var(--fg-2); }
+  .stages-wrap { margin-top: 96px; }
+  .stages-title { font-size: clamp(24px, 2.4vw, 32px); }
+  .stages { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .stage { display: grid; grid-template-rows: auto 1fr; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); }
+  .tooth { display: block; width: 100%; height: 180px; background: linear-gradient(180deg, #fff 0%, #fdf3f6 100%); border-bottom: 1px solid var(--edge); }
+  .stage-body { padding: 24px 26px 28px; }
+  .n { font-family: var(--font-display); font-size: 15px; color: var(--rose); letter-spacing: 0.08em; }
+  .stage h4 { margin-top: 8px; font-size: 24px; line-height: 1.2; }
+  .stage p { margin-top: 10px; font-size: 15.5px; color: var(--fg-2); }
+  /* Flèche de progression entre les stades */
+  .stage:not(:last-child)::after { content: ''; position: absolute; top: 90px; right: -11px; z-index: 2; width: 20px; height: 20px; border-radius: 50%; background: var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 6l4 4-4 4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
+  .stage { position: relative; }
+  .tooth { border-radius: var(--radius) var(--radius) 0 0; }
 
-  .why { margin-top: 112px; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 80px; padding: 56px; border-radius: var(--radius); background: var(--surface-2); }
-  .why-title { font-size: clamp(30px, 3.4vw, 46px); }
-  .why-list li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; padding: 26px 0; border-top: 1px solid var(--edge); }
-  .why-list li:first-child { border-top: 0; padding-top: 0; }
-  .why-list h4 { font-size: 22px; line-height: 1.2; }
-  .why-list p { color: var(--fg-2); }
+  .footnote { margin-top: 28px; font-size: 13px; color: var(--fg-3); max-width: 48em; }
+  .footnote a { color: inherit; text-underline-offset: 3px; }
+  .footnote a:hover { color: var(--accent-text); }
 
   @media (max-width: 1024px) {
-    .two-col, .why { grid-template-columns: 1fr; gap: 40px; }
+    .two-col { grid-template-columns: 1fr; gap: 32px; }
     .lead-col { position: static; }
   }
-  @media (max-width: 640px) {
-    .dyk-featured { padding: 28px 22px; }
-    .dyk-list { grid-template-columns: 1fr; }
-    .why { margin-top: 64px; padding: 28px 22px; gap: 24px; }
-    .why-list li { grid-template-columns: 1fr; gap: 6px; }
+  @media (max-width: 760px) {
+    .stages-wrap { margin-top: 56px; }
+    .stages { grid-template-columns: 1fr; }
+    .stage:not(:last-child)::after { top: auto; bottom: -11px; right: calc(50% - 10px); transform: rotate(90deg); }
+    .tooth { height: 150px; }
   }
 </style>

@@ -17,7 +17,6 @@ import Journey from '../components/Journey.astro';
 import Science from '../components/Science.astro';
 import Faq from '../components/Faq.astro';
 import Waitlist from '../components/Waitlist.astro';
-import Reasons from '../components/Reasons.astro';
 import Kpis from '../components/Kpis.astro';
 import { loadSite, plain } from '../lib/text';
 
@@ -85,14 +84,6 @@ const page = kind === 'page' ? entry.data : null;
             return <Faq data={home.faq} contactHref={contactHref} vars={vars} />;
           case 'waitlist':
             return <Waitlist data={home.waitlist} vars={vars} />;
-          case 'reasons':
-            return home.manifesto && home.manifesto.reasons.length > 0 ? (
-              <section class="section band theme-navy reasons-band">
-                <div class="container">
-                  <Reasons title={home.manifesto.reasonsTitle} items={home.manifesto.reasons} vars={vars} />
-                </div>
-              </section>
-            ) : null;
           case 'kpis':
             return (
               <section class="section band theme-navy kpis-band">

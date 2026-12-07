@@ -1,14 +1,24 @@
 ---
-import { loadSite } from '../lib/text';
+import { fmt, loadSite } from '../lib/text';
 import Logo from './Logo.astro';
 
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
-const { settings } = await loadSite();
+const { settings, vars } = await loadSite();
 const link = (href: string) => (home || !href.startsWith('#') ? href : `/${href}`);
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (href: string) => (href.startsWith('/') && !href.includes('#') && here === href ? 'page' : undefined);
 ---
+
+{
+  settings.announcement && (
+    <a class="announce" href={link(settings.announcementHref || settings.headerCta.href)}>
+      <span class="announce-dot" aria-hidden="true" />
+      <span set:html={fmt(settings.announcement, vars)} />
+      <span class="announce-arrow" aria-hidden="true">→</span>
+    </a>
+  )
+}
 
 <header class="site-header" data-header>
   <div class="container bar">
@@ -40,6 +50,27 @@ const current = (href: string) => (href.startsWith('/') && !href.includes('#') &
 </div>
 
 <style>
+  .announce {
+    position: relative;
+    z-index: 51;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 8px 16px;
+    background: var(--rose);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-decoration: none;
+  }
+  .announce:hover .announce-arrow { transform: translateX(4px); }
+  .announce-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--white); }
+  .announce-arrow { flex: none; transition: transform var(--duration) var(--ease); }
+  @media (max-width: 640px) { .announce { font-size: 12px; justify-content: flex-start; text-align: left; } }
   .site-header {
     position: sticky;
     top: calc(12px + env(safe-area-inset-top, 0px));

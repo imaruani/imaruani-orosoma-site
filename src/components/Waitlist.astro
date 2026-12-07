@@ -1,9 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { fmt, type Vars } from '../lib/text';
+import PriceTag from './PriceTag.astro';
+import { fmt, paragraphs, type Vars } from '../lib/text';
 
-interface Props { data: CollectionEntry<'home'>['data']['waitlist']; vars: Vars }
-const { data, vars } = Astro.props;
+interface Props { data: CollectionEntry<'home'>['data']['waitlist']; vars: Vars; price?: string; priceOld?: string; priceNote?: string }
+const { data, vars, price, priceOld, priceNote } = Astro.props;
 const messages = {
   email: data.errorEmail,
   consent: data.errorConsent,
@@ -23,7 +24,11 @@ const messages = {
       <div class="copy">
         {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
         <h2 id="waitlist-title" set:html={fmt(data.title, vars)} />
-        <p class="lead text" set:html={fmt(data.text, vars)} />
+        <div class="lead text">
+          {paragraphs(data.text).map((p) => <p set:html={fmt(p, vars)} />)}
+        </div>
+        {price && <div class="wl-price"><PriceTag price={price} old={priceOld} note={priceNote} size="md" /></div>}
+        {data.priceNote && <p class="wl-open" set:html={fmt(data.priceNote, vars)} />}
       </div>
 
       <div class="form-wrap">
@@ -113,7 +118,11 @@ const messages = {
   .panel :global(h2), .panel :global(.lead), .panel :global(.eyebrow), .panel :global(.caption), .panel :global(.muted) { color: var(--fg); }
   .panel h2 { font-size: clamp(36px, 4.6vw, 64px); }
   .panel h2 :global(.it) { color: var(--fg); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; text-decoration-color: rgba(255,255,255,.75); }
-  .text { margin-top: 20px; max-width: 28em; }
+  .text { margin-top: 20px; max-width: 28em; display: grid; gap: 10px; }
+  .wl-price { margin-top: 28px; }
+  .wl-price :global(.old) { color: var(--blue); opacity: 0.6; text-decoration-color: var(--blue); }
+  .wl-price :global(.note) { background: var(--blue); color: var(--white); }
+  .wl-open { margin-top: 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
   .form { display: grid; gap: 16px; }
   .field { display: grid; gap: 8px; }
   label { font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }

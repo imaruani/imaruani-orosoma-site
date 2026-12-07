@@ -15,18 +15,18 @@ const allSlides: Slide[] = data.image
   : slides;
 ---
 
-<section class="section band theme-navy product" id="offres" aria-labelledby="product-title">
+<section class="section band theme-light product" id="offres" aria-labelledby="product-title">
   <div class="container">
     <div class="grid">
       <div class="copy" data-reveal>
         {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
         <h2 id="product-title" set:html={fmt(data.name, vars)} />
-        <p class="subtitle" set:html={fmt(data.subtitle, vars)} />
+        {data.subtitle && <p class="subtitle" set:html={fmt(data.subtitle, vars)} />}
         <div class="desc muted">
           {paragraphs(data.description).map((p) => <p set:html={fmt(p, vars)} />)}
         </div>
         <div class="price"><PriceTag price={price} old={priceOld} note={priceNote} /></div>
-        <a class="btn btn-primary cta" href={data.cta.href}>{data.cta.label}</a>
+        <a class="btn btn-primary cta" href={data.cta.href} set:html={fmt(data.cta.label, vars)} />
         <p class="pilot caption" set:html={fmt(data.pilotNote, vars)} />
         <div class="included">
           <h3 set:html={fmt(data.includedTitle, vars)} />
@@ -67,6 +67,7 @@ const allSlides: Slide[] = data.image
   /* Desktop : photo à gauche, texte à droite (le texte reste premier dans le HTML). */
   .media { order: -1; position: sticky; top: calc(var(--header-h) + 40px); }
   .subtitle { margin-top: 18px; font-size: 13.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.5; color: var(--fg); }
+  .product h2 { font-size: clamp(32px, 3.8vw, 54px); }
   .desc { margin-top: 20px; display: grid; gap: 14px; max-width: 34em; }
 
   .included { margin-top: 36px; }
@@ -80,15 +81,15 @@ const allSlides: Slide[] = data.image
   .pilot { margin-top: 14px; max-width: 34em; }
 
   /* Repères sous la photo */
-  .highlights { margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .highlights li { display: grid; gap: 4px; padding: 14px 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); text-align: center; }
-  .h-value { font-family: var(--font-display); font-size: 18px; line-height: 1.15; color: var(--fg); }
-  .h-label { font-size: 12px; color: var(--fg-2); line-height: 1.35; }
+  .highlights { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .highlights li { display: grid; gap: 6px; align-content: start; padding: 18px 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); }
+  .h-value { font-family: var(--font-display); font-size: 20px; line-height: 1.15; color: var(--fg); }
+  .h-label { font-size: 13.5px; color: var(--fg-2); line-height: 1.45; }
 
   @media (max-width: 1024px) {
     .grid { gap: 40px; }
-    .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  @media (max-width: 420px) { .highlights { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
     .grid { grid-template-columns: 1fr; }
     .media { order: -1; position: static; }

@@ -8,7 +8,7 @@ const { data, vars, compact = false } = Astro.props;
 const e = data.expert;
 ---
 
-<section class="section band theme-navy science" id="science" aria-labelledby={compact ? "expert-name" : "science-title"}>
+<section class="section band theme-light science" id="science" aria-labelledby={compact ? "expert-name" : "science-title"}>
   <div class="container">
     {!compact && (
     <div class="head" data-reveal>
@@ -37,6 +37,7 @@ const e = data.expert;
       </div>
     </article>
 
+    {data.pointsTitle && <h3 class="points-title" data-reveal set:html={fmt(data.pointsTitle, vars)} />}
     <ol class="points" data-stagger>
       {
         data.points.map((pt, i) => (
@@ -70,7 +71,8 @@ const e = data.expert;
   .expert-role { margin-bottom: 12px; }
   .expert-spec { margin-top: 12px; font-weight: 500; color: var(--fg-2); }
   .expert-bio { margin-top: 20px; display: grid; gap: 12px; max-width: 40em; }
-  .points { margin-top: 64px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
+  .points-title { margin-top: 80px; font-size: clamp(24px, 2.4vw, 32px); }
+  .points { margin-top: 32px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
   .points li { padding-top: 24px; border-top: 2px solid var(--rose); }
   .pt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
   .pt-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--surface-2); color: var(--accent-text); }
@@ -88,17 +90,18 @@ const e = data.expert;
     font-size: 64px;
     color: var(--rose);
   }
-  .points h3 { font-size: 22px; line-height: 1.2; margin-bottom: 12px; }
+  .points h3 { font-size: 20px; line-height: 1.2; margin-bottom: 12px; }
   .points p { font-size: var(--fs-body-sm); }
 
   @media (max-width: 1024px) {
     .expert { grid-template-columns: 240px minmax(0, 1fr); gap: 32px; }
     .points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .points-title { margin-top: 56px; }
   }
   @media (max-width: 640px) {
     .expert { grid-template-columns: 1fr; padding: 20px; gap: 24px; margin-top: 40px; }
     .expert-body h3 { font-size: 32px; }
-    .points { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
+    .points { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
     .pt-head { margin-bottom: 12px; }
   }
 </style>

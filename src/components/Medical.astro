@@ -4,7 +4,7 @@
  * Infection → bactéries identifiées → traitement ciblé avec un parodontologue.
  */
 import type { CollectionEntry } from 'astro:content';
-import { fmt, type Vars } from '../lib/text';
+import { fmt, paragraphs, type Vars } from '../lib/text';
 
 interface Props { data?: CollectionEntry<'home'>['data']['medical']; vars: Vars }
 const { data, vars } = Astro.props;
@@ -15,19 +15,22 @@ const { data, vars } = Astro.props;
     <section class="section band theme-light medical" id="parodontie" aria-labelledby="medical-title">
       <div class="container">
         <div class="head" data-reveal>
+          {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
           <h2 id="medical-title" set:html={fmt(data.title, vars)} />
-          <p class="lead intro" set:html={fmt(data.intro, vars)} />
+          <div class="lead intro">
+            {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
+          </div>
         </div>
         <ol class="flow" data-stagger>
           {data.points.map((pt, i) => (
-            <li class="step spot">
+            <li class="step">
               <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h3 set:html={fmt(pt.title, vars)} />
               <p set:html={fmt(pt.text, vars)} />
             </li>
           ))}
         </ol>
-        {(data.tester || data.note) && (
+        {(data.tester || data.note || data.cta?.href) && (
           <div class="foot" data-reveal>
             {data.tester && (
               <p class="tester">
@@ -36,6 +39,7 @@ const { data, vars } = Astro.props;
               </p>
             )}
             {data.note && <p class="caption" set:html={fmt(data.note, vars)} />}
+            {data.cta?.href && data.cta.label && <a class="link-arrow" href={data.cta.href}>{data.cta.label} →</a>}
           </div>
         )}
       </div>
@@ -46,8 +50,8 @@ const { data, vars } = Astro.props;
 <style>
   .head { max-width: 880px; }
   .head h2 { font-size: clamp(32px, 4vw, 56px); }
-  .intro { margin-top: 24px; max-width: 40em; }
-  .flow { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
+  .intro { margin-top: 24px; max-width: 44em; display: grid; gap: 12px; }
+  .flow { margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
   .step { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 32px 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
   .step:hover { border-color: var(--rose); transform: translateY(-3px); }
   /* flèche entre les étapes */
@@ -58,8 +62,13 @@ const { data, vars } = Astro.props;
   .foot { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; }
   .tester { display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 999px; background: var(--blue); color: var(--white); font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 4px rgb(254 44 119 / 0.25); }
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .step:nth-child(2)::after { display: none; }
+  }
+  @media (max-width: 700px) {
     .flow { grid-template-columns: 1fr; }
+    .step:nth-child(2)::after { display: block; }
     .step:not(:last-child)::after { top: auto; bottom: -15px; right: 50%; transform: translateX(50%) rotate(135deg); }
   }
 </style>

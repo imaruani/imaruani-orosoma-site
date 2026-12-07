@@ -2,7 +2,7 @@
 import ScoreGauge from './ScoreGauge.astro';
 import Kpis from './Kpis.astro';
 import PriceTag from './PriceTag.astro';
-import { fmt, type Vars } from '../lib/text';
+import { fmt, paragraphs, type Vars } from '../lib/text';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -11,28 +11,32 @@ interface Props {
   price: string;
   priceOld: string;
   priceNote: string;
-  launchDate: string;
-  delay: string;
-  marquee: string[];
   vars: Vars;
 }
-const { hero, keyPoints, price, priceOld, priceNote, launchDate, delay, marquee, vars } = Astro.props;
+const { hero, keyPoints, price, priceOld, priceNote, vars } = Astro.props;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="badge"><span class="pulse" aria-hidden="true"></span>Ouverture le {launchDate}</p>
       <h1 id="hero-title" set:html={fmt(hero.title, vars)} />
       <p class="tagline" set:html={fmt(hero.tagline, vars)} />
-      <p class="hero-text muted" set:html={fmt(hero.text, vars)} />
+      <div class="hero-text muted">
+        {paragraphs(hero.text).map((p) => <p set:html={fmt(p, vars)} />)}
+      </div>
       <div class="buy">
         <PriceTag price={price} old={priceOld} note={priceNote} size="md" />
         <div class="actions">
           <a class="btn btn-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
           <a class="btn btn-secondary" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
         </div>
+        {hero.reassurance && (
+          <ul class="reassure">
+            {hero.reassurance.split('·').map((r) => <li set:html={fmt(r.trim(), vars)} />)}
+          </ul>
+        )}
+        {hero.note && <p class="caption hero-note" set:html={fmt(hero.note, vars)} />}
       </div>
     </div>
 
@@ -41,12 +45,12 @@ const { hero, keyPoints, price, priceOld, priceNote, launchDate, delay, marquee,
       <div class="hud hud-score float">
         <span class="hud-k">Votre score</span>
         <ScoreGauge value={hero.scoreExample} size={132} />
-        <span class="hud-note">{hero.scoreLabel} · exemple</span>
+        {hero.scoreLabel && <span class="hud-note">{hero.scoreLabel}</span>}
       </div>
       <div class="hud hud-bact float float-2">
-        <span class="hud-k">Maladie parodontale</span>
-        <span class="hud-v">1 sur 2</span>
-        <span class="hud-note">adultes concernés</span>
+        <span class="hud-k">Microbiote oral</span>
+        <span class="hud-v">700+</span>
+        <span class="hud-note">espèces bactériennes</span>
       </div>
     </div>
   </div>
@@ -54,21 +58,12 @@ const { hero, keyPoints, price, priceOld, priceNote, launchDate, delay, marquee,
   <div class="container kpis-wrap">
     <Kpis items={keyPoints} vars={vars} hot={0} />
   </div>
-  {
-    marquee.length > 0 && (
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          {[0, 1].map(() => marquee.map((m) => <span class="marquee-item" set:html={fmt(m, vars)} />))}
-        </div>
-      </div>
-    )
-  }
 </section>
 
 <style>
   .kpis-wrap { margin-top: 56px; padding-bottom: 72px; }
   @media (max-width: 640px) { .kpis-wrap { margin-top: 24px; padding-bottom: 48px; } }
-  .hero { position: relative; isolation: isolate; margin-top: -86px; padding-top: 140px; overflow: hidden; }
+  .hero { position: relative; isolation: isolate; margin-top: -86px; padding-top: 128px; overflow: hidden; }
 
   /* Aurore : trois halos rose et poudré qui dérivent lentement */
   .aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
@@ -98,7 +93,11 @@ const { hero, keyPoints, price, priceOld, priceNote, launchDate, delay, marquee,
 
   h1 { font-size: clamp(42px, 6.2vw, 92px); }
   .tagline { margin-top: 26px; font-size: 21px; font-weight: 400; line-height: 1.45; color: var(--fg); max-width: 30em; }
-  .hero-text { margin-top: 14px; max-width: 34em; }
+  .hero-text { margin-top: 14px; max-width: 34em; display: grid; gap: 12px; }
+  .reassure { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .reassure li { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--fg); }
+  .reassure li::before { content: ''; width: 14px; height: 14px; flex: none; border-radius: 50%; background: var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .hero-note { margin-top: -8px; max-width: 34em; }
   .buy { margin-top: 34px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
   .price { display: flex; align-items: baseline; gap: 10px; }
   .price-value { font-family: var(--font-display); font-size: 44px; line-height: 1; letter-spacing: 0.02em; color: var(--fg); }

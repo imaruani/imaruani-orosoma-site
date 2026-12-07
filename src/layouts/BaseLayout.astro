@@ -64,7 +64,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer home={home} />
     <script>
       import '../scripts/fx';
       import '../scripts/reveal';

@@ -13,6 +13,7 @@ import { z } from 'astro/zod';
  */
 
 const cta = z.object({ label: z.string(), href: z.string() });
+const optionalCta = z.object({ label: z.string().default(''), href: z.string().default('') }).optional();
 // Icône facultative (voir src/components/Icon.astro pour la liste des noms).
 const icon = z.string().default('');
 const stat = z.object({ value: z.string(), label: z.string(), text: z.string().default(''), icon });
@@ -41,6 +42,13 @@ const settings = defineCollection({
     disclaimer: z.string(),
     nav: z.array(cta),
     headerCta: cta,
+    // Bandeau d'annonce tout en haut de la page (vide = masqué)
+    announcement: z.string().default(''),
+    announcementHref: z.string().default(''),
+    brandDescription: z.string().default(''),
+    footerNav: z.array(cta).default([]),
+    // false : avant le lancement (liste d'attente) ; true : section finale « Commander »
+    launched: z.boolean().default(false),
   }),
 });
 
@@ -52,14 +60,14 @@ const home = defineCollection({
         title: z.string(),
         tagline: z.string(),
         text: z.string(),
-        priceLabel: z.string().default(''),
         // Exemple de score affiché dans la jauge du hero (toujours présenté comme un exemple)
-        scoreExample: z.number().min(0).max(100).default(72),
+        scoreExample: z.number().min(0).max(100).default(54),
         scoreLabel: z.string().default(''),
         primaryCta: cta,
         secondaryCta: cta,
+        reassurance: z.string().default(''),
+        note: z.string().default(''),
         carouselLabel: z.string(),
-        marquee: z.array(z.string()).default([]),
         slides: z
           .array(
             z.object({
@@ -85,24 +93,69 @@ const home = defineCollection({
       }),
       keyPoints: z.array(stat),
       oralHealth: z.object({
+        eyebrow: z.string().default(''),
         title: z.string(),
         intro: z.string(),
-        didYouKnowTitle: z.string(),
-        didYouKnow: z.array(point).min(1),
-        whyTitle: z.string(),
-        why: z.array(point),
+        stagesTitle: z.string().default(''),
+        stages: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
         note: z.string().default(''),
         noteUrl: z.string().default(''),
+      }),
+      systemic: z.object({
+        eyebrow: z.string().default(''),
+        title: z.string(),
+        intro: z.string(),
+        linkLabel: z.string().default(''),
+        items: z.array(point),
+        closing: z.string().default(''),
+        note: z.string().default(''),
+      }),
+      signs: z
+        .object({
+          eyebrow: z.string().default(''),
+          title: z.string(),
+          intro: z.string().default(''),
+          items: z.array(z.object({ question: z.string(), answer: z.string() })),
+          noSymptomTitle: z.string().default(''),
+          noSymptomText: z.string().default(''),
+          cta: cta.optional(),
+          note: z.string().default(''),
+        })
+        .optional(),
+      microbiome: z.object({
+        eyebrow: z.string().default(''),
+        title: z.string(),
+        intro: z.string(),
+        listTitle: z.string().default(''),
+        list: z.array(z.string()).default([]),
+      }),
+      medical: z
+        .object({
+          eyebrow: z.string().default(''),
+          title: z.string(),
+          intro: z.string(),
+          points: z.array(z.object({ title: z.string(), text: z.string() })),
+          tester: z.string().default(''),
+          // Bouton affiché seulement si un lien est renseigné
+          cta: optionalCta,
+          note: z.string().default(''),
+        })
+        .optional(),
+      technology: z.object({
+        eyebrow: z.string().default(''),
+        title: z.string(),
+        intro: z.string(),
+        steps: z.array(z.object({ title: z.string(), text: z.string() })),
+        tags: z.string().default(''),
       }),
       product: z.object({
         eyebrow: z.string().default(''),
         name: z.string(),
-        subtitle: z.string(),
+        subtitle: z.string().default(''),
         description: z.string(),
         image: optionalImage(image),
         imageAlt: z.string(),
         imageLabel: z.string(),
-        priceLabel: z.string().default(''),
         cta,
         pilotNote: z.string(),
         highlights: z.array(stat),
@@ -114,9 +167,14 @@ const home = defineCollection({
           eyebrow: z.string().default(''),
           title: z.string(),
           text: z.string(),
+          scoreTitle: z.string().default(''),
+          scoreText: z.string().default(''),
+          example: z.number().min(0).max(100).default(54),
+          dimensionsTitle: z.string().default(''),
+          dimensions: z.array(z.object({ title: z.string(), text: z.string(), level: z.string().default('') })),
+          details: z.array(z.object({ title: z.string(), text: z.string(), image: optionalImage(image), placeholder: z.string().default('') })).default([]),
+          cta: optionalCta,
           note: z.string().default(''),
-          axes: z.array(z.string()).default([]),
-          levels: z.array(z.object({ range: z.string(), label: z.string(), text: z.string(), example: z.number().min(0).max(100), axisLevels: z.array(z.string()).default([]) })).min(1),
         })
         .optional(),
       journey: z.object({
@@ -132,6 +190,14 @@ const home = defineCollection({
           note: z.string().default(''),
         }),
       }),
+      followup: z.object({
+        eyebrow: z.string().default(''),
+        title: z.string(),
+        intro: z.string(),
+        steps: z.array(z.object({ time: z.string().default(''), title: z.string(), text: z.string() })),
+        image: optionalImage(image),
+        placeholder: z.string().default(''),
+      }),
       science: z.object({
         eyebrow: z.string().default(''),
         title: z.string(),
@@ -144,35 +210,9 @@ const home = defineCollection({
           photo: optionalImage(image),
           photoAlt: z.string(),
         }),
+        pointsTitle: z.string().default(''),
         points: z.array(point),
       }),
-      manifesto: z
-        .object({
-          eyebrow: z.string().default(''),
-          text: z.string(),
-          highlight: z.array(z.string()).default([]),
-          reasonsTitle: z.string().default(''),
-          reasons: z.array(point).default([]),
-        })
-        .optional(),
-      medical: z
-        .object({
-          title: z.string(),
-          intro: z.string(),
-          points: z.array(z.object({ title: z.string(), text: z.string() })),
-          tester: z.string().default(''),
-          note: z.string().default(''),
-        })
-        .optional(),
-      signs: z
-        .object({
-          title: z.string(),
-          intro: z.string(),
-          note: z.string().default(''),
-          cta: cta.optional(),
-          items: z.array(z.object({ question: z.string(), answer: z.string() })),
-        })
-        .optional(),
       faq: z.object({
         eyebrow: z.string().default(''),
         title: z.string(),
@@ -184,6 +224,7 @@ const home = defineCollection({
         eyebrow: z.string().default(''),
         title: z.string(),
         text: z.string(),
+        priceNote: z.string().default(''),
         emailLabel: z.string(),
         emailPlaceholder: z.string(),
         consentText: z.string(),
@@ -197,6 +238,14 @@ const home = defineCollection({
         errorNetwork: z.string(),
         errorRateLimit: z.string(),
         note: z.string().default(''),
+      }),
+      finalCta: z.object({
+        title: z.string(),
+        text: z.string(),
+        offer: z.string().default(''),
+        standard: z.string().default(''),
+        cta,
+        reassurance: z.string().default(''),
       }),
     }),
 });
@@ -247,7 +296,7 @@ const block = (image: any) =>
     z.object({
       type: z.literal('section'),
       // Réutilise une section de la page d'accueil
-      name: z.enum(['product', 'signs', 'score', 'journey', 'science', 'faq', 'waitlist', 'reasons', 'kpis']),
+      name: z.enum(['product', 'signs', 'score', 'journey', 'science', 'faq', 'waitlist', 'kpis']),
     }),
   ]);
 

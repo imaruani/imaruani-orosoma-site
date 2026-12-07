@@ -1,0 +1,63 @@
+---
+/**
+ * Le microbiote oral : un écosystème, la dysbiose, et ce que l'analyse révèle.
+ * Visuel : le nuage de particules (même animation que le hero).
+ */
+import type { CollectionEntry } from 'astro:content';
+import { fmt, paragraphs, type Vars } from '../lib/text';
+
+interface Props { data: CollectionEntry<'home'>['data']['microbiome']; vars: Vars }
+const { data, vars } = Astro.props;
+---
+
+<section class="section band theme-navy navy-2 microbiome" id="microbiote" aria-labelledby="micro-title">
+  <div class="container grid">
+    <div class="copy" data-reveal>
+      {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+      <h2 id="micro-title" set:html={fmt(data.title, vars)} />
+      <div class="intro muted">
+        {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
+      </div>
+    </div>
+    <div class="side" data-reveal>
+      <div class="orb" aria-hidden="true">
+        <canvas class="sphere" data-sphere></canvas>
+      </div>
+      {
+        data.list.length > 0 && (
+          <div class="reveal-card">
+            {data.listTitle && <h3 set:html={fmt(data.listTitle, vars)} />}
+            <ol>
+              {data.list.map((li, i) => (
+                <li>
+                  <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span set:html={fmt(li, vars)} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .copy h2 { font-size: clamp(32px, 3.8vw, 54px); }
+  .intro { margin-top: 28px; display: grid; gap: 16px; max-width: 34em; font-size: calc(var(--fs-body) + 1px); }
+  .side { position: relative; }
+  .orb { position: absolute; inset: -12% -8% auto auto; width: 70%; aspect-ratio: 1; opacity: 0.85; pointer-events: none; }
+  .orb canvas { width: 100%; height: 100%; display: block; }
+  .reveal-card { position: relative; margin-top: 34%; padding: 32px; border-radius: var(--radius); border: 1px solid var(--edge-strong); background: rgb(0 24 44 / 0.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .reveal-card h3 { font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.45; }
+  .reveal-card ol { margin-top: 18px; display: grid; }
+  .reveal-card li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; padding: 14px 0; border-top: 1px solid var(--edge); color: var(--fg); }
+  .n { font-family: var(--font-display); color: var(--rose); }
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: 1fr; gap: 40px; }
+    .orb { width: 52%; inset: -20% 0 auto auto; }
+    .reveal-card { margin-top: 22%; }
+  }
+  @media (max-width: 640px) { .reveal-card { padding: 22px 18px; } }
+</style>

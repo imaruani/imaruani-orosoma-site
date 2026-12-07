@@ -1,50 +1,77 @@
 ---
 /**
- * « Les signaux à ne pas ignorer » : des signes concrets du quotidien,
- * chacun s'ouvre sur une courte explication.
+ * « À qui s'adresse le test ? » : les signes du quotidien en cartes,
+ * puis l'encart pour les personnes sans symptôme.
  */
 import type { CollectionEntry } from 'astro:content';
-import Accordion from './Accordion.astro';
-import { fmt, type Vars } from '../lib/text';
+import { fmt, paragraphs, type Vars } from '../lib/text';
 
 interface Props { data?: CollectionEntry<'home'>['data']['signs']; vars: Vars }
 const { data, vars } = Astro.props;
-const items = data ? data.items.map((i) => ({ title: i.question, text: i.answer })) : [];
 ---
 
 {
   data && (
-    <section class="section band theme-navy signs" id="signes" aria-labelledby="signs-title">
-      <div class="container grid">
+    <section class="section band theme-light signs" id="signes" aria-labelledby="signs-title">
+      <div class="container">
         <div class="head" data-reveal>
+          {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
           <h2 id="signs-title" set:html={fmt(data.title, vars)} />
-          <p class="lead intro" set:html={fmt(data.intro, vars)} />
-          {data.cta && <a class="btn btn-primary" href={data.cta.href}>{data.cta.label}</a>}
-          {data.note && <p class="caption note" set:html={fmt(data.note, vars)} />}
         </div>
-        <div class="list" data-reveal>
-          <Accordion id="signs" items={items} vars={vars} mode="collapsible" />
-        </div>
+
+        <ul class="cards" data-stagger>
+          {data.items.map((it) => (
+            <li class="card-sign">
+              <span class="dot" aria-hidden="true" />
+              <h3 set:html={fmt(it.question, vars)} />
+              <p set:html={fmt(it.answer, vars)} />
+            </li>
+          ))}
+        </ul>
+        {data.intro && <p class="lead after" data-reveal set:html={fmt(data.intro, vars)} />}
+
+        {(data.noSymptomTitle || data.cta) && (
+          <div class="nosym theme-navy" data-reveal>
+            <div>
+              {data.noSymptomTitle && <h3 class="nosym-title" set:html={fmt(data.noSymptomTitle, vars)} />}
+              <div class="nosym-text">
+                {paragraphs(data.noSymptomText).map((p) => <p set:html={fmt(p, vars)} />)}
+              </div>
+            </div>
+            <div class="nosym-cta">
+              {data.cta && <a class="btn btn-primary" href={data.cta.href}>{data.cta.label}</a>}
+              {data.note && <p class="caption" set:html={fmt(data.note, vars)} />}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )
 }
 
 <style>
-  .grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 80px; align-items: start; }
-  .head { position: sticky; top: calc(var(--header-h) + 48px); display: grid; justify-items: start; gap: 24px; }
-  .intro { max-width: 30em; }
-  .note { max-width: 32em; }
-  .list :global(.accordion-trigger) { font-size: 19px; min-height: 72px; }
-  .list :global(.accordion-label) { display: inline-flex; align-items: center; gap: 14px; }
-  .list :global(.accordion-label)::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 4px rgb(254 44 119 / 0.18); }
-  .list :global(.accordion-panel-inner) { padding-left: 22px; }
+  .head { max-width: 860px; }
+  .head h2 { font-size: clamp(32px, 4vw, 56px); }
+  .cards { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .card-sign { display: grid; gap: 10px; align-content: start; padding: 28px 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
+  .card-sign:hover { border-color: var(--rose); transform: translateY(-3px); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 5px rgb(254 44 119 / 0.16); margin-bottom: 8px; }
+  .card-sign h3 { font-size: 22px; line-height: 1.2; }
+  .card-sign p { font-size: 15.5px; color: var(--fg-2); }
+  .after { margin-top: 28px; max-width: 46em; }
+
+  .nosym { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 48px; border-radius: var(--radius); background: var(--blue); color: var(--fg); }
+  .nosym-title { font-size: clamp(26px, 2.8vw, 38px); color: var(--fg); }
+  .nosym-text { margin-top: 16px; display: grid; gap: 10px; color: var(--fg-2); max-width: 36em; }
+  .nosym-cta { display: grid; gap: 14px; justify-items: start; }
   @media (max-width: 1024px) {
-    .grid { grid-template-columns: 1fr; gap: 40px; }
-    .head { position: static; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nosym { grid-template-columns: 1fr; gap: 28px; }
   }
   @media (max-width: 640px) {
-    .head :global(.btn) { width: 100%; }
-    .list :global(.accordion-trigger) { font-size: 17px; }
+    .cards { grid-template-columns: 1fr; margin-top: 32px; }
+    .card-sign { padding: 22px 20px; }
+    .nosym { padding: 28px 22px; }
+    .nosym-cta, .nosym-cta :global(.btn) { width: 100%; }
   }
 </style>

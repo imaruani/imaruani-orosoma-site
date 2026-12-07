@@ -1,150 +1,131 @@
 ---
+/**
+ * Vos résultats : le score de 0 à 100, les dimensions du bilan (écran d'exemple),
+ * puis le détail des bactéries et les recommandations.
+ */
 import type { CollectionEntry } from 'astro:content';
 import ScoreGauge from './ScoreGauge.astro';
-import PulseLine from './PulseLine.astro';
-import { fmt, type Vars } from '../lib/text';
+import Visual from './Visual.astro';
+import { fmt, paragraphs, type Vars } from '../lib/text';
 
 interface Props { data?: CollectionEntry<'home'>['data']['score']; vars: Vars }
 const { data, vars } = Astro.props;
+// Nom court d'une dimension sur l'écran d'exemple (« Mauvaise haleine — Halitose » → « Halitose »).
+const short = (s: string) => s.split('—').pop()!.trim();
 ---
 
 {
   data && (
     <section class="section band theme-navy navy-2 score" id="score" aria-labelledby="score-title">
-      <div class="container grid">
-        <div class="copy" data-reveal>
+      <div class="container">
+        <div class="head" data-reveal>
           {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
           <h2 id="score-title" set:html={fmt(data.title, vars)} />
-          <PulseLine />
-          <p class="lead text" set:html={fmt(data.text, vars)} />
-          <div class="levels" role="radiogroup" aria-label="Zones de score" data-score-levels>
-            {data.levels.map((l, i) => (
-              <button
-                type="button"
-                class="level"
-                role="radio"
-                aria-checked={i === 0 ? 'true' : 'false'}
-                data-example={l.example}
-                data-label={l.label}
-                data-axes={JSON.stringify(l.axisLevels)}
-                tabindex={i === 0 ? 0 : -1}
-              >
-                <span class="range">{l.range}</span>
-                <span class="label">{l.label}</span>
-                <span class="ltext" set:html={fmt(l.text, vars)} />
-              </button>
-            ))}
+          <div class="lead text">
+            {paragraphs(data.text).map((p) => <p set:html={fmt(p, vars)} />)}
           </div>
         </div>
-        <div class="stage" data-reveal>
-          <div class="screen" aria-live="polite">
-            <p class="s-head"><span>Vos résultats</span><span class="s-tag">Exemple</span></p>
-            <ScoreGauge value={data.levels[0].example} size={240} id="score-gauge" />
-            <p class="s-level" data-score-label>{data.levels[0].label}</p>
-            {data.axes.length > 0 && (
+
+        <div class="grid">
+          <div class="copy" data-reveal>
+            {data.scoreTitle && <h3 class="sub" set:html={fmt(data.scoreTitle, vars)} />}
+            <div class="score-text muted">
+              {paragraphs(data.scoreText).map((p) => <p set:html={fmt(p, vars)} />)}
+            </div>
+            {data.dimensionsTitle && <h3 class="sub dims-title" set:html={fmt(data.dimensionsTitle, vars)} />}
+            <ul class="dims" data-stagger>
+              {data.dimensions.map((d) => (
+                <li>
+                  <h4 set:html={fmt(d.title, vars)} />
+                  <p set:html={fmt(d.text, vars)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="stage" data-reveal>
+            <div class="screen" aria-hidden="true">
+              <p class="s-head"><span>Vos résultats</span><span class="s-tag">Exemple</span></p>
+              <ScoreGauge value={data.example} size={220} />
               <ul class="axes">
-                {data.axes.map((a, i) => {
-                  const lv = data.levels[0].axisLevels[i] ?? '';
-                  return (
-                    <li>
-                      <span>{a}</span>
-                      <span class="pill" data-axis={i} data-lv={lv}>{lv}</span>
-                    </li>
-                  );
-                })}
+                {data.dimensions.map((d) => (
+                  <li>
+                    <span>{short(d.title)}</span>
+                    {d.level && <span class="pill" data-lv={d.level}>{d.level}</span>}
+                  </li>
+                ))}
               </ul>
-            )}
+            </div>
+            {data.note && <p class="caption note" set:html={fmt(data.note, vars)} />}
           </div>
-          {data.note && <p class="caption note" set:html={fmt(data.note, vars)} />}
         </div>
+
+        {data.details.length > 0 && (
+          <ul class="details" data-stagger>
+            {data.details.map((d) => (
+              <li class="detail">
+                <div class="d-copy">
+                  <h3 set:html={fmt(d.title, vars)} />
+                  <p class="muted" set:html={fmt(d.text, vars)} />
+                </div>
+                <Visual image={d.image} alt={d.title} placeholder={d.placeholder} ratio="16 / 10" class="d-visual" sizes="(max-width: 760px) 100vw, 600px" />
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {data.cta?.href && data.cta.label && (
+          <p class="cta-row" data-reveal><a class="btn btn-secondary" href={data.cta.href}>{data.cta.label}</a></p>
+        )}
       </div>
     </section>
   )
 }
 
 <style>
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
-  .text { margin-top: 22px; max-width: 32em; }
-  .levels { margin-top: 32px; display: grid; gap: 10px; }
-  .level {
-    display: grid;
-    grid-template-columns: 96px 130px minmax(0, 1fr);
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-    min-height: 60px;
-    padding: 14px 18px;
-    border: 1px solid rgb(255 255 255 / 0.14);
-    border-radius: var(--radius);
-    background: rgb(255 255 255 / 0.04);
-    color: var(--white);
-    text-align: left;
-    cursor: pointer;
-    transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease);
-  }
-  .level:hover { border-color: var(--rose); }
-  .level[aria-checked='true'] { background: rgb(254 44 119 / 0.14); border-color: var(--rose); }
-  .range { font-family: var(--font-display); font-size: 18px; color: var(--rose); white-space: nowrap; }
-  .label { font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); }
-  .ltext { font-size: 15px; color: rgb(255 255 255 / 0.75); }
-  .stage { position: relative; display: grid; justify-items: center; gap: 16px; padding: 56px 32px 40px; border-radius: var(--radius); background: radial-gradient(60% 60% at 50% 70%, rgb(254 44 119 / 0.25), transparent 70%), rgb(255 255 255 / 0.04); border: 1px solid rgb(255 255 255 / 0.12); }
-  .stage :global(.g-track) { stroke: rgb(255 255 255 / 0.14); }
-  .stage :global(.g-fill) { filter: drop-shadow(0 0 10px rgb(254 44 119 / 0.7)); }
-  .stage :global(.g-value) { color: var(--white); }
-  .stage :global(.g-sur), .stage :global(.g-label) { color: rgb(255 255 255 / 0.75); }
-  .score :global(.pulse-line) { color: var(--rose); }
+  .head { max-width: 860px; }
+  .head h2 { font-size: clamp(32px, 3.8vw, 54px); }
+  .text { margin-top: 22px; display: grid; gap: 12px; }
+  .grid { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 72px; align-items: start; }
+  .sub { font-size: clamp(24px, 2.4vw, 32px); }
+  .score-text { margin-top: 14px; display: grid; gap: 10px; max-width: 34em; }
+  .dims-title { margin-top: 48px; }
+  .dims { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+  .dims li { padding: 20px 0; border-top: 1px solid var(--edge); }
+  .dims h4 { font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.35; color: var(--fg); }
+  .dims h4::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--rose); vertical-align: middle; }
+  .dims p { margin-top: 6px; font-size: 14.5px; color: var(--fg-2); }
+
+  .stage { position: sticky; top: calc(var(--header-h) + 40px); display: grid; justify-items: center; gap: 16px; padding: 48px 28px 32px; border-radius: var(--radius); background: radial-gradient(60% 60% at 50% 70%, rgb(254 44 119 / 0.25), transparent 70%), rgb(255 255 255 / 0.04); border: 1px solid rgb(255 255 255 / 0.12); }
   .note { text-align: center; }
-  @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
-  @media (max-width: 640px) {
-    .level { grid-template-columns: 1fr; gap: 4px; }
-    .stage { padding: 36px 16px 28px; }
-  }
-  .screen { width: min(380px, 100%); display: grid; justify-items: center; gap: 14px; padding: 26px 24px 22px; border-radius: 28px; background: var(--white); color: var(--blue); box-shadow: 0 40px 90px -40px rgb(254 44 119 / 0.6); }
+  .screen { width: min(360px, 100%); display: grid; justify-items: center; gap: 12px; padding: 24px 22px 20px; border-radius: 28px; background: var(--white); color: var(--blue); box-shadow: 0 40px 90px -40px rgb(254 44 119 / 0.6); }
   .s-head { width: 100%; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-display); font-size: 17px; letter-spacing: 0.04em; }
   .s-tag { font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #f4f6f8; color: #4a5866; }
-  .stage .screen :global(.g-track) { stroke: #e3e7eb; }
-  .stage .screen :global(.g-fill) { filter: none; }
-  .stage .screen :global(.g-value) { color: var(--blue); }
-  .stage .screen :global(.g-sur) { color: #4a5866; }
-  .s-level { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose-ink); }
+  .screen :global(.g-track) { stroke: #e3e7eb; }
+  .screen :global(.g-value) { color: var(--blue); }
+  .screen :global(.g-sur) { color: #4a5866; }
   .axes { width: 100%; display: grid; gap: 6px; margin-top: 4px; }
-  .axes li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: #f6f7f9; font-size: 14px; font-weight: 500; }
+  .axes li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 12px; background: #f6f7f9; font-size: 13.5px; font-weight: 500; }
   .pill { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; background: #e8f4ee; color: #1f6b45; }
   .pill[data-lv='Modéré'] { background: #fdf1dd; color: #8a5300; }
   .pill[data-lv='Élevé'] { background: #fde3ec; color: #b0003a; }
-</style>
 
-<script>
-  import { setGauge } from '../scripts/fx';
-  document.querySelectorAll<HTMLElement>('[data-score-levels]').forEach((group) => {
-    const gauge = document.getElementById('score-gauge');
-    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('.level'));
-    const select = (btn: HTMLButtonElement, focus = false) => {
-      buttons.forEach((b) => {
-        const on = b === btn;
-        b.setAttribute('aria-checked', String(on));
-        b.tabIndex = on ? 0 : -1;
-      });
-      if (focus) btn.focus();
-      const v = Number(btn.dataset.example);
-      if (gauge) { gauge.dataset.target = String(v); setGauge(gauge, v); }
-      const label = document.querySelector<HTMLElement>('[data-score-label]');
-      if (label) label.textContent = btn.dataset.label ?? '';
-      const levels: string[] = JSON.parse(btn.dataset.axes || '[]');
-      document.querySelectorAll<HTMLElement>('[data-axis]').forEach((pill) => {
-        const lv = levels[Number(pill.dataset.axis)] ?? '';
-        pill.textContent = lv;
-        pill.dataset.lv = lv;
-      });
-    };
-    buttons.forEach((b, i) => {
-      b.addEventListener('click', () => select(b));
-      b.addEventListener('keydown', (e) => {
-        if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
-        e.preventDefault();
-        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
-        select(buttons[(i + d + buttons.length) % buttons.length], true);
-      });
-    });
-  });
-</script>
+  .details { margin-top: 80px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .detail { display: grid; gap: 24px; align-content: start; padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); }
+  .detail h3 { font-size: 24px; line-height: 1.2; }
+  .detail p { margin-top: 10px; font-size: 15.5px; }
+  .detail :global(.d-visual) { border: 1px dashed var(--edge-strong); }
+  .cta-row { margin-top: 40px; text-align: center; }
+
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: 1fr; gap: 40px; }
+    .stage { position: static; }
+    .details { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .dims { grid-template-columns: 1fr; }
+    .stage { padding: 32px 14px 24px; }
+    .detail { padding: 20px; }
+    .details { margin-top: 48px; }
+  }
+</style>

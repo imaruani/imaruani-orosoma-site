@@ -1,35 +1,35 @@
 {
   "brand": "Orosoma",
-  "baseline": "Mesurer · Prévenir · Durer",
-  "seoTitle": "Orosoma · La prise de sang de votre santé orale",
-  "seoDescription": "1 adulte sur 2 a une maladie des gencives sans le savoir. Orosoma mesure en laboratoire les bactéries de la maladie parodontale, à partir d'un peu de salive prélevée chez vous, et vous donne un score de risque de 0 à 100.",
+  "baseline": "Comprendre. Prévenir. Préserver.",
+  "seoTitle": "Orosoma — Test salivaire et analyse du microbiote oral",
+  "seoDescription": "Analysez votre microbiote oral grâce à un test à domicile. Séquençage ADN, bilan personnalisé et prévention des maladies parodontales.",
   "price": "195 €",
   "priceOld": "210 €",
-  "priceNote": "Prix de lancement",
+  "priceNote": "Founding Members",
   "launchDate": "15 décembre",
   "shipDate": "20 janvier",
-  "resultsDelay": "10 jours",
+  "resultsDelay": "21 jours ouvrés",
   "contactEmail": "[adresse e-mail de contact]",
   "instagramUrl": "#",
   "linkedinUrl": "#",
-  "copyright": "© 2027 Orosoma.",
-  "disclaimer": "Ce test est un outil de prévention et ne constitue pas un diagnostic médical.",
+  "copyright": "© 2027 Orosoma. Tous droits réservés.",
+  "disclaimer": "Le test Orosoma apporte des informations biologiques complémentaires et ne se substitue pas à un examen clinique, à un diagnostic ou à une prise en charge médicale.",
   "nav": [
     {
-      "label": "La maladie",
-      "href": "#probleme"
+      "label": "Pourquoi se tester",
+      "href": "#signes"
     },
     {
-      "label": "La parodontie",
-      "href": "#parodontie"
-    },
-    {
-      "label": "Le test",
+      "label": "Notre test",
       "href": "#offres"
     },
     {
-      "label": "Le score",
+      "label": "Vos résultats",
       "href": "#score"
+    },
+    {
+      "label": "Notre science",
+      "href": "#technologie"
     },
     {
       "label": "FAQ",
@@ -37,7 +37,29 @@
     }
   ],
   "headerCta": {
-    "label": "Réserver ma place",
+    "label": "Commander mon test",
     "href": "#liste"
-  }
+  },
+  "announcement": "Devenez Founding Member — Découvrez notre premier test au tarif exclusif de {prix}.",
+  "announcementHref": "#liste",
+  "brandDescription": "Orosoma propose une analyse du microbiote oral à domicile pour mieux comprendre les mécanismes bactériens associés aux maladies bucco-dentaires, agir en prévention et suivre leur évolution.",
+  "footerNav": [
+    {
+      "label": "Notre test",
+      "href": "#offres"
+    },
+    {
+      "label": "Notre science",
+      "href": "#technologie"
+    },
+    {
+      "label": "La maladie parodontale",
+      "href": "#probleme"
+    },
+    {
+      "label": "FAQ",
+      "href": "#faq"
+    }
+  ],
+  "launched": false
 }

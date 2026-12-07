@@ -2,14 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import OralHealth from '../components/OralHealth.astro';
+import Systemic from '../components/Systemic.astro';
+import Signs from '../components/Signs.astro';
+import Microbiome from '../components/Microbiome.astro';
+import Medical from '../components/Medical.astro';
+import Technology from '../components/Technology.astro';
 import Product from '../components/Product.astro';
+import ScoreSection from '../components/ScoreSection.astro';
 import Journey from '../components/Journey.astro';
+import Followup from '../components/Followup.astro';
 import Science from '../components/Science.astro';
 import Faq from '../components/Faq.astro';
-import ScoreSection from '../components/ScoreSection.astro';
-import Signs from '../components/Signs.astro';
-import Medical from '../components/Medical.astro';
 import Waitlist from '../components/Waitlist.astro';
+import FinalCta from '../components/FinalCta.astro';
 import { interpolate, loadSite } from '../lib/text';
 
 const { settings, home, vars } = await loadSite();
@@ -24,34 +29,26 @@ const jsonLd = [
     '@type': 'FAQPage',
     mainEntity: home.faq.items.map((i) => ({
       '@type': 'Question',
-      name: i.question,
+      name: interpolate(i.question, vars),
       acceptedAnswer: { '@type': 'Answer', text: interpolate(i.answer, vars) },
     })),
   },
 ];
+const price = { price: settings.price, priceOld: settings.priceOld, priceNote: settings.priceNote };
 ---
 
 <BaseLayout home>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <Hero
-    hero={home.hero}
-    keyPoints={home.keyPoints}
-    price={settings.price}
-    priceOld={settings.priceOld}
-    priceNote={settings.priceNote}
-    launchDate={settings.launchDate}
-    delay={settings.resultsDelay}
-    marquee={home.hero.marquee}
-    vars={vars}
-  />
+  <Hero hero={home.hero} keyPoints={home.keyPoints} {...price} vars={vars} />
   <OralHealth data={home.oralHealth} vars={vars} />
+  <Systemic data={home.systemic} vars={vars} />
   <Signs data={home.signs} vars={vars} />
+  <Microbiome data={home.microbiome} vars={vars} />
   <Medical data={home.medical} vars={vars} />
+  <Technology data={home.technology} vars={vars} />
   <Product
     data={home.product}
-    price={settings.price}
-    priceOld={settings.priceOld}
-    priceNote={settings.priceNote}
+    {...price}
     brand={settings.brand}
     slides={home.hero.slides}
     carouselLabel={home.hero.carouselLabel}
@@ -60,7 +57,8 @@ const jsonLd = [
   />
   <ScoreSection data={home.score} vars={vars} />
   <Journey data={home.journey} brand={settings.brand} vars={vars} />
+  <Followup data={home.followup} vars={vars} />
   <Science data={home.science} vars={vars} />
   <Faq data={home.faq} contactHref={contactHref} vars={vars} />
-  <Waitlist data={home.waitlist} vars={vars} />
+  {settings.launched ? <FinalCta data={home.finalCta} vars={vars} /> : <Waitlist data={home.waitlist} vars={vars} {...price} />}
 </BaseLayout>

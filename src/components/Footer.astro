@@ -1,12 +1,16 @@
 ---
-import { loadSite } from '../lib/text';
+import { fmt, loadSite } from '../lib/text';
 import Logo from './Logo.astro';
 import PulseLine from './PulseLine.astro';
 
-const { settings } = await loadSite();
+const { settings, vars } = await loadSite();
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const anchor = (href: string) => (home || !href.startsWith('#') ? href : `/${href}`);
 const hasEmail = settings.contactEmail.includes('@') && !settings.contactEmail.startsWith('[');
+const contactHref = hasEmail ? `mailto:${settings.contactEmail}` : '/mentions-legales/#contact';
+const menu = [...settings.footerNav.map((l) => ({ label: l.label, href: anchor(l.href) })), { label: 'Contact', href: contactHref }];
 const links = [
-  { label: 'Contact', href: hasEmail ? `mailto:${settings.contactEmail}` : '/mentions-legales/#contact' },
   { label: 'Instagram', href: settings.instagramUrl, external: true },
   { label: 'LinkedIn', href: settings.linkedinUrl, external: true },
   { label: 'Mentions légales', href: '/mentions-legales/' },
@@ -19,10 +23,17 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container">
     <div class="top">
-      <div>
-        <a class="logo" href="/" ><Logo brand={settings.brand} sub={settings.baseline} negative size="lg" /></a>
+      <div class="brand">
+        <a class="logo" href="/" ><Logo brand={settings.brand} negative size="lg" /></a>
+        <p class="signature">{settings.baseline}</p>
+        {settings.brandDescription && <p class="desc" set:html={fmt(settings.brandDescription, vars)} />}
         <PulseLine />
       </div>
+      <nav aria-label="Menu de pied de page">
+        <ul class="links menu">
+          {menu.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
       <nav aria-label="Liens de pied de page">
         <ul class="links">
           {
@@ -43,7 +54,8 @@ const year = new Date().getFullYear();
     </div>
     <hr class="rule" />
     <div class="bottom">
-      <p class="disclaimer"><span>{settings.copyright || `© ${year} ${settings.brand}.`}</span> <span>{settings.disclaimer}</span></p>
+      <p class="disclaimer">{settings.disclaimer}</p>
+      <p class="disclaimer">{settings.copyright || `© ${year} ${settings.brand}.`}</p>
     </div>
   </div>
 </footer>
@@ -51,9 +63,12 @@ const year = new Date().getFullYear();
 <style>
   /* Thème nuit : bleu marine et rose */
   .site-footer { padding-block: 72px 40px; background: #000f1d; color: var(--white); border-top: 1px solid rgb(255 255 255 / 0.08); }
-  .top { display: flex; justify-content: space-between; gap: 48px; padding-bottom: 48px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1.3fr) auto auto; gap: 48px 64px; padding-bottom: 48px; }
+  .signature { margin-top: 18px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose); }
+  .desc { margin-top: 14px; max-width: 30em; font-size: 14.5px; line-height: 1.6; color: rgb(255 255 255 / 0.72); }
+  .links.menu { grid-template-columns: 1fr; }
   .logo { display: inline-flex; text-decoration: none; }
-  .links { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 48px; }
+  .links { display: grid; grid-template-columns: 1fr; gap: 4px; align-content: start; }
   .links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255 255 255 / 0.85); text-decoration: none; }
   .links a:hover { color: var(--rose); }
   .site-footer :global(.rule) { border-top-color: rgb(255 255 255 / 0.15); }
@@ -62,7 +77,7 @@ const year = new Date().getFullYear();
   .disclaimer { font-size: var(--fs-caption); color: rgb(255 255 255 / 0.75); }
   @media (max-width: 640px) {
     .site-footer { padding-block: 48px 32px; }
-    .top { flex-direction: column; gap: 24px; padding-bottom: 32px; }
+    .top { grid-template-columns: 1fr; gap: 24px; padding-bottom: 32px; }
     .links { grid-template-columns: 1fr; }
   }
 </style>
