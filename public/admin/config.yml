@@ -595,6 +595,37 @@ collections:
                   - name: "photoAlt"
                     label: "Description de la photo"
                     widget: "string"
+              - name: "clinic"
+                label: "Bloc clinique Sana Oris"
+                widget: "object"
+                required: false
+                collapsed: true
+                fields:
+                  - name: "eyebrow"
+                    label: "Petit titre au-dessus"
+                    widget: "string"
+                    required: false
+                  - name: "title"
+                    label: "Titre (*mot* en rose)"
+                    widget: "string"
+                    required: false
+                  - name: "text"
+                    label: "Texte"
+                    widget: "text"
+                    required: false
+                  - name: "cta"
+                    label: "Bouton"
+                    widget: "object"
+                    required: false
+                    fields:
+                      - name: "label"
+                        label: "Texte du bouton"
+                        widget: "string"
+                        required: false
+                      - name: "href"
+                        label: "Lien (URL de prise de rendez-vous)"
+                        widget: "string"
+                        required: false
               - name: "note"
                 label: "Mention"
                 widget: "text"

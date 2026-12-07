@@ -10,6 +10,10 @@ import { fmt, paragraphs, plain, type Vars } from '../lib/text';
 interface Props { data: CollectionEntry<'home'>['data']['science']; vars: Vars; compact?: boolean }
 const { data, vars } = Astro.props;
 const e = data.expert;
+const c = data.clinic;
+// Tant que le vrai lien n'est pas renseigné (placeholder entre crochets), le bouton reste inerte.
+const clinicHref = c?.cta?.href && /^(https?:|mailto:|tel:|#|\/)/.test(c.cta.href) ? c.cta.href : undefined;
+const external = clinicHref?.startsWith('http');
 ---
 
 <section class="section band theme-navy science" id="experts" aria-labelledby="science-title">
@@ -52,6 +56,27 @@ const e = data.expert;
         </div>
       </div>
     </article>
+    {c && c.title && (
+      <aside class="clinic" aria-labelledby="clinic-title" data-reveal>
+        <div class="clinic-copy">
+          {c.eyebrow && <p class="eyebrow clinic-eyebrow" set:html={fmt(c.eyebrow, vars)} />}
+          <h3 id="clinic-title" set:html={fmt(c.title, vars)} />
+          {c.text && <p class="clinic-text" set:html={fmt(c.text, vars)} />}
+        </div>
+        {c.cta?.label && (
+          <div class="clinic-action">
+            <a
+              class="btn btn-primary"
+              href={clinicHref ?? '#experts'}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener' : undefined}
+              set:html={fmt(c.cta.label, vars)}
+            />
+            {!clinicHref && c.cta.href && <span class="clinic-todo" set:html={fmt(c.cta.href, vars)} />}
+          </div>
+        )}
+      </aside>
+    )}
     {data.note && <p class="caption note" data-reveal set:html={fmt(data.note, vars)} />}
   </div>
 </section>
@@ -90,5 +115,15 @@ const e = data.expert;
     .expert-body h4 { font-size: 30px; }
     .expert-title { margin-top: 64px; }
     .tester { border-radius: var(--radius); }
+  }
+  .clinic { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 40px; align-items: center; padding: 44px 48px; border-radius: var(--radius); background: #FCEBF1; color: #00182C; }
+  .clinic h3 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; color: #00182C; }
+  .clinic-eyebrow { color: #FE2C77; }
+  .clinic-text { margin-top: 12px; font-size: 16px; line-height: 1.55; color: rgba(0, 24, 44, 0.75); max-width: 56ch; }
+  .clinic-action { display: grid; justify-items: center; gap: 10px; }
+  .clinic-todo { font-size: 12px; color: rgba(0, 24, 44, 0.6); }
+  @media (max-width: 760px) {
+    .clinic { grid-template-columns: 1fr; padding: 32px 24px; gap: 24px; }
+    .clinic-action { justify-items: stretch; text-align: center; }
   }
 </style>

@@ -165,6 +165,14 @@ const home = defineCollection({
           photo: optionalImage(image),
           photoAlt: z.string(),
         }),
+        clinic: z
+          .object({
+            eyebrow: z.string().default(''),
+            title: z.string().default(''),
+            text: z.string().default(''),
+            cta: optionalCta,
+          })
+          .optional(),
         note: z.string().default(''),
       }),
       faq: z.object({

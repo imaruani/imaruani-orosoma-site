@@ -126,7 +126,7 @@
       "Dents qui se déchaussent"
     ],
     "signsNote": "Aucun symptôme ? C'est justement le bon moment pour faire le point.",
-    "bodyTitle": "Vos gencives parlent pour *tout votre corps*.",
+    "bodyTitle": "Le miroir de votre *santé globale*.",
     "bodyIntro": "Les bactéries parodontales peuvent passer dans la circulation sanguine. La recherche étudie de près leurs liens avec plusieurs maladies chroniques.",
     "linkLabel": "Lire l'étude",
     "bodyItems": [
@@ -295,6 +295,15 @@
       "bio": "Formée à la parodontologie à New York University et à l'Institut international de parodontologie de Paris, le Dr Julie Demoulin consacre son activité à la prise en charge des maladies parodontales.\n\nElle apporte à {marque} son expertise clinique et sa connaissance des interactions entre le microbiote oral et la santé parodontale.",
       "photo": "../../assets/uploads/julie-demoulin.jpg",
       "photoAlt": "Portrait du Dr Julie Demoulin"
+    },
+    "clinic": {
+      "eyebrow": "Après votre bilan",
+      "title": "Passez du score au soin, chez *Sana Oris*.",
+      "text": "Vos résultats en main, prenez rendez-vous au pôle parodontie de la clinique Sana Oris : un examen complet et un plan de traitement adapté à votre profil.",
+      "cta": {
+        "label": "Prendre rendez-vous chez Sana Oris",
+        "href": "[lien de prise de rendez-vous Sana Oris]"
+      }
     },
     "note": "Le test ne pose pas de diagnostic : il oriente, le praticien examine."
   },
