@@ -6,9 +6,9 @@ import Product from '../components/Product.astro';
 import Journey from '../components/Journey.astro';
 import Science from '../components/Science.astro';
 import Faq from '../components/Faq.astro';
-import Manifesto from '../components/Manifesto.astro';
 import ScoreSection from '../components/ScoreSection.astro';
 import Signs from '../components/Signs.astro';
+import Medical from '../components/Medical.astro';
 import Waitlist from '../components/Waitlist.astro';
 import { interpolate, loadSite } from '../lib/text';
 
@@ -37,16 +37,21 @@ const jsonLd = [
     hero={home.hero}
     keyPoints={home.keyPoints}
     price={settings.price}
-    pilotDate={settings.pilotDate}
+    priceOld={settings.priceOld}
+    priceNote={settings.priceNote}
+    launchDate={settings.launchDate}
     delay={settings.resultsDelay}
     marquee={home.hero.marquee}
     vars={vars}
   />
   <OralHealth data={home.oralHealth} vars={vars} />
   <Signs data={home.signs} vars={vars} />
+  <Medical data={home.medical} vars={vars} />
   <Product
     data={home.product}
     price={settings.price}
+    priceOld={settings.priceOld}
+    priceNote={settings.priceNote}
     brand={settings.brand}
     slides={home.hero.slides}
     carouselLabel={home.hero.carouselLabel}
@@ -55,7 +60,6 @@ const jsonLd = [
   />
   <ScoreSection data={home.score} vars={vars} />
   <Journey data={home.journey} brand={settings.brand} vars={vars} />
-  <Manifesto data={home.manifesto} vars={vars} />
   <Science data={home.science} vars={vars} />
   <Faq data={home.faq} contactHref={contactHref} vars={vars} />
   <Waitlist data={home.waitlist} vars={vars} />

@@ -25,6 +25,8 @@ const { data, vars } = Astro.props;
                 role="radio"
                 aria-checked={i === 0 ? 'true' : 'false'}
                 data-example={l.example}
+                data-label={l.label}
+                data-axes={JSON.stringify(l.axisLevels)}
                 tabindex={i === 0 ? 0 : -1}
               >
                 <span class="range">{l.range}</span>
@@ -35,7 +37,24 @@ const { data, vars } = Astro.props;
           </div>
         </div>
         <div class="stage" data-reveal>
-          <ScoreGauge value={data.levels[0].example} size={300} label="Exemple de score" id="score-gauge" />
+          <div class="screen" aria-live="polite">
+            <p class="s-head"><span>Vos résultats</span><span class="s-tag">Exemple</span></p>
+            <ScoreGauge value={data.levels[0].example} size={240} id="score-gauge" />
+            <p class="s-level" data-score-label>{data.levels[0].label}</p>
+            {data.axes.length > 0 && (
+              <ul class="axes">
+                {data.axes.map((a, i) => {
+                  const lv = data.levels[0].axisLevels[i] ?? '';
+                  return (
+                    <li>
+                      <span>{a}</span>
+                      <span class="pill" data-axis={i} data-lv={lv}>{lv}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
           {data.note && <p class="caption note" set:html={fmt(data.note, vars)} />}
         </div>
       </div>
@@ -80,6 +99,19 @@ const { data, vars } = Astro.props;
     .level { grid-template-columns: 1fr; gap: 4px; }
     .stage { padding: 36px 16px 28px; }
   }
+  .screen { width: min(380px, 100%); display: grid; justify-items: center; gap: 14px; padding: 26px 24px 22px; border-radius: 28px; background: var(--white); color: var(--blue); box-shadow: 0 40px 90px -40px rgb(254 44 119 / 0.6); }
+  .s-head { width: 100%; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-display); font-size: 17px; letter-spacing: 0.04em; }
+  .s-tag { font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #f4f6f8; color: #4a5866; }
+  .stage .screen :global(.g-track) { stroke: #e3e7eb; }
+  .stage .screen :global(.g-fill) { filter: none; }
+  .stage .screen :global(.g-value) { color: var(--blue); }
+  .stage .screen :global(.g-sur) { color: #4a5866; }
+  .s-level { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose-ink); }
+  .axes { width: 100%; display: grid; gap: 6px; margin-top: 4px; }
+  .axes li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: #f6f7f9; font-size: 14px; font-weight: 500; }
+  .pill { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; background: #e8f4ee; color: #1f6b45; }
+  .pill[data-lv='Modéré'] { background: #fdf1dd; color: #8a5300; }
+  .pill[data-lv='Élevé'] { background: #fde3ec; color: #b0003a; }
 </style>
 
 <script>
@@ -96,6 +128,14 @@ const { data, vars } = Astro.props;
       if (focus) btn.focus();
       const v = Number(btn.dataset.example);
       if (gauge) { gauge.dataset.target = String(v); setGauge(gauge, v); }
+      const label = document.querySelector<HTMLElement>('[data-score-label]');
+      if (label) label.textContent = btn.dataset.label ?? '';
+      const levels: string[] = JSON.parse(btn.dataset.axes || '[]');
+      document.querySelectorAll<HTMLElement>('[data-axis]').forEach((pill) => {
+        const lv = levels[Number(pill.dataset.axis)] ?? '';
+        pill.textContent = lv;
+        pill.dataset.lv = lv;
+      });
     };
     buttons.forEach((b, i) => {
       b.addEventListener('click', () => select(b));

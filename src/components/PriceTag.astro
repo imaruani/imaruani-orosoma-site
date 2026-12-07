@@ -1,0 +1,21 @@
+---
+// Prix de lancement : ancien prix barré, nouveau prix, mention.
+interface Props { price: string; old?: string; note?: string; size?: 'md' | 'lg' }
+const { price, old, note, size = 'lg' } = Astro.props;
+---
+
+<p class:list={['price-tag', `is-${size}`]}>
+  {old && <s class="old"><span class="visually-hidden">Au lieu de </span>{old}</s>}
+  <span class="now">{price}</span>
+  {note && <span class="note">{note}</span>}
+</p>
+
+<style>
+  .price-tag { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .now { font-family: var(--font-display); line-height: 1; letter-spacing: 0.02em; color: var(--fg); }
+  .is-lg .now { font-size: 48px; }
+  .is-md .now { font-size: 42px; }
+  .old { font-family: var(--font-display); font-size: 26px; line-height: 1; color: var(--fg-3); text-decoration-thickness: 2px; text-decoration-color: var(--rose); }
+  .note { align-self: center; padding: 5px 12px; border-radius: 999px; background: var(--rose); color: var(--blue); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  @media (max-width: 640px) { .is-lg .now, .is-md .now { font-size: 38px; } .old { font-size: 22px; } }
+</style>

@@ -6,7 +6,7 @@ interface Props { data: CollectionEntry<'home'>['data']['oralHealth']; vars: Var
 const { data, vars } = Astro.props;
 ---
 
-<section class="section band theme-light oral" id="sante-orale" aria-labelledby="oral-title">
+<section class="section band theme-light oral" id="probleme" aria-labelledby="oral-title">
   <div class="container">
     <div class="two-col">
       <div class="lead-col" data-reveal>
@@ -14,6 +14,11 @@ const { data, vars } = Astro.props;
         <div class="intro">
           {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
         </div>
+        {data.note && (
+          <p class="footnote">
+            {data.noteUrl ? <a href={data.noteUrl} target="_blank" rel="noopener noreferrer" set:html={fmt(data.note, vars)} /> : <span set:html={fmt(data.note, vars)} />}
+          </p>
+        )}
       </div>
 
       <div class="dyk" data-reveal>
@@ -28,6 +33,12 @@ const { data, vars } = Astro.props;
               <li>
                 <h4 set:html={fmt(item.title, vars)} />
                 <p set:html={fmt(item.text, vars)} />
+                {item.source && (
+                  <p class="src">
+                    Source :{' '}
+                    {item.sourceUrl ? <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.source}<span class="visually-hidden"> (nouvelle fenêtre)</span></a> : item.source}
+                  </p>
+                )}
               </li>
             ))
           }
@@ -54,6 +65,10 @@ const { data, vars } = Astro.props;
 </section>
 
 <style>
+  .footnote { margin-top: 20px; font-size: 13px; color: var(--fg-3); max-width: 32em; }
+  .footnote a, .src a { color: inherit; text-underline-offset: 3px; }
+  .footnote a:hover, .src a:hover { color: var(--accent-text); }
+  .src { margin-top: 10px; font-size: 12.5px !important; color: var(--fg-3) !important; font-style: normal; }
   .more { margin-top: 32px; }
   .two-col { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 80px; align-items: start; }
   .lead-col { position: sticky; top: calc(var(--header-h) + 48px); }

@@ -201,3 +201,21 @@ public/admin/            Decap CMS
 - [ ] Brevo : créer la liste et le modèle de double opt-in, renseigner les variables Netlify, puis tester une inscription réelle.
 - [ ] Netlify : configurer le fournisseur OAuth GitHub pour `/admin`.
 - [ ] Tests manuels sur Safari iOS, Chrome et Firefox après déploiement.
+
+## Positionnement (retours de Shana, décembre 2026)
+
+« Nagumi, la prise de sang de votre santé orale. » Ton médical, pas bien-être. La page raconte, dans l'ordre :
+1. Accueil : la formule, l'accroche « 1 personne sur 2 », un exemple de score de risque.
+2. Le problème (`#probleme`) : une maladie bactérienne et silencieuse, et ses liens avec le diabète, les maladies cardiovasculaires et Alzheimer, avec leurs sources.
+3. Les signaux à surveiller (`#signes`).
+4. La réponse médicale (`#parodontie`) : la parodontie médicale, testée par le pôle parodontie de Sana Oris.
+5. La mesure (`#offres`, `#score`) : le test, et le score de risque (plus il est haut, plus le risque est élevé), avec des exemples d'écrans de résultats axe par axe.
+6. Le parcours (`#parcours`) : mesurer, comprendre, traiter, suivre à 6 mois.
+7. La preuve (`#science`) : laboratoire, board scientifique (Dr Julie Demoulin), données.
+8. FAQ et liste d'attente.
+
+Prix et dates dans les réglages : `price` (195 €), `priceOld` (210 €, barré), `priceNote` (« Prix de lancement »), `launchDate` (15 décembre), `shipDate` (20 janvier). Variables utilisables dans les textes : `{prix}`, `{prixBarre}`, `{lancement}`, `{livraison}`, `{delai}`, `{marque}`.
+
+Retirés : bandeau défilant, manifeste, « Pourquoi Nagumi », mention « 500+ bactéries », étude pilote sur 8 patients.
+
+Sources citées sur le site : Eke et al., J Dent Res 2012 (prévalence) ; Preshaw et al., Diabetologia 2012 (diabète) ; Sanz et al., J Clin Periodontol 2020 (cardiovasculaire) ; Dominy et al., Science Advances 2019 (Alzheimer).

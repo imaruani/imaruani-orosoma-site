@@ -1,10 +1,13 @@
 {
   "brand": "Nagumi",
   "baseline": "Mesurer · Prévenir · Durer",
-  "seoTitle": "Nagumi · Le test salivaire du microbiote oral",
-  "seoDescription": "Un simple test salivaire, à faire chez soi, pour analyser votre microbiote oral, obtenir votre score de risque de 0 à 100 et recevoir des recommandations validées par des chirurgiens-dentistes. Rejoignez la liste d'attente du pilote.",
+  "seoTitle": "Nagumi · La prise de sang de votre santé orale",
+  "seoDescription": "Nagumi est un examen biologique simple : un prélèvement de salive à la maison, analysé en laboratoire, pour mesurer les bactéries de la maladie parodontale et obtenir un score de risque de 0 à 100.",
   "price": "195 €",
-  "pilotDate": "février 2027",
+  "priceOld": "210 €",
+  "priceNote": "Prix de lancement",
+  "launchDate": "15 décembre",
+  "shipDate": "20 janvier",
   "resultsDelay": "10 jours",
   "contactEmail": "[adresse e-mail de contact]",
   "instagramUrl": "#",
@@ -13,20 +16,20 @@
   "disclaimer": "Ce test est un outil de prévention et ne constitue pas un diagnostic médical.",
   "nav": [
     {
+      "label": "La maladie",
+      "href": "#probleme"
+    },
+    {
+      "label": "La parodontie",
+      "href": "#parodontie"
+    },
+    {
       "label": "Le test",
       "href": "#offres"
     },
     {
-      "label": "Les signaux",
-      "href": "#signes"
-    },
-    {
-      "label": "Comment ça marche",
-      "href": "#parcours"
-    },
-    {
-      "label": "Notre science",
-      "href": "#science"
+      "label": "Le score",
+      "href": "#score"
     },
     {
       "label": "FAQ",
@@ -34,7 +37,7 @@
     }
   ],
   "headerCta": {
-    "label": "Rejoindre la liste d'attente",
+    "label": "Être prévenu de l'ouverture",
     "href": "#liste"
   }
 }

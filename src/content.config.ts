@@ -16,7 +16,7 @@ const cta = z.object({ label: z.string(), href: z.string() });
 // Icône facultative (voir src/components/Icon.astro pour la liste des noms).
 const icon = z.string().default('');
 const stat = z.object({ value: z.string(), label: z.string(), text: z.string().default(''), icon });
-const point = z.object({ title: z.string(), text: z.string(), icon });
+const point = z.object({ title: z.string(), text: z.string(), icon, source: z.string().default(''), sourceUrl: z.string().default('') });
 
 // Les champs image facultatifs : Decap écrit « "" » quand l'image est retirée.
 const optionalImage = (image: any) => z.union([image(), z.literal('')]).optional();
@@ -29,7 +29,10 @@ const settings = defineCollection({
     seoTitle: z.string(),
     seoDescription: z.string(),
     price: z.string(),
-    pilotDate: z.string(),
+    priceOld: z.string().default(''),
+    priceNote: z.string().default(''),
+    launchDate: z.string(),
+    shipDate: z.string(),
     resultsDelay: z.string(),
     contactEmail: z.string(),
     instagramUrl: z.string(),
@@ -52,6 +55,7 @@ const home = defineCollection({
         priceLabel: z.string().default(''),
         // Exemple de score affiché dans la jauge du hero (toujours présenté comme un exemple)
         scoreExample: z.number().min(0).max(100).default(72),
+        scoreLabel: z.string().default(''),
         primaryCta: cta,
         secondaryCta: cta,
         carouselLabel: z.string(),
@@ -87,6 +91,8 @@ const home = defineCollection({
         didYouKnow: z.array(point).min(1),
         whyTitle: z.string(),
         why: z.array(point),
+        note: z.string().default(''),
+        noteUrl: z.string().default(''),
       }),
       product: z.object({
         eyebrow: z.string().default(''),
@@ -109,7 +115,8 @@ const home = defineCollection({
           title: z.string(),
           text: z.string(),
           note: z.string().default(''),
-          levels: z.array(z.object({ range: z.string(), label: z.string(), text: z.string(), example: z.number().min(0).max(100) })).min(1),
+          axes: z.array(z.string()).default([]),
+          levels: z.array(z.object({ range: z.string(), label: z.string(), text: z.string(), example: z.number().min(0).max(100), axisLevels: z.array(z.string()).default([]) })).min(1),
         })
         .optional(),
       journey: z.object({
@@ -146,6 +153,15 @@ const home = defineCollection({
           highlight: z.array(z.string()).default([]),
           reasonsTitle: z.string().default(''),
           reasons: z.array(point).default([]),
+        })
+        .optional(),
+      medical: z
+        .object({
+          title: z.string(),
+          intro: z.string(),
+          points: z.array(z.object({ title: z.string(), text: z.string() })),
+          tester: z.string().default(''),
+          note: z.string().default(''),
         })
         .optional(),
       signs: z

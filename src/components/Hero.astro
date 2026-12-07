@@ -1,6 +1,7 @@
 ---
 import ScoreGauge from './ScoreGauge.astro';
 import Kpis from './Kpis.astro';
+import PriceTag from './PriceTag.astro';
 import { fmt, type Vars } from '../lib/text';
 import type { CollectionEntry } from 'astro:content';
 
@@ -8,24 +9,26 @@ interface Props {
   hero: CollectionEntry<'home'>['data']['hero'];
   keyPoints: { value: string; label: string; text: string; icon: string }[];
   price: string;
-  pilotDate: string;
+  priceOld: string;
+  priceNote: string;
+  launchDate: string;
   delay: string;
   marquee: string[];
   vars: Vars;
 }
-const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
+const { hero, keyPoints, price, priceOld, priceNote, launchDate, delay, marquee, vars } = Astro.props;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="badge"><span class="pulse" aria-hidden="true"></span>Liste d'attente ouverte · Pilote {pilotDate}</p>
+      <p class="badge"><span class="pulse" aria-hidden="true"></span>Ouverture le {launchDate}</p>
       <h1 id="hero-title" set:html={fmt(hero.title, vars)} />
       <p class="tagline" set:html={fmt(hero.tagline, vars)} />
       <p class="hero-text muted" set:html={fmt(hero.text, vars)} />
       <div class="buy">
-        <p class="price"><span class="price-value">{price}</span>{hero.priceLabel && <span class="caption">{hero.priceLabel}</span>}</p>
+        <PriceTag price={price} old={priceOld} note={priceNote} size="md" />
         <div class="actions">
           <a class="btn btn-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
           <a class="btn btn-secondary" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
@@ -38,27 +41,33 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
       <div class="hud hud-score float">
         <span class="hud-k">Votre score</span>
         <ScoreGauge value={hero.scoreExample} size={132} />
-        <span class="hud-note">Exemple</span>
+        <span class="hud-note">{hero.scoreLabel} · exemple</span>
       </div>
       <div class="hud hud-bact float float-2">
-        <span class="hud-k">Microbiote oral</span>
-        <span class="hud-v">500+</span>
-        <span class="hud-note">bactéries analysées</span>
+        <span class="hud-k">Maladie parodontale</span>
+        <span class="hud-v">1 sur 2</span>
+        <span class="hud-note">adultes concernés</span>
       </div>
     </div>
   </div>
 
-  <div class="container">
-    <Kpis items={keyPoints} vars={vars} />
+  <div class="container kpis-wrap">
+    <Kpis items={keyPoints} vars={vars} hot={0} />
   </div>
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      {[0, 1].map(() => marquee.map((m) => <span class="marquee-item" set:html={fmt(m, vars)} />))}
-    </div>
-  </div>
+  {
+    marquee.length > 0 && (
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          {[0, 1].map(() => marquee.map((m) => <span class="marquee-item" set:html={fmt(m, vars)} />))}
+        </div>
+      </div>
+    )
+  }
 </section>
 
 <style>
+  .kpis-wrap { margin-top: 56px; padding-bottom: 72px; }
+  @media (max-width: 640px) { .kpis-wrap { margin-top: 24px; padding-bottom: 48px; } }
   .hero { position: relative; isolation: isolate; margin-top: -86px; padding-top: 140px; overflow: hidden; }
 
   /* Aurore : trois halos rose et poudré qui dérivent lentement */
@@ -90,7 +99,7 @@ const { hero, keyPoints, price, pilotDate, delay, marquee, vars } = Astro.props;
   h1 { font-size: clamp(42px, 6.2vw, 92px); }
   .tagline { margin-top: 26px; font-size: 21px; font-weight: 400; line-height: 1.45; color: var(--fg); max-width: 30em; }
   .hero-text { margin-top: 14px; max-width: 34em; }
-  .buy { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
+  .buy { margin-top: 34px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
   .price { display: flex; align-items: baseline; gap: 10px; }
   .price-value { font-family: var(--font-display); font-size: 44px; line-height: 1; letter-spacing: 0.02em; color: var(--fg); }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }

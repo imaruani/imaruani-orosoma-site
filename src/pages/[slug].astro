@@ -71,7 +71,7 @@ const page = kind === 'page' ? entry.data : null;
         switch (b.name) {
           case 'product':
             return (
-              <Product data={home.product} price={settings.price} brand={settings.brand} slides={home.hero.slides} carouselLabel={home.hero.carouselLabel} score={home.hero.scoreExample} vars={vars} />
+              <Product data={home.product} price={settings.price} priceOld={settings.priceOld} priceNote={settings.priceNote} brand={settings.brand} slides={home.hero.slides} carouselLabel={home.hero.carouselLabel} score={home.hero.scoreExample} vars={vars} />
             );
           case 'signs':
             return <Signs data={home.signs} vars={vars} />;

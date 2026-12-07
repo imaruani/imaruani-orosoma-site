@@ -3,18 +3,19 @@ import type { CollectionEntry } from 'astro:content';
 import Visual from './Visual.astro';
 import Icon from './Icon.astro';
 import Carousel from './Carousel.astro';
+import PriceTag from './PriceTag.astro';
 import { fmt, paragraphs, plain, type Vars } from '../lib/text';
 
 type Slide = CollectionEntry<'home'>['data']['hero']['slides'][number];
-interface Props { data: CollectionEntry<'home'>['data']['product']; price: string; brand: string; slides: Slide[]; carouselLabel: string; score: number; vars: Vars }
-const { data, price, brand, slides, carouselLabel, score, vars } = Astro.props;
+interface Props { data: CollectionEntry<'home'>['data']['product']; price: string; priceOld?: string; priceNote?: string; brand: string; slides: Slide[]; carouselLabel: string; score: number; vars: Vars }
+const { data, price, priceOld, priceNote, brand, slides, carouselLabel, score, vars } = Astro.props;
 // La photo produit, quand elle est fournie, devient la première image du carrousel.
 const allSlides: Slide[] = data.image
   ? [{ label: data.imageLabel, alt: data.imageAlt, image: data.image, mockup: 'photo', photoNote: '', kitLines: [] }, ...slides]
   : slides;
 ---
 
-<section class="section band theme-light product" id="offres" aria-labelledby="product-title">
+<section class="section band theme-navy product" id="offres" aria-labelledby="product-title">
   <div class="container">
     <div class="grid">
       <div class="copy" data-reveal>
@@ -24,10 +25,7 @@ const allSlides: Slide[] = data.image
         <div class="desc muted">
           {paragraphs(data.description).map((p) => <p set:html={fmt(p, vars)} />)}
         </div>
-        <p class="price">
-          <span class="price-value">{price}</span>
-          {data.priceLabel && <span class="caption">{data.priceLabel}</span>}
-        </p>
+        <div class="price"><PriceTag price={price} old={priceOld} note={priceNote} /></div>
         <a class="btn btn-primary cta" href={data.cta.href}>{data.cta.label}</a>
         <p class="pilot caption" set:html={fmt(data.pilotNote, vars)} />
         <div class="included">

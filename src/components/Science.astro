@@ -8,7 +8,7 @@ const { data, vars, compact = false } = Astro.props;
 const e = data.expert;
 ---
 
-<section class="section band theme-light science" id="science" aria-labelledby={compact ? "expert-name" : "science-title"}>
+<section class="section band theme-navy science" id="science" aria-labelledby={compact ? "expert-name" : "science-title"}>
   <div class="container">
     {!compact && (
     <div class="head" data-reveal>
@@ -70,7 +70,7 @@ const e = data.expert;
   .expert-role { margin-bottom: 12px; }
   .expert-spec { margin-top: 12px; font-weight: 500; color: var(--fg-2); }
   .expert-bio { margin-top: 20px; display: grid; gap: 12px; max-width: 40em; }
-  .points { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+  .points { margin-top: 64px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
   .points li { padding-top: 24px; border-top: 2px solid var(--rose); }
   .pt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
   .pt-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--surface-2); color: var(--accent-text); }
@@ -93,7 +93,7 @@ const e = data.expert;
 
   @media (max-width: 1024px) {
     .expert { grid-template-columns: 240px minmax(0, 1fr); gap: 32px; }
-    .points { gap: 32px; }
+    .points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   }
   @media (max-width: 640px) {
     .expert { grid-template-columns: 1fr; padding: 20px; gap: 24px; margin-top: 40px; }
