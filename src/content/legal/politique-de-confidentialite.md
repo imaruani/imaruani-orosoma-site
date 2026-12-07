@@ -21,7 +21,7 @@ Le formulaire de liste d'attente collecte uniquement :
 
 ## Finalité et base légale
 
-Ces données servent exclusivement à vous informer du lancement de Orosoma et à vous contacter à ce sujet. Le traitement repose sur votre **consentement** (article 6.1.a du RGPD), recueilli par la case à cocher du formulaire et confirmé par e-mail (double opt-in).
+Ces données servent exclusivement à vous informer du lancement d'Orosoma et à vous contacter à ce sujet. Le traitement repose sur votre **consentement** (article 6.1.a du RGPD), recueilli par la case à cocher du formulaire et confirmé par e-mail (double opt-in).
 
 ## Destinataires et sous-traitants
 

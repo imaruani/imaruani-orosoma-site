@@ -362,9 +362,9 @@
     "expert": {
       "role": "Membre du board scientifique",
       "name": "Dr Julie Demoulin",
-      "specialty": "Parodontiste",
-      "bio": "Le Dr Demoulin fait partie du board scientifique de {marque}, qui construit et valide le score de risque et les recommandations.\n\n[Bio complète à fournir.]",
-      "photo": "",
+      "specialty": "Chirurgien-dentiste exclusive en parodontie · Formée à la méthode Bonner",
+      "bio": "Post-graduate en parodontologie (New York University) et Institut international de parodontologie, Paris.\n\nAu board scientifique d'{marque}, elle construit et valide le score de risque et les recommandations.\n\nExpertise : parodontie, parodontite, gingivite, saignement des gencives, greffe de gencive, laser dentaire.",
+      "photo": "../../assets/uploads/julie-demoulin.jpg",
       "photoAlt": "Portrait du Dr Julie Demoulin"
     },
     "points": [
@@ -444,7 +444,7 @@
     "text": "{marque} ouvre le {lancement}. Réservez votre place : prix de lancement à {prix} au lieu de {prixBarre}, et votre kit chez vous dès le {livraison}.",
     "emailLabel": "Adresse e-mail",
     "emailPlaceholder": "prenom@exemple.fr",
-    "consentText": "J'accepte de recevoir des informations sur le lancement de {marque}. Je peux me désinscrire à tout moment.",
+    "consentText": "J'accepte de recevoir des informations sur le lancement d'{marque}. Je peux me désinscrire à tout moment.",
     "consentLinkLabel": "Politique de confidentialité",
     "submitLabel": "Réserver ma place",
     "sendingLabel": "Envoi en cours…",
