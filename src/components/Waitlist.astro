@@ -22,7 +22,7 @@ const messages = {
         <circle cx="1188" cy="120" r="8" />
       </svg>
       <div class="copy">
-        {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+        {data.eyebrow && <p class="eyebrow" set:html={fmt(data.eyebrow, vars)} />}
         <h2 id="waitlist-title" set:html={fmt(data.title, vars)} />
         <div class="lead text">
           {paragraphs(data.text).map((p) => <p set:html={fmt(p, vars)} />)}

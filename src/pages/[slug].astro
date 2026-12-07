@@ -11,7 +11,6 @@ import Cards from '../components/blocks/Cards.astro';
 import Steps from '../components/blocks/Steps.astro';
 import Cta from '../components/blocks/Cta.astro';
 import Product from '../components/Product.astro';
-import Signs from '../components/Signs.astro';
 import ScoreSection from '../components/ScoreSection.astro';
 import Journey from '../components/Journey.astro';
 import Science from '../components/Science.astro';
@@ -72,8 +71,6 @@ const page = kind === 'page' ? entry.data : null;
             return (
               <Product data={home.product} price={settings.price} priceOld={settings.priceOld} priceNote={settings.priceNote} brand={settings.brand} slides={home.hero.slides} carouselLabel={home.hero.carouselLabel} score={home.hero.scoreExample} vars={vars} />
             );
-          case 'signs':
-            return <Signs data={home.signs} vars={vars} />;
           case 'score':
             return <ScoreSection data={home.score} vars={vars} />;
           case 'journey':

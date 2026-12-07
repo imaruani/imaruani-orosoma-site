@@ -19,7 +19,7 @@ const short = (s: string) => s.split('—').pop()!.trim();
     <section class="section band theme-navy navy-2 score" id="score" aria-labelledby="score-title">
       <div class="container">
         <div class="head" data-reveal>
-          {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+          {data.eyebrow && <p class="eyebrow" set:html={fmt(data.eyebrow, vars)} />}
           <h2 id="score-title" set:html={fmt(data.title, vars)} />
           <div class="lead text">
             {paragraphs(data.text).map((p) => <p set:html={fmt(p, vars)} />)}

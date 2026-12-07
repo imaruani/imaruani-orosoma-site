@@ -145,7 +145,7 @@ collections:
         file: "src/content/site/home.json"
         fields:
           - name: "hero"
-            label: "02. Accueil"
+            label: "01. Accueil"
             widget: "object"
             collapsed: true
             fields:
@@ -270,7 +270,7 @@ collections:
                     required: false
                 summary: "{{label}}"
           - name: "keyPoints"
-            label: "03. Chiffres clés"
+            label: "02. Chiffres clés"
             widget: "list"
             collapsed: true
             fields:
@@ -286,7 +286,7 @@ collections:
                 required: false
             summary: "{{value}}"
           - name: "oralHealth"
-            label: "04. La maladie parodontale"
+            label: "03. Pourquoi se tester"
             widget: "object"
             collapsed: true
             fields:
@@ -298,14 +298,14 @@ collections:
                 label: "Titre. Mettez *un mot* entre astérisques pour le passer en rose"
                 widget: "string"
               - name: "intro"
-                label: "Texte (laissez une ligne vide entre deux paragraphes)"
+                label: "Texte (ligne vide entre deux paragraphes)"
                 widget: "text"
               - name: "stagesTitle"
                 label: "Titre des stades"
                 widget: "string"
                 required: false
               - name: "stages"
-                label: "Stades"
+                label: "Stades de la maladie"
                 widget: "list"
                 collapsed: true
                 fields:
@@ -316,35 +316,35 @@ collections:
                     label: "Texte"
                     widget: "text"
                 summary: "{{title}}"
-              - name: "note"
-                label: "Source"
+              - name: "signsTitle"
+                label: "Signes : titre"
+                widget: "string"
+                required: false
+              - name: "signs"
+                label: "Signes"
+                widget: "list"
+                field:
+                  name: "item"
+                  label: "Texte"
+                  widget: "string"
+              - name: "signsNote"
+                label: "Signes : phrase en dessous"
+                widget: "string"
+                required: false
+              - name: "bodyTitle"
+                label: "Santé globale : titre"
+                widget: "string"
+                required: false
+              - name: "bodyIntro"
+                label: "Santé globale : texte"
                 widget: "text"
                 required: false
-              - name: "noteUrl"
-                label: "Lien de la source"
-                widget: "string"
-                required: false
-          - name: "systemic"
-            label: "05. Santé orale et santé globale"
-            widget: "object"
-            collapsed: true
-            fields:
-              - name: "eyebrow"
-                label: "Petit titre au-dessus (facultatif)"
-                widget: "string"
-                required: false
-              - name: "title"
-                label: "Titre. Mettez *un mot* entre astérisques pour le passer en rose"
-                widget: "string"
-              - name: "intro"
-                label: "Texte (laissez une ligne vide entre deux paragraphes)"
-                widget: "text"
               - name: "linkLabel"
                 label: "Texte des liens (ex. Lire l’étude)"
                 widget: "string"
                 required: false
-              - name: "items"
-                label: "Maladies"
+              - name: "bodyItems"
+                label: "Santé globale : maladies"
                 widget: "list"
                 collapsed: true
                 fields:
@@ -363,240 +363,16 @@ collections:
                     widget: "string"
                     required: false
                 summary: "{{title}}"
-              - name: "closing"
-                label: "Phrase de conclusion"
-                widget: "text"
-                required: false
               - name: "note"
-                label: "Mention"
+                label: "Note de source"
                 widget: "text"
                 required: false
-          - name: "signs"
-            label: "06. À qui s’adresse le test ?"
-            widget: "object"
-            collapsed: true
-            fields:
-              - name: "eyebrow"
-                label: "Petit titre au-dessus (facultatif)"
+              - name: "noteUrl"
+                label: "Lien de la note"
                 widget: "string"
                 required: false
-              - name: "title"
-                label: "Titre. Mettez *un mot* entre astérisques pour le passer en rose"
-                widget: "string"
-              - name: "items"
-                label: "Signes"
-                widget: "list"
-                collapsed: true
-                fields:
-                  - name: "question"
-                    label: "Signe"
-                    widget: "string"
-                  - name: "answer"
-                    label: "Précision"
-                    widget: "text"
-                summary: "{{question}}"
-              - name: "intro"
-                label: "Texte sous les signes"
-                widget: "text"
-                required: false
-              - name: "noSymptomTitle"
-                label: "Encart : titre"
-                widget: "string"
-                required: false
-              - name: "noSymptomText"
-                label: "Encart : texte"
-                widget: "text"
-                required: false
-              - name: "cta"
-                label: "Bouton"
-                widget: "object"
-                collapsed: false
-                fields:
-                  - name: "label"
-                    label: "Texte du bouton"
-                    widget: "string"
-                    required: false
-                  - name: "href"
-                    label: "Lien (ex. #liste)"
-                    widget: "string"
-                    required: false
-              - name: "note"
-                label: "Mention"
-                widget: "text"
-                required: false
-          - name: "microbiome"
-            label: "07. Le microbiote oral"
-            widget: "object"
-            collapsed: true
-            fields:
-              - name: "eyebrow"
-                label: "Petit titre au-dessus (facultatif)"
-                widget: "string"
-                required: false
-              - name: "title"
-                label: "Titre. Mettez *un mot* entre astérisques pour le passer en rose"
-                widget: "string"
-              - name: "intro"
-                label: "Texte (laissez une ligne vide entre deux paragraphes)"
-                widget: "text"
-              - name: "listTitle"
-                label: "Titre de la liste"
-                widget: "text"
-                required: false
-              - name: "list"
-                label: "Liste"
-                widget: "list"
-                field:
-                  name: "item"
-                  label: "Texte"
-                  widget: "text"
-          - name: "medical"
-            label: "08. La parodontie médicale"
-            widget: "object"
-            collapsed: true
-            fields:
-              - name: "eyebrow"
-                label: "Petit titre au-dessus (facultatif)"
-                widget: "string"
-                required: false
-              - name: "title"
-                label: "Titre. Mettez *un mot* entre astérisques pour le passer en rose"
-                widget: "string"
-              - name: "intro"
-                label: "Texte (laissez une ligne vide entre deux paragraphes)"
-                widget: "text"
-              - name: "points"
-                label: "Étapes"
-                widget: "list"
-                collapsed: true
-                fields:
-                  - name: "title"
-                    label: "Titre"
-                    widget: "string"
-                  - name: "text"
-                    label: "Texte"
-                    widget: "text"
-                summary: "{{title}}"
-              - name: "tester"
-                label: "Mention Sana Oris"
-                widget: "text"
-                required: false
-              - name: "cta"
-                label: "Bouton (affiché seulement avec un lien)"
-                widget: "object"
-                collapsed: false
-                fields:
-                  - name: "label"
-                    label: "Texte du bouton"
-                    widget: "string"
-                    required: false
-                  - name: "href"
-                    label: "Lien (ex. #liste)"
-                    widget: "string"
-                    required: false
-              - name: "note"
-                label: "Mention"
-                widget: "text"
-                required: false
-          - name: "technology"
-            label: "09. Notre technologie"
-            widget: "object"
-            collapsed: true
-            fields:
-              - name: "eyebrow"
-                label: "Petit titre au-dessus (facultatif)"
-                widget: "string"
-                required: false
-              - name: "title"
-                label: "Titre. Mettez *un mot* entre astérisques pour le passer en rose"
-                widget: "string"
-              - name: "intro"
-                label: "Texte (laissez une ligne vide entre deux paragraphes)"
-                widget: "text"
-              - name: "steps"
-                label: "Étapes"
-                widget: "list"
-                collapsed: true
-                fields:
-                  - name: "title"
-                    label: "Titre"
-                    widget: "string"
-                  - name: "text"
-                    label: "Texte"
-                    widget: "text"
-                summary: "{{title}}"
-              - name: "tags"
-                label: "Étiquettes (séparer par ·)"
-                widget: "string"
-                required: false
-          - name: "product"
-            label: "10. Notre test"
-            widget: "object"
-            collapsed: true
-            fields:
-              - name: "eyebrow"
-                label: "Petit titre au-dessus (facultatif)"
-                widget: "string"
-                required: false
-              - name: "name"
-                label: "Titre. *mot* en rose"
-                widget: "string"
-              - name: "subtitle"
-                label: "Sous-titre"
-                widget: "string"
-                required: false
-              - name: "description"
-                label: "Texte (laissez une ligne vide entre deux paragraphes)"
-                widget: "text"
-              - name: "image"
-                label: "Photo produit"
-                widget: "image"
-                required: false
-                choose_url: false
-              - name: "imageAlt"
-                label: "Description de la photo"
-                widget: "string"
-              - name: "imageLabel"
-                label: "Nom de l’onglet photo"
-                widget: "string"
-              - name: "cta"
-                label: "Bouton"
-                widget: "object"
-                collapsed: false
-                fields:
-                  - name: "label"
-                    label: "Texte du bouton"
-                    widget: "string"
-                  - name: "href"
-                    label: "Lien (ex. #liste)"
-                    widget: "string"
-              - name: "pilotNote"
-                label: "Mention sous le bouton"
-                widget: "text"
-              - name: "includedTitle"
-                label: "Titre de la liste"
-                widget: "string"
-              - name: "included"
-                label: "Ce que comprend le bilan"
-                widget: "list"
-                field:
-                  name: "item"
-                  label: "Texte"
-                  widget: "text"
-              - name: "highlights"
-                label: "Repères sous la photo"
-                widget: "list"
-                collapsed: true
-                fields:
-                  - name: "value"
-                    label: "Titre"
-                    widget: "string"
-                  - name: "label"
-                    label: "Texte"
-                    widget: "text"
-                summary: "{{value}}"
           - name: "score"
-            label: "11. Vos résultats"
+            label: "04. Vos résultats"
             widget: "object"
             collapsed: true
             fields:
@@ -687,7 +463,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "journey"
-            label: "12. Comment ça marche ?"
+            label: "05. Comment ça marche"
             widget: "object"
             collapsed: true
             fields:
@@ -759,8 +535,8 @@ collections:
                     label: "Message"
                     widget: "text"
                     required: false
-          - name: "followup"
-            label: "13. Le suivi dans le temps"
+          - name: "science"
+            label: "06. Approche médicale et experts"
             widget: "object"
             collapsed: true
             fields:
@@ -772,17 +548,13 @@ collections:
                 label: "Titre. Mettez *un mot* entre astérisques pour le passer en rose"
                 widget: "string"
               - name: "intro"
-                label: "Texte (laissez une ligne vide entre deux paragraphes)"
+                label: "Texte"
                 widget: "text"
-              - name: "steps"
+              - name: "points"
                 label: "Étapes"
                 widget: "list"
                 collapsed: true
                 fields:
-                  - name: "time"
-                    label: "Repère (ex. Mois 0)"
-                    widget: "string"
-                    required: false
                   - name: "title"
                     label: "Titre"
                     widget: "string"
@@ -790,30 +562,14 @@ collections:
                     label: "Texte"
                     widget: "text"
                 summary: "{{title}}"
-              - name: "image"
-                label: "Illustration comparative"
-                widget: "image"
-                required: false
-                choose_url: false
-              - name: "placeholder"
-                label: "Texte en attendant l’illustration"
-                widget: "string"
-                required: false
-          - name: "science"
-            label: "14. Notre comité scientifique"
-            widget: "object"
-            collapsed: true
-            fields:
-              - name: "eyebrow"
-                label: "Petit titre au-dessus (facultatif)"
-                widget: "string"
-                required: false
-              - name: "title"
-                label: "Titre. Mettez *un mot* entre astérisques pour le passer en rose"
-                widget: "string"
-              - name: "intro"
-                label: "Texte (laissez une ligne vide entre deux paragraphes)"
+              - name: "tester"
+                label: "Mention Sana Oris"
                 widget: "text"
+                required: false
+              - name: "expertTitle"
+                label: "Titre au-dessus de l’expert"
+                widget: "string"
+                required: false
               - name: "expert"
                 label: "Expert"
                 widget: "object"
@@ -839,24 +595,78 @@ collections:
                   - name: "photoAlt"
                     label: "Description de la photo"
                     widget: "string"
-              - name: "pointsTitle"
-                label: "Titre des engagements"
+              - name: "note"
+                label: "Mention"
+                widget: "text"
+                required: false
+          - name: "product"
+            label: "07. Le test"
+            widget: "object"
+            collapsed: true
+            fields:
+              - name: "eyebrow"
+                label: "Petit titre au-dessus (facultatif)"
                 widget: "string"
                 required: false
-              - name: "points"
-                label: "Engagements"
+              - name: "name"
+                label: "Titre. *mot* en rose"
+                widget: "string"
+              - name: "subtitle"
+                label: "Sous-titre"
+                widget: "string"
+                required: false
+              - name: "description"
+                label: "Texte (laissez une ligne vide entre deux paragraphes)"
+                widget: "text"
+              - name: "image"
+                label: "Photo produit"
+                widget: "image"
+                required: false
+                choose_url: false
+              - name: "imageAlt"
+                label: "Description de la photo"
+                widget: "string"
+              - name: "imageLabel"
+                label: "Nom de l’onglet photo"
+                widget: "string"
+              - name: "cta"
+                label: "Bouton"
+                widget: "object"
+                collapsed: false
+                fields:
+                  - name: "label"
+                    label: "Texte du bouton"
+                    widget: "string"
+                  - name: "href"
+                    label: "Lien (ex. #liste)"
+                    widget: "string"
+              - name: "pilotNote"
+                label: "Mention sous le bouton"
+                widget: "text"
+              - name: "includedTitle"
+                label: "Titre de la liste"
+                widget: "string"
+              - name: "included"
+                label: "Ce que comprend le bilan"
+                widget: "list"
+                field:
+                  name: "item"
+                  label: "Texte"
+                  widget: "text"
+              - name: "highlights"
+                label: "Repères sous la photo"
                 widget: "list"
                 collapsed: true
                 fields:
-                  - name: "title"
+                  - name: "value"
                     label: "Titre"
                     widget: "string"
-                  - name: "text"
+                  - name: "label"
                     label: "Texte"
                     widget: "text"
-                summary: "{{title}}"
+                summary: "{{value}}"
           - name: "faq"
-            label: "15. FAQ"
+            label: "08. FAQ"
             widget: "object"
             collapsed: true
             fields:
@@ -886,7 +696,7 @@ collections:
                 label: "Lien contact"
                 widget: "string"
           - name: "waitlist"
-            label: "16. Liste d’attente (avant lancement)"
+            label: "09. Liste d’attente (avant lancement)"
             widget: "object"
             collapsed: true
             fields:
@@ -945,7 +755,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "finalCta"
-            label: "17. Dernière section (après lancement)"
+            label: "10. Dernière section (après lancement)"
             widget: "object"
             collapsed: true
             fields:

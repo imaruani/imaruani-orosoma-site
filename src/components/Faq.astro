@@ -11,7 +11,7 @@ const items = data.items.map((i) => ({ title: i.question, text: i.answer }));
 <section class="section band theme-navy faq" id="faq" aria-labelledby="faq-title">
   <div class="container grid">
     <div class="head" data-reveal>
-      {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+      {data.eyebrow && <p class="eyebrow" set:html={fmt(data.eyebrow, vars)} />}
       <h2 id="faq-title" set:html={fmt(data.title, vars)} />
       <p class="contact muted">
         {data.contactText}{' '}

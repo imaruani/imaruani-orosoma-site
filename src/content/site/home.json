@@ -2,17 +2,17 @@
   "hero": {
     "title": "La prise de sang de votre *santé orale*.",
     "tagline": "Votre salive en dit long sur votre santé.",
-    "text": "Grâce à un simple test salivaire à domicile, {marque} analyse les bactéries qui composent votre microbiote oral, notamment celles impliquées dans les maladies des gencives, les caries et la mauvaise haleine.\n\nRecevez un bilan personnalisé pour comprendre vos résultats et savoir comment agir.",
+    "text": "Un peu de salive, un laboratoire, un score. {marque} révèle les bactéries qui attaquent vos gencives, bien avant la douleur.",
     "primaryCta": {
-      "label": "Commander mon test",
+      "label": "Réserver mon test",
       "href": "#liste"
     },
     "secondaryCta": {
       "label": "Comment ça marche ?",
       "href": "#parcours"
     },
-    "reassurance": "Prélèvement à domicile · Analyse en France · Bilan personnalisé",
-    "note": "Commandes ouvertes dès le {lancement}. Réception des premiers kits prévue à partir du {livraison}.",
+    "reassurance": "Prélèvement à domicile · Analyse en laboratoire · Bilan personnalisé",
+    "note": "Ouverture le {lancement}. Premiers kits dès le {livraison}.",
     "scoreExample": 54,
     "scoreLabel": "Exemple de bilan",
     "carouselLabel": "Découvrir {marque} en images",
@@ -73,35 +73,35 @@
   },
   "keyPoints": [
     {
-      "value": "1 adulte sur 2",
-      "label": "Parodontite",
-      "text": "Concerné par la parodontite à partir de 30 ans, selon une étude américaine.",
+      "value": "1 sur 2",
+      "label": "Adultes concernés",
+      "text": "Par la parodontite après 30 ans. Et la plupart l'ignorent.",
       "icon": ""
     },
     {
       "value": "700+",
       "label": "Espèces bactériennes",
-      "text": "Identifiées dans la cavité buccale humaine.",
+      "text": "Vivent dans votre microbiote oral.",
       "icon": ""
     },
     {
       "value": "0 à 100",
-      "label": "Votre score",
-      "text": "Un score personnalisé pour mieux comprendre votre santé orale.",
+      "label": "Votre score de risque",
+      "text": "Simple à lire, dimension par dimension.",
       "icon": ""
     },
     {
       "value": "6 mois",
-      "label": "Votre suivi",
-      "text": "Pour mesurer l'évolution de votre microbiote.",
+      "label": "Pour prouver le résultat",
+      "text": "On refait le test, on compare.",
       "icon": ""
     }
   ],
   "oralHealth": {
-    "eyebrow": "La maladie parodontale",
-    "title": "La parodontite : une maladie *silencieuse* qui touche près d'un adulte sur deux.",
-    "intro": "Vous vous brossez les dents régulièrement, vous consultez votre dentiste et vous ne ressentez aucune douleur. Pourtant, une maladie parodontale peut se développer sans que vous vous en rendiez compte.\n\nLa parodontite est une maladie inflammatoire chronique, liée à un déséquilibre du microbiote oral. Elle détruit progressivement les tissus et l'os qui soutiennent les dents.\n\nNon traitée, elle peut entraîner leur déchaussement et, à terme, leur perte.\n\nL'analyse du microbiote oral apporte des informations complémentaires à l'examen clinique pour mieux comprendre les mécanismes bactériens associés à cette maladie.",
-    "stagesTitle": "Comprendre l'évolution de la maladie",
+    "eyebrow": "Pourquoi se tester",
+    "title": "Une maladie qui ne *prévient pas*.",
+    "intro": "La parodontite est une inflammation chronique des gencives, entretenue par certaines bactéries. Elle touche près d'un adulte sur deux¹.\n\nPas de douleur pendant des années. Quand elle se voit, l'os qui tient vos dents a déjà commencé à reculer. La seule façon de la prendre de vitesse : la mesurer.",
+    "stagesTitle": "",
     "stages": [
       {
         "title": "Gencive saine",
@@ -109,278 +109,127 @@
       },
       {
         "title": "Gingivite",
-        "text": "Une inflammation des gencives qui peut se manifester par des rougeurs, des gonflements ou des saignements."
+        "text": "Rougeurs, gonflements, saignements : l'inflammation s'installe."
       },
       {
         "title": "Parodontite",
-        "text": "Une inflammation associée à une destruction progressive des tissus et de l'os qui soutiennent les dents."
+        "text": "Les tissus et l'os qui soutiennent les dents se détruisent peu à peu."
       }
     ],
-    "note": "Source : Eke et al., Journal of Dental Research, 2012. Étude menée auprès d'adultes américains de 30 ans et plus.",
-    "noteUrl": "https://journals.sagepub.com/doi/10.1177/0022034512457373"
-  },
-  "systemic": {
-    "eyebrow": "Santé orale et santé globale",
-    "title": "Votre santé orale est indissociable de votre *santé globale*.",
-    "intro": "Les maladies parodontales ne concernent pas uniquement vos dents et vos gencives.\n\nLes bactéries parodontales peuvent pénétrer dans la circulation sanguine, tandis que l'inflammation chronique peut avoir des répercussions au-delà de la sphère orale.\n\nDe nombreuses études scientifiques mettent en évidence des liens entre les maladies parodontales et certaines maladies chroniques.",
+    "signsTitle": "Des signes qu'on a *tort d'ignorer*",
+    "signs": [
+      "Gencives qui saignent",
+      "Mauvaise haleine persistante",
+      "Gencives sensibles",
+      "Caries à répétition",
+      "Sécheresse buccale",
+      "Dents qui se déchaussent"
+    ],
+    "signsNote": "Aucun symptôme ? C'est justement le bon moment pour faire le point.",
+    "bodyTitle": "Vos gencives parlent pour *tout votre corps*.",
+    "bodyIntro": "Les bactéries parodontales peuvent passer dans la circulation sanguine. La recherche étudie de près leurs liens avec plusieurs maladies chroniques.",
     "linkLabel": "Lire l'étude",
-    "items": [
+    "bodyItems": [
       {
-        "title": "Maladies cardiovasculaires",
-        "text": "La parodontite est associée à un risque accru de maladies cardiovasculaires, notamment en raison des mécanismes inflammatoires étudiés.",
-        "source": "Sanz et al., Journal of Clinical Periodontology, 2020.",
-        "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32011025/"
+        "title": "Cœur",
+        "text": "La parodontite est associée à un risque accru de maladies cardiovasculaires.",
+        "source": "Sanz et al., 2020",
+        "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32011025/",
+        "icon": ""
       },
       {
         "title": "Diabète",
-        "text": "La relation entre diabète et parodontite fonctionne dans les deux sens. Le diabète favorise le développement des maladies parodontales, tandis que l'inflammation des gencives peut compliquer le contrôle de la glycémie.",
-        "source": "Preshaw et al., Diabetologia, 2012.",
-        "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/22057194/"
-      },
-      {
-        "title": "Maladie d'Alzheimer",
-        "text": "Certaines bactéries parodontales, notamment Porphyromonas gingivalis, font l'objet de recherches pour leur implication potentielle dans les mécanismes associés à la maladie d'Alzheimer.\n\nCes recherches explorent une association dont les mécanismes et la causalité restent à établir.",
-        "source": "Dominy et al., Science Advances, 2019.",
-        "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6357742/"
-      }
-    ],
-    "closing": "Prendre soin de sa santé orale, c'est aussi prendre soin de sa *santé globale*.",
-    "note": "Le test {marque} ne permet pas de diagnostiquer ces maladies systémiques ni d'en prédire directement le risque."
-  },
-  "signs": {
-    "eyebrow": "À qui s'adresse le test ?",
-    "title": "Reconnaissez-vous certains de *ces signes* ?",
-    "items": [
-      {
-        "question": "Des gencives qui saignent",
-        "answer": "Au brossage ou au passage du fil dentaire, même occasionnellement."
-      },
-      {
-        "question": "Une mauvaise haleine persistante",
-        "answer": "Malgré une bonne hygiène bucco-dentaire."
-      },
-      {
-        "question": "Des gencives sensibles",
-        "answer": "Des rougeurs, des gonflements ou une sensation d'inconfort."
-      },
-      {
-        "question": "Des caries à répétition",
-        "answer": "Malgré un brossage régulier et de bonnes habitudes d'hygiène."
-      },
-      {
-        "question": "Une sécheresse buccale",
-        "answer": "Une sensation persistante qui peut modifier votre environnement bactérien."
-      },
-      {
-        "question": "Des dents qui se déchaussent",
-        "answer": "Une rétraction des gencives ou une mobilité dentaire."
-      }
-    ],
-    "intro": "Ces signes peuvent être associés à un déséquilibre du microbiote oral et nécessitent une attention particulière.",
-    "noSymptomTitle": "Vous n'avez aucun symptôme ?",
-    "noSymptomText": "{marque} s'adresse également à toutes les personnes souhaitant mieux connaître leur santé orale et adopter une démarche de prévention.\n\nCertaines maladies parodontales évoluent pendant plusieurs années sans douleur.",
-    "cta": {
-      "label": "Découvrir mon bilan",
-      "href": "#offres"
-    },
-    "note": "En présence de symptômes, consultez votre chirurgien-dentiste."
-  },
-  "microbiome": {
-    "eyebrow": "Le microbiote oral",
-    "title": "Plus de 700 espèces bactériennes. Un équilibre *essentiel* à votre santé.",
-    "intro": "Tout comme votre intestin, votre cavité buccale possède son propre microbiote : un écosystème composé de milliards de micro-organismes.\n\nCertaines bactéries jouent un rôle protecteur. D'autres, lorsqu'elles deviennent trop présentes, peuvent contribuer au développement de maladies parodontales, de caries ou de mauvaise haleine.\n\nLorsque cet équilibre est perturbé, on parle de *dysbiose*.",
-    "listTitle": "Grâce à l'analyse de votre microbiote, {marque} vous permet de découvrir :",
-    "list": [
-      "Les différentes bactéries présentes dans votre échantillon.",
-      "Leur abondance relative.",
-      "Les bactéries associées aux principales maladies bucco-dentaires.",
-      "Les caractéristiques de votre équilibre microbien."
-    ]
-  },
-  "medical": {
-    "eyebrow": "La parodontie médicale",
-    "title": "Comprendre les causes pour *mieux traiter* les maladies parodontales.",
-    "intro": "La prise en charge des maladies parodontales repose sur la compréhension de plusieurs facteurs : les bactéries, l'inflammation, les habitudes de vie et la réponse immunitaire de chaque patient.\n\nLa parodontie médicale s'intéresse à ces différents mécanismes pour proposer une prise en charge personnalisée.\n\n{marque} s'inscrit dans cette approche en apportant des informations biologiques complémentaires à l'examen clinique.",
-    "points": [
-      {
-        "title": "Identifier",
-        "text": "Analyser les bactéries associées aux maladies parodontales."
-      },
-      {
-        "title": "Traiter",
-        "text": "Bénéficier, si nécessaire, d'une prise en charge adaptée avec votre parodontologue."
-      },
-      {
-        "title": "Rééquilibrer",
-        "text": "Favoriser un environnement bactérien compatible avec une bonne santé parodontale."
-      },
-      {
-        "title": "Suivre",
-        "text": "Observer l'évolution de votre microbiote après votre prise en charge."
-      }
-    ],
-    "tester": "Une démarche développée en collaboration avec le pôle parodontie de Sana Oris.",
-    "cta": {
-      "label": "Découvrir la parodontie médicale",
-      "href": ""
-    },
-    "note": ""
-  },
-  "technology": {
-    "eyebrow": "Notre technologie",
-    "title": "Une analyse approfondie de votre microbiote grâce au *séquençage ADN*.",
-    "intro": "Chaque micro-organisme possède une signature génétique.\n\n{marque} utilise le séquençage métagénomique shotgun, une technologie permettant d'explorer l'ADN des micro-organismes présents dans votre échantillon.\n\nContrairement aux méthodes traditionnelles ciblant une liste prédéfinie de bactéries, cette technologie permet une exploration plus large de votre microbiote oral.",
-    "steps": [
-      {
-        "title": "Séquençage de l'ADN",
-        "text": "Le matériel génétique microbien présent dans votre échantillon est extrait et séquencé."
-      },
-      {
-        "title": "Analyse bio-informatique",
-        "text": "Les séquences génétiques sont analysées afin d'identifier les micro-organismes présents et leur abondance relative."
-      },
-      {
-        "title": "Interprétation des résultats",
-        "text": "Les données obtenues sont organisées en un bilan personnalisé pour vous permettre de comprendre votre profil microbien."
-      }
-    ],
-    "tags": "Séquençage nouvelle génération · Analyse réalisée en France · Bilan personnalisé"
-  },
-  "product": {
-    "eyebrow": "Notre test",
-    "name": "Votre bilan complet de *santé orale*.",
-    "subtitle": "",
-    "description": "Un test à réaliser chez vous pour découvrir votre microbiote oral et mieux comprendre la santé de vos dents et de vos gencives.",
-    "image": "",
-    "imageAlt": "Le kit {marque} sur fond clair",
-    "imageLabel": "Photo produit : le kit sur fond clair",
-    "cta": {
-      "label": "Commander mon test — {prix}",
-      "href": "#liste"
-    },
-    "pilotNote": "Disponible dès le {lancement}. Premiers kits prévus à partir du {livraison}.",
-    "includedTitle": "Votre bilan comprend",
-    "included": [
-      "Votre kit de prélèvement à domicile.",
-      "Une analyse par séquençage métagénomique shotgun.",
-      "Une cartographie détaillée de votre microbiote oral.",
-      "L'analyse des bactéries associées aux maladies parodontales.",
-      "Votre score personnalisé de santé orale.",
-      "Un rapport détaillé de vos différents indicateurs.",
-      "Des recommandations adaptées à vos résultats.",
-      "Un espace personnel pour consulter votre bilan."
-    ],
-    "highlights": [
-      {
-        "value": "À domicile",
-        "label": "Un prélèvement simple et non invasif, sans rendez-vous.",
+        "text": "Le lien joue dans les deux sens : le diabète favorise la parodontite, et l'inflammation des gencives complique le contrôle de la glycémie.",
+        "source": "Preshaw et al., 2012",
+        "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/22057194/",
         "icon": ""
       },
       {
-        "value": "Analysé en France",
-        "label": "Votre échantillon est analysé sur une plateforme spécialisée dans l'étude du microbiote.",
-        "icon": ""
-      },
-      {
-        "value": "{delai}",
-        "label": "Délai indicatif pour obtenir vos résultats.",
-        "icon": ""
-      },
-      {
-        "value": "100 % digital",
-        "label": "Retrouvez votre bilan dans votre espace personnel.",
+        "title": "Alzheimer",
+        "text": "Une bactérie de la parodontite, Porphyromonas gingivalis, est étudiée pour son rôle possible. La causalité reste à établir.",
+        "source": "Dominy et al., 2019",
+        "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6357742/",
         "icon": ""
       }
-    ]
+    ],
+    "note": "¹ Eke et al., Journal of Dental Research, 2012 : adultes américains de 30 ans et plus. Le test {marque} ne diagnostique pas ces maladies et n'en prédit pas le risque.",
+    "noteUrl": "https://journals.sagepub.com/doi/10.1177/0022034512457373"
   },
   "score": {
     "eyebrow": "Vos résultats",
-    "title": "Découvrez ce que votre microbiote révèle sur votre *santé orale*.",
-    "text": "Quels types de bactéries sont présents ? En quelles proportions ? Sont-ils associés à certaines maladies bucco-dentaires ?\n\n{marque} transforme vos données biologiques en un bilan clair, visuel et personnalisé.",
-    "scoreTitle": "Votre score {marque}",
-    "scoreText": "Un score de 0 à 100 pour synthétiser les différents indicateurs de votre bilan.\n\nPlus votre score est élevé, plus les indicateurs analysés nécessitent une attention particulière.",
+    "title": "Un score. *Six dimensions.* Zéro jargon.",
+    "text": "{marque} transforme votre salive en un bilan clair : un score de risque de 0 à 100, détaillé dimension par dimension, et des recommandations pour savoir quoi faire.",
+    "scoreTitle": "Votre score de risque",
+    "scoreText": "Plus il monte, plus votre santé orale demande de l'attention.",
     "example": 54,
-    "dimensionsTitle": "Les différentes dimensions de votre bilan",
+    "dimensionsTitle": "",
     "dimensions": [
       {
         "title": "Santé parodontale",
-        "text": "Analyse des bactéries associées à la gingivite et à la parodontite.",
+        "text": "Les bactéries liées à la gingivite et à la parodontite.",
         "level": "Modéré"
       },
       {
         "title": "Inflammation",
-        "text": "Identification des indicateurs microbiens associés aux mécanismes inflammatoires.",
+        "text": "Les signaux d'une inflammation qui s'installe.",
         "level": "Modéré"
       },
       {
-        "title": "Mauvaise haleine — Halitose",
-        "text": "Analyse des bactéries pouvant contribuer à la production de composés responsables de la mauvaise haleine.",
+        "title": "Halitose",
+        "text": "Les bactéries derrière la mauvaise haleine.",
         "level": "Faible"
       },
       {
-        "title": "Caries dentaires",
-        "text": "Identification des bactéries associées au développement des caries.",
+        "title": "Caries",
+        "text": "Les bactéries associées aux caries.",
         "level": "Modéré"
       },
       {
         "title": "Équilibre du microbiote",
-        "text": "Analyse de la diversité microbienne et de la répartition des différentes populations bactériennes.",
+        "text": "La diversité de votre flore et sa répartition.",
         "level": "Faible"
       },
       {
         "title": "Candida",
-        "text": "Identification de la présence éventuelle de levures pouvant être associées à certains déséquilibres.",
+        "text": "La présence éventuelle de levures.",
         "level": "Faible"
       }
     ],
-    "details": [
-      {
-        "title": "Découvrez vos bactéries en détail",
-        "text": "Accédez à une présentation des micro-organismes identifiés, de leur abondance relative et de leur rôle dans votre santé orale.",
-        "image": "",
-        "placeholder": "[Insérer une capture d'écran du détail des bactéries.]"
-      },
-      {
-        "title": "Vos recommandations personnalisées",
-        "text": "Votre bilan vous aide à comprendre vos résultats, à identifier les habitudes à adapter et, si nécessaire, à préparer votre prochaine consultation avec un professionnel de santé.",
-        "image": "",
-        "placeholder": "[Insérer une capture d'écran des recommandations.]"
-      }
-    ],
+    "details": [],
     "cta": {
-      "label": "Découvrir un exemple de bilan",
+      "label": "",
       "href": ""
     },
-    "note": "Les écrans présentés sont des illustrations du futur bilan {marque}."
+    "note": "Écran d'exemple, à titre indicatif."
   },
   "journey": {
-    "eyebrow": "Comment ça marche ?",
-    "title": "De votre premier test à votre *suivi personnalisé*.",
-    "intro": "",
+    "eyebrow": "Comment ça marche",
+    "title": "Savoir tôt. Traiter la cause. *Prouver le résultat.*",
+    "intro": "Quatre étapes, de votre salle de bain à la preuve.",
     "steps": [
       {
         "time": "Mesurer",
-        "title": "Réalisez votre test chez vous.",
-        "text": "Recevez votre kit, complétez votre questionnaire de santé et réalisez votre prélèvement en suivant les instructions fournies.\n\nRenvoyez ensuite votre échantillon au laboratoire."
+        "title": "Chez vous, en quelques minutes.",
+        "text": "Recevez votre kit, faites votre prélèvement de salive et renvoyez-le avec l'enveloppe prépayée. Le laboratoire fait le reste."
       },
       {
         "time": "Comprendre",
-        "title": "Accédez à votre bilan personnalisé.",
-        "text": "Votre échantillon est analysé par séquençage ADN.\n\nRetrouvez vos résultats, vos différents indicateurs et vos recommandations dans votre espace personnel."
+        "title": "Votre bilan, expliqué simplement.",
+        "text": "Votre score, vos six dimensions et vos recommandations, dans votre espace personnel."
       },
       {
         "time": "Agir",
-        "title": "Adaptez votre prise en charge.",
-        "text": "En fonction de vos résultats, découvrez les gestes de prévention adaptés à votre situation et partagez votre bilan avec votre praticien si nécessaire."
+        "title": "Les bons gestes, le bon praticien.",
+        "text": "Des conseils adaptés à vos résultats, et un bilan à partager avec votre dentiste ou votre parodontologue."
       },
       {
         "time": "Suivre",
-        "title": "Mesurez votre évolution.",
-        "text": "Renouvelez votre test à six mois, selon votre situation, pour observer les changements de votre microbiote et compléter votre suivi."
+        "title": "À 6 mois, on compare.",
+        "text": "Refaites le test pour mesurer l'évolution. Les chiffres parlent."
       }
     ],
     "cta": {
-      "label": "Commander mon test",
+      "label": "Réserver mon test",
       "href": "#liste"
     },
     "appScreen": {
@@ -416,67 +265,79 @@
       "note": "Nous vous prévenons dès que vos résultats sont prêts."
     }
   },
-  "followup": {
-    "eyebrow": "Le suivi dans le temps",
-    "title": "Mesurez l'évolution de votre microbiote *tous les six mois*.",
-    "intro": "Votre microbiote oral évolue en fonction de nombreux facteurs : votre alimentation, votre hygiène bucco-dentaire, votre état de santé, vos traitements et vos habitudes de vie.\n\nUn premier test permet d'établir votre profil microbien à un instant donné.\n\nUn second test permet d'observer son évolution, notamment après une modification de vos habitudes ou une prise en charge parodontale.",
-    "steps": [
+  "science": {
+    "eyebrow": "L'approche médicale",
+    "title": "Traiter *la cause*, pas le symptôme.",
+    "intro": "La parodontie médicale s'attaque aux bactéries qui entretiennent la maladie, pas seulement à ses effets. {marque} lui donne une cible précise, et vous donne les clés pour en parler avec votre praticien.",
+    "points": [
       {
-        "time": "Mois 0",
-        "title": "Votre premier bilan",
-        "text": "Découvrez votre profil microbien et les indicateurs qui nécessitent une attention particulière."
+        "title": "Repérer",
+        "text": "Votre bilan révèle les bactéries associées aux maladies parodontales.",
+        "icon": ""
       },
       {
-        "time": "Ensuite",
-        "title": "Votre prise en charge",
-        "text": "Adaptez vos habitudes et bénéficiez, si nécessaire, d'un accompagnement médical."
+        "title": "Cibler",
+        "text": "Votre parodontologue sait quoi viser. Fini le traitement à l'aveugle.",
+        "icon": ""
       },
       {
-        "time": "Mois 6",
-        "title": "Votre bilan à six mois",
-        "text": "Comparez vos résultats et observez l'évolution de votre microbiote."
+        "title": "Rééquilibrer",
+        "text": "Les bons gestes et le bon traitement aident votre flore à retrouver son équilibre.",
+        "icon": ""
       }
     ],
-    "image": "",
-    "placeholder": "[Insérer une illustration comparative de deux bilans à six mois d'intervalle.]"
-  },
-  "science": {
-    "eyebrow": "Notre comité scientifique",
-    "title": "Une approche développée avec des *experts en parodontie*.",
-    "intro": "{marque} est né d'une conviction : la santé orale doit occuper une place à part entière dans la médecine préventive.\n\nNotre approche associe l'expertise clinique en parodontie, la microbiologie et les dernières avancées en matière de séquençage génétique.\n\nNotre comité scientifique accompagne le développement de nos indicateurs biologiques, l'interprétation des résultats et l'élaboration des recommandations.",
+    "tester": "Une démarche développée avec le pôle parodontie de Sana Oris.",
+    "expertTitle": "Derrière le score, *des experts*.",
     "expert": {
-      "role": "Member of the Scientific Board",
+      "role": "Membre du comité scientifique",
       "name": "Dr Julie Demoulin",
       "specialty": "Chirurgien-dentiste à exercice exclusif en parodontie.",
       "bio": "Formée à la parodontologie à New York University et à l'Institut international de parodontologie de Paris, le Dr Julie Demoulin consacre son activité à la prise en charge des maladies parodontales.\n\nElle apporte à {marque} son expertise clinique et sa connaissance des interactions entre le microbiote oral et la santé parodontale.",
       "photo": "../../assets/uploads/julie-demoulin.jpg",
       "photoAlt": "Portrait du Dr Julie Demoulin"
     },
-    "pointsTitle": "Nos engagements scientifiques",
-    "points": [
+    "note": "Le test ne pose pas de diagnostic : il oriente, le praticien examine."
+  },
+  "product": {
+    "eyebrow": "Le test {marque}",
+    "name": "Votre bilan complet de *santé orale*.",
+    "subtitle": "",
+    "description": "Votre salive en dit long. Quelques minutes de prélèvement chez vous, et le laboratoire fait le reste. Des chiffres, pas des impressions.",
+    "image": "",
+    "imageAlt": "Le kit {marque} sur fond clair",
+    "imageLabel": "Photo produit : le kit sur fond clair",
+    "cta": {
+      "label": "Réserver mon test — {prix}",
+      "href": "#liste"
+    },
+    "pilotNote": "Ouverture le {lancement}. Premiers kits dès le {livraison}.",
+    "includedTitle": "Votre bilan comprend",
+    "included": [
+      "Votre kit de prélèvement à domicile, avec l'enveloppe retour prépayée.",
+      "L'analyse en laboratoire de votre microbiote oral.",
+      "Votre score de risque de 0 à 100, détaillé en six dimensions.",
+      "Des recommandations adaptées à vos résultats.",
+      "Votre bilan dans votre espace personnel, à partager avec votre praticien."
+    ],
+    "highlights": [
       {
-        "title": "Une technologie de pointe",
-        "text": "Une analyse par séquençage métagénomique shotgun.",
+        "value": "À domicile",
+        "label": "Sans rendez-vous.",
         "icon": ""
       },
       {
-        "title": "Un laboratoire français",
-        "text": "Des échantillons traités et analysés en France.",
+        "value": "En laboratoire",
+        "label": "Votre échantillon analysé.",
         "icon": ""
       },
       {
-        "title": "Une expertise clinique",
-        "text": "Une collaboration avec le pôle parodontie de Sana Oris.",
+        "value": "{delai}",
+        "label": "Pour vos résultats.",
         "icon": ""
       },
       {
-        "title": "Une approche fondée sur la science",
-        "text": "Une méthodologie s'appuyant sur la littérature scientifique et l'expertise de notre comité.",
-        "icon": ""
-      },
-      {
-        "title": "La confidentialité de vos données",
-        "text": "Une attention particulière portée à la protection de vos informations personnelles et de santé.",
+        "value": "100 % digital",
+        "label": "Votre bilan en ligne.",
         "icon": ""
       }
     ]
@@ -486,72 +347,40 @@
     "title": "Vos questions, *nos réponses*.",
     "items": [
       {
-        "question": "Qu'est-ce que le microbiote oral ?",
-        "answer": "Le microbiote oral désigne l'ensemble des micro-organismes présents dans votre cavité buccale. Il participe à votre équilibre naturel. Certains déséquilibres peuvent être associés au développement de maladies bucco-dentaires."
-      },
-      {
         "question": "Qu'est-ce que la maladie parodontale ?",
-        "answer": "La maladie parodontale affecte les gencives et les tissus qui soutiennent vos dents. Elle peut évoluer silencieusement pendant plusieurs années et, en l'absence de prise en charge, entraîner une perte osseuse et un déchaussement des dents."
-      },
-      {
-        "question": "Pourquoi réaliser un test {marque} ?",
-        "answer": "Pour découvrir la composition de votre microbiote oral, identifier les bactéries associées aux principales maladies bucco-dentaires et disposer d'informations biologiques complémentaires pour préserver votre santé orale."
+        "answer": "Une inflammation chronique des gencives et des tissus qui soutiennent les dents, entretenue par certaines bactéries. Elle peut évoluer des années sans douleur et, sans prise en charge, entraîner une perte osseuse et un déchaussement des dents."
       },
       {
         "question": "À qui s'adresse le test ?",
-        "answer": "Aux personnes souhaitant mieux comprendre leur santé orale, qu'elles présentent des symptômes, des antécédents de maladies parodontales ou qu'elles souhaitent simplement adopter une démarche de prévention."
+        "answer": "À toute personne qui veut mieux connaître sa santé orale, avec ou sans symptômes. Certaines maladies parodontales évoluent pendant des années sans douleur : c'est justement là que la prévention a le plus d'intérêt."
       },
       {
-        "question": "Puis-je réaliser le test sans avoir de symptômes ?",
-        "answer": "Oui. Certaines maladies parodontales peuvent évoluer sans douleur. L'analyse de votre microbiote peut compléter votre démarche de prévention et vos consultations dentaires régulières."
-      },
-      {
-        "question": "Quelle technologie utilisez-vous ?",
-        "answer": "{marque} s'appuie sur le séquençage métagénomique shotgun, une technologie permettant d'explorer le matériel génétique microbien présent dans votre échantillon et de caractériser la composition de votre microbiote oral."
-      },
-      {
-        "question": "Comment réaliser mon prélèvement ?",
-        "answer": "Vous recevez directement chez vous un kit contenant le matériel nécessaire et un guide détaillé. Le prélèvement est simple, non invasif et ne nécessite aucun rendez-vous."
-      },
-      {
-        "question": "Comment renvoyer mon échantillon ?",
-        "answer": "Suivez les instructions de retour fournies dans votre kit afin de transmettre votre échantillon au laboratoire."
-      },
-      {
-        "question": "Où mon échantillon est-il analysé ?",
-        "answer": "Votre échantillon est traité et analysé sur une plateforme spécialisée en France."
+        "question": "Comment se passe le prélèvement ?",
+        "answer": "Vous recevez chez vous un kit avec tout le matériel et un guide pas à pas. Le prélèvement de salive est simple, non invasif et sans rendez-vous. Vous le renvoyez ensuite avec l'enveloppe prépayée."
       },
       {
         "question": "Quand vais-je recevoir mes résultats ?",
-        "answer": "Le délai indicatif est de {delai}. Vous serez informé dès que vos résultats seront disponibles dans votre espace personnel."
+        "answer": "Comptez {delai} environ. Vous êtes prévenu dès que votre bilan est disponible dans votre espace personnel."
       },
       {
         "question": "Que faire si mon score est élevé ?",
-        "answer": "Votre bilan vous aide à comprendre les indicateurs qui méritent une attention particulière. Nous vous recommandons de partager vos résultats avec votre chirurgien-dentiste ou votre parodontologue, qui pourra réaliser un examen clinique et vous orienter vers une prise en charge adaptée."
+        "answer": "Partagez votre bilan avec votre chirurgien-dentiste ou votre parodontologue : il réalisera un examen clinique et vous orientera vers une prise en charge adaptée."
       },
       {
         "question": "Le test remplace-t-il une consultation chez le dentiste ?",
-        "answer": "Non. {marque} est un outil d'information biologique complémentaire. Il ne remplace ni un examen clinique, ni un diagnostic, ni un traitement réalisé par un professionnel de santé."
+        "answer": "Non. {marque} apporte des informations biologiques complémentaires. Il ne remplace ni un examen clinique, ni un diagnostic, ni un traitement."
       },
       {
-        "question": "Le test permet-il de détecter des maladies systémiques ?",
-        "answer": "Non. Bien que les liens entre les maladies parodontales et certaines maladies systémiques fassent l'objet de nombreuses recherches, {marque} ne permet pas de diagnostiquer ces maladies ni d'en prédire directement le risque."
+        "question": "Le test détecte-t-il d'autres maladies ?",
+        "answer": "Non. Les liens entre maladies parodontales et maladies chroniques font l'objet de nombreuses recherches, mais {marque} ne diagnostique pas ces maladies et n'en prédit pas le risque."
       },
       {
-        "question": "À quelle fréquence dois-je renouveler mon test ?",
-        "answer": "Un nouveau bilan à six mois peut être envisagé pour observer l'évolution de votre microbiote, en fonction de votre situation et des recommandations de votre praticien."
+        "question": "Combien coûte le test, et quand pourrai-je commander ?",
+        "answer": "Le bilan {marque} est proposé à {prixBarre}. Pour le lancement, nos Founding Members bénéficient d'un tarif exclusif de {prix}. Les commandes ouvrent le {lancement}, premiers kits dès le {livraison}."
       },
       {
-        "question": "Combien coûte le test ?",
-        "answer": "Le bilan {marque} est proposé au prix de {prixBarre}.\n\nÀ l'occasion de notre lancement, nos Founding Members bénéficient d'un tarif exclusif de {prix}."
-      },
-      {
-        "question": "Quand pourrai-je commander mon test ?",
-        "answer": "Les commandes ouvriront le {lancement} 2026. La réception des premiers kits est prévue à partir du {livraison} 2027."
-      },
-      {
-        "question": "Que deviennent mes données personnelles ?",
-        "answer": "Vos informations personnelles et de santé sont traitées dans le respect des exigences réglementaires applicables. Retrouvez toutes les informations relatives à leur utilisation et à leur protection dans notre politique de confidentialité."
+        "question": "Que deviennent mes données ?",
+        "answer": "Vos informations personnelles et de santé sont traitées dans le respect de la réglementation. Tout est détaillé dans notre politique de confidentialité."
       }
     ],
     "contactText": "Une autre question ?",
@@ -560,7 +389,7 @@
   "waitlist": {
     "eyebrow": "",
     "title": "Devenez l'un de nos *Founding Members*.",
-    "text": "Soyez parmi les premiers à découvrir votre microbiote oral et à bénéficier du bilan {marque}.\n\nProfitez de notre tarif de lancement exclusif.",
+    "text": "Soyez parmi les premiers à découvrir ce que votre salive dit de vous, au tarif de lancement.",
     "emailLabel": "Adresse e-mail",
     "emailPlaceholder": "prenom@exemple.fr",
     "consentText": "J'accepte de recevoir des informations sur le lancement d'{marque}. Je peux me désinscrire à tout moment.",
@@ -573,7 +402,7 @@
     "errorConsent": "Veuillez cocher la case pour continuer.",
     "errorNetwork": "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.",
     "errorRateLimit": "Trop de tentatives. Merci de réessayer dans quelques minutes.",
-    "note": "Réception des premiers kits prévue à partir du {livraison}.",
+    "note": "Premiers kits dès le {livraison}.",
     "priceNote": "Ouverture des commandes le {lancement}."
   },
   "finalCta": {
@@ -585,6 +414,6 @@
       "label": "Commander mon test",
       "href": "#offres"
     },
-    "reassurance": "Prélèvement à domicile · Analyse en France · Bilan personnalisé"
+    "reassurance": "Prélèvement à domicile · Analyse en laboratoire · Bilan personnalisé"
   }
 }

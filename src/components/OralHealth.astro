@@ -1,7 +1,7 @@
 ---
 /**
- * La maladie parodontale : texte d'explication et les trois stades
- * (gencive saine → gingivite → parodontite), illustrés.
+ * Pourquoi se tester : la maladie (trois stades illustrés), les signes à ne pas ignorer,
+ * et les liens étudiés avec la santé globale (avec leurs sources).
  */
 import type { CollectionEntry } from 'astro:content';
 import { fmt, paragraphs, type Vars } from '../lib/text';
@@ -20,7 +20,7 @@ const looks = [
   <div class="container">
     <div class="two-col">
       <div class="lead-col" data-reveal>
-        {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+        {data.eyebrow && <p class="eyebrow" set:html={fmt(data.eyebrow, vars)} />}
         <h2 id="oral-title" set:html={fmt(data.title, vars)} />
       </div>
       <div class="intro" data-reveal>
@@ -57,6 +57,43 @@ const looks = [
       )
     }
 
+    {
+      data.signs.length > 0 && (
+        <div class="signs" data-reveal>
+          {data.signsTitle && <h3 class="signs-title" set:html={fmt(data.signsTitle, vars)} />}
+          <ul class="chips">
+            {data.signs.map((s) => <li set:html={fmt(s, vars)} />)}
+          </ul>
+          {data.signsNote && <p class="signs-note" set:html={fmt(data.signsNote, vars)} />}
+        </div>
+      )
+    }
+
+    {
+      data.bodyItems.length > 0 && (
+        <div class="body theme-navy" data-reveal>
+          <div class="body-head">
+            {data.bodyTitle && <h3 class="body-title" set:html={fmt(data.bodyTitle, vars)} />}
+            {data.bodyIntro && <p class="muted" set:html={fmt(data.bodyIntro, vars)} />}
+          </div>
+          <ul class="body-items" data-stagger>
+            {data.bodyItems.map((it) => (
+              <li>
+                <h4 set:html={fmt(it.title, vars)} />
+                <p set:html={fmt(it.text, vars)} />
+                {it.sourceUrl ? (
+                  <a class="src" href={it.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    {data.linkLabel || 'Lire l’étude'} · {it.source}
+                    <span class="visually-hidden"> (nouvelle fenêtre)</span>
+                  </a>
+                ) : it.source && <p class="src">{it.source}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
     {data.note && (
       <p class="footnote" data-reveal>
         {data.noteUrl ? <a href={data.noteUrl} target="_blank" rel="noopener noreferrer" set:html={fmt(data.note, vars)} /> : <span set:html={fmt(data.note, vars)} />}
@@ -72,7 +109,7 @@ const looks = [
   .intro { display: grid; gap: 18px; font-size: calc(var(--fs-body) + 1px); color: var(--fg-2); }
   .intro p:first-child { color: var(--fg); font-size: calc(var(--fs-body) + 3px); line-height: 1.5; }
 
-  .stages-wrap { margin-top: 96px; }
+  .stages-wrap { margin-top: 64px; }
   .stages-title { font-size: clamp(24px, 2.4vw, 32px); }
   .stages { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .stage { display: grid; grid-template-rows: auto 1fr; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); }
@@ -86,16 +123,37 @@ const looks = [
   .stage { position: relative; }
   .tooth { border-radius: var(--radius) var(--radius) 0 0; }
 
+  .signs { margin-top: 64px; display: grid; justify-items: center; gap: 20px; text-align: center; }
+  .signs-title { font-size: clamp(24px, 2.6vw, 34px); }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; }
+  .chips li { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: var(--surface); border: 1px solid var(--edge); font-size: 15px; font-weight: 500; color: var(--fg); transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
+  .chips li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 4px rgb(254 44 119 / 0.16); }
+  .chips li:hover { border-color: var(--rose); transform: translateY(-2px); }
+  .signs-note { font-family: var(--font-display); font-size: 20px; color: var(--accent-text); }
+
+  .body { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); gap: 56px; padding: 56px; border-radius: var(--radius); background: var(--blue); color: var(--fg); }
+  .body-title { font-size: clamp(28px, 3vw, 42px); color: var(--fg); }
+  .body-head p { margin-top: 16px; }
+  .body-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .body-items li { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 2px solid var(--rose); }
+  .body-items h4 { font-size: 24px; color: var(--fg); }
+  .body-items p { font-size: 15px; color: var(--fg-2); }
+  .src { margin-top: auto; padding-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose); text-underline-offset: 4px; }
+
   .footnote { margin-top: 28px; font-size: 13px; color: var(--fg-3); max-width: 48em; }
   .footnote a { color: inherit; text-underline-offset: 3px; }
   .footnote a:hover { color: var(--accent-text); }
 
   @media (max-width: 1024px) {
+    .body { grid-template-columns: 1fr; gap: 32px; padding: 40px 32px; }
     .two-col { grid-template-columns: 1fr; gap: 32px; }
     .lead-col { position: static; }
   }
   @media (max-width: 760px) {
-    .stages-wrap { margin-top: 56px; }
+    .body { padding: 28px 20px; }
+    .body-items { grid-template-columns: 1fr; }
+    .chips li { font-size: 14px; padding: 10px 16px; }
+    .stages-wrap { margin-top: 48px; }
     .stages { grid-template-columns: 1fr; }
     .stage:not(:last-child)::after { top: auto; bottom: -11px; right: calc(50% - 10px); transform: rotate(90deg); }
     .tooth { height: 150px; }

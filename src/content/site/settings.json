@@ -1,8 +1,8 @@
 {
   "brand": "Orosoma",
   "baseline": "Comprendre. Prévenir. Préserver.",
-  "seoTitle": "Orosoma — Test salivaire et analyse du microbiote oral",
-  "seoDescription": "Analysez votre microbiote oral grâce à un test à domicile. Séquençage ADN, bilan personnalisé et prévention des maladies parodontales.",
+  "seoTitle": "Orosoma · La prise de sang de votre santé orale",
+  "seoDescription": "Votre salive en dit long sur votre santé. Un test à domicile, une analyse en laboratoire et un score de risque de 0 à 100 pour comprendre votre santé orale et agir avant les premiers symptômes.",
   "price": "195 €",
   "priceOld": "210 €",
   "priceNote": "Founding Members",
@@ -17,19 +17,19 @@
   "nav": [
     {
       "label": "Pourquoi se tester",
-      "href": "#signes"
-    },
-    {
-      "label": "Notre test",
-      "href": "#offres"
+      "href": "#probleme"
     },
     {
       "label": "Vos résultats",
       "href": "#score"
     },
     {
-      "label": "Notre science",
-      "href": "#technologie"
+      "label": "Comment ça marche",
+      "href": "#parcours"
+    },
+    {
+      "label": "Nos experts",
+      "href": "#experts"
     },
     {
       "label": "FAQ",
@@ -37,7 +37,7 @@
     }
   ],
   "headerCta": {
-    "label": "Commander mon test",
+    "label": "Réserver mon test",
     "href": "#liste"
   },
   "announcement": "Devenez Founding Member — Découvrez notre premier test au tarif exclusif de {prix}.",
@@ -45,16 +45,16 @@
   "brandDescription": "Orosoma propose une analyse du microbiote oral à domicile pour mieux comprendre les mécanismes bactériens associés aux maladies bucco-dentaires, agir en prévention et suivre leur évolution.",
   "footerNav": [
     {
-      "label": "Notre test",
+      "label": "Pourquoi se tester",
+      "href": "#probleme"
+    },
+    {
+      "label": "Le test",
       "href": "#offres"
     },
     {
-      "label": "Notre science",
-      "href": "#technologie"
-    },
-    {
-      "label": "La maladie parodontale",
-      "href": "#probleme"
+      "label": "Nos experts",
+      "href": "#experts"
     },
     {
       "label": "FAQ",

@@ -12,7 +12,7 @@ const screen = data.appScreen;
 <section class="section band theme-light journey" id="parcours" aria-labelledby="journey-title">
   <div class="container grid">
     <div class="copy" data-reveal>
-      {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+      {data.eyebrow && <p class="eyebrow" set:html={fmt(data.eyebrow, vars)} />}
       <h2 id="journey-title" set:html={fmt(data.title, vars)} />
       {data.intro && <p class="lead intro" set:html={fmt(data.intro, vars)} />}
       <ol class="steps" data-timeline>
@@ -129,7 +129,7 @@ const screen = data.appScreen;
   .dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--color-accent); background: transparent; }
   .done .dot { background: var(--rose); border-color: var(--rose); }
   .track-label { font-weight: 500; color: var(--fg); }
-  .track-state { color: var(--fg-3); white-space: nowrap; }
+  .track-state { color: var(--fg-3); text-align: right; max-width: 11ch; line-height: 1.25; }
   .done .track-state { color: var(--accent-text); font-weight: 600; }
   .app-note { margin-top: auto; padding: 12px; border-radius: 10px; background: var(--surface-2); font-size: 12px; line-height: 1.4; color: var(--fg-2); }
 

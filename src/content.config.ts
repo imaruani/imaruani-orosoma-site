@@ -98,55 +98,15 @@ const home = defineCollection({
         intro: z.string(),
         stagesTitle: z.string().default(''),
         stages: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+        signsTitle: z.string().default(''),
+        signs: z.array(z.string()).default([]),
+        signsNote: z.string().default(''),
+        bodyTitle: z.string().default(''),
+        bodyIntro: z.string().default(''),
+        linkLabel: z.string().default(''),
+        bodyItems: z.array(point).default([]),
         note: z.string().default(''),
         noteUrl: z.string().default(''),
-      }),
-      systemic: z.object({
-        eyebrow: z.string().default(''),
-        title: z.string(),
-        intro: z.string(),
-        linkLabel: z.string().default(''),
-        items: z.array(point),
-        closing: z.string().default(''),
-        note: z.string().default(''),
-      }),
-      signs: z
-        .object({
-          eyebrow: z.string().default(''),
-          title: z.string(),
-          intro: z.string().default(''),
-          items: z.array(z.object({ question: z.string(), answer: z.string() })),
-          noSymptomTitle: z.string().default(''),
-          noSymptomText: z.string().default(''),
-          cta: cta.optional(),
-          note: z.string().default(''),
-        })
-        .optional(),
-      microbiome: z.object({
-        eyebrow: z.string().default(''),
-        title: z.string(),
-        intro: z.string(),
-        listTitle: z.string().default(''),
-        list: z.array(z.string()).default([]),
-      }),
-      medical: z
-        .object({
-          eyebrow: z.string().default(''),
-          title: z.string(),
-          intro: z.string(),
-          points: z.array(z.object({ title: z.string(), text: z.string() })),
-          tester: z.string().default(''),
-          // Bouton affiché seulement si un lien est renseigné
-          cta: optionalCta,
-          note: z.string().default(''),
-        })
-        .optional(),
-      technology: z.object({
-        eyebrow: z.string().default(''),
-        title: z.string(),
-        intro: z.string(),
-        steps: z.array(z.object({ title: z.string(), text: z.string() })),
-        tags: z.string().default(''),
       }),
       product: z.object({
         eyebrow: z.string().default(''),
@@ -190,18 +150,13 @@ const home = defineCollection({
           note: z.string().default(''),
         }),
       }),
-      followup: z.object({
-        eyebrow: z.string().default(''),
-        title: z.string(),
-        intro: z.string(),
-        steps: z.array(z.object({ time: z.string().default(''), title: z.string(), text: z.string() })),
-        image: optionalImage(image),
-        placeholder: z.string().default(''),
-      }),
       science: z.object({
         eyebrow: z.string().default(''),
         title: z.string(),
         intro: z.string(),
+        points: z.array(point),
+        tester: z.string().default(''),
+        expertTitle: z.string().default(''),
         expert: z.object({
           name: z.string(),
           role: z.string(),
@@ -210,8 +165,7 @@ const home = defineCollection({
           photo: optionalImage(image),
           photoAlt: z.string(),
         }),
-        pointsTitle: z.string().default(''),
-        points: z.array(point),
+        note: z.string().default(''),
       }),
       faq: z.object({
         eyebrow: z.string().default(''),
@@ -296,7 +250,7 @@ const block = (image: any) =>
     z.object({
       type: z.literal('section'),
       // Réutilise une section de la page d'accueil
-      name: z.enum(['product', 'signs', 'score', 'journey', 'science', 'faq', 'waitlist', 'kpis']),
+      name: z.enum(['product', 'score', 'journey', 'science', 'faq', 'waitlist', 'kpis']),
     }),
   ]);
 

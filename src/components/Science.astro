@@ -1,107 +1,94 @@
 ---
+/**
+ * L'approche médicale : la parodontie médicale (repérer, cibler, rééquilibrer),
+ * puis les experts derrière le score (Dr Demoulin, pôle parodontie de Sana Oris).
+ */
 import type { CollectionEntry } from 'astro:content';
 import Visual from './Visual.astro';
 import { fmt, paragraphs, plain, type Vars } from '../lib/text';
 
 interface Props { data: CollectionEntry<'home'>['data']['science']; vars: Vars; compact?: boolean }
-const { data, vars, compact = false } = Astro.props;
+const { data, vars } = Astro.props;
 const e = data.expert;
 ---
 
-<section class="section band theme-light science" id="science" aria-labelledby={compact ? "expert-name" : "science-title"}>
+<section class="section band theme-navy science" id="experts" aria-labelledby="science-title">
   <div class="container">
-    {!compact && (
     <div class="head" data-reveal>
-      {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
-      <h2 id="science-title" set:html={fmt(data.title, vars)} />
+      <div>
+        {data.eyebrow && <p class="eyebrow" set:html={fmt(data.eyebrow, vars)} />}
+        <h2 id="science-title" set:html={fmt(data.title, vars)} />
+      </div>
       <div class="lead intro">
         {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
       </div>
     </div>
+
+    <ol class="flow" data-stagger>
+      {data.points.map((pt, i) => (
+        <li class="step">
+          <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 set:html={fmt(pt.title, vars)} />
+          <p set:html={fmt(pt.text, vars)} />
+        </li>
+      ))}
+    </ol>
+    {data.tester && (
+      <p class="tester" data-reveal>
+        <span class="dot" aria-hidden="true" />
+        <span set:html={fmt(data.tester, vars)} />
+      </p>
     )}
 
-    <article class:list={["expert", { "is-first": compact }]} aria-labelledby="expert-name" data-reveal>
-      <Visual image={e.photo} alt={plain(e.photoAlt, vars)} placeholder={`Photo du ${e.name}`} ratio="1 / 1" class="expert-photo" sizes="(max-width: 640px) 100vw, 320px">
-        <div class="monogram" aria-hidden="true">
-          <span class="mono-letter">{e.name.replace(/^Dr\.?\s*/i, '').charAt(0)}</span>
-          <span class="caption">Photo à venir</span>
-        </div>
-      </Visual>
+    {data.expertTitle && <h3 class="expert-title" data-reveal set:html={fmt(data.expertTitle, vars)} />}
+    <article class="expert" aria-labelledby="expert-name" data-reveal>
+      <Visual image={e.photo} alt={plain(e.photoAlt, vars)} placeholder={`Photo du ${e.name}`} ratio="1 / 1" class="expert-photo" sizes="(max-width: 640px) 100vw, 320px" />
       <div class="expert-body">
         {e.role && <p class="eyebrow expert-role" set:html={fmt(e.role, vars)} />}
-        <h3 id="expert-name" set:html={fmt(e.name, vars)} />
+        <h4 id="expert-name" set:html={fmt(e.name, vars)} />
         <p class="expert-spec" set:html={fmt(e.specialty, vars)} />
         <div class="expert-bio muted">
           {paragraphs(e.bio).map((p) => <p set:html={fmt(p, vars)} />)}
         </div>
       </div>
     </article>
-
-    {data.pointsTitle && <h3 class="points-title" data-reveal set:html={fmt(data.pointsTitle, vars)} />}
-    <ol class="points" data-stagger>
-      {
-        data.points.map((pt, i) => (
-          <li>
-            <h3 set:html={fmt(pt.title, vars)} />
-            <p class="muted" set:html={fmt(pt.text, vars)} />
-          </li>
-        ))
-      }
-    </ol>
+    {data.note && <p class="caption note" data-reveal set:html={fmt(data.note, vars)} />}
   </div>
 </section>
 
 <style>
-  .more { margin-top: 48px; }
-  .head { max-width: 760px; }
-  .intro { margin-top: 24px; display: grid; gap: 16px; }
-  .expert.is-first { margin-top: 0; }
-  .expert {
-    margin-top: 64px;
-    display: grid;
-    grid-template-columns: 320px minmax(0, 1fr);
-    gap: 48px;
-    align-items: center;
-    padding: 32px;
-    background: var(--surface);
-    border: 1px solid var(--edge);
-    border-radius: var(--radius);
-  }
-  .expert-body h3 { font-size: 40px; }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: end; }
+  .head h2 { font-size: clamp(32px, 4vw, 56px); }
+  .intro { display: grid; gap: 12px; }
+
+  .flow { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .step { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 32px 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
+  .step:hover { border-color: var(--rose); transform: translateY(-3px); }
+  .step:not(:last-child)::after { content: ''; position: absolute; z-index: 1; top: 50%; right: -15px; width: 16px; height: 16px; border-top: 1.5px solid var(--rose); border-right: 1.5px solid var(--rose); transform: translateY(-50%) rotate(45deg); }
+  .n { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--rose); margin-bottom: 18px; }
+  .step h3 { font-size: 26px; line-height: 1.15; }
+  .step p { font-size: 15.5px; color: var(--fg-2); }
+  .tester { margin-top: 24px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 999px; background: var(--rose); color: var(--white); font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
+
+  .expert-title { margin-top: 96px; font-size: clamp(28px, 3vw, 42px); }
+  .expert { margin-top: 28px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: center; padding: 28px; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius); }
+  .expert-body h4 { font-size: 38px; }
   .expert-role { margin-bottom: 12px; }
-  .expert-spec { margin-top: 12px; font-weight: 500; color: var(--fg-2); }
-  .expert-bio { margin-top: 20px; display: grid; gap: 12px; max-width: 40em; }
-  .points-title { margin-top: 80px; font-size: clamp(24px, 2.4vw, 32px); }
-  .points { margin-top: 32px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
-  .points li { padding-top: 24px; border-top: 2px solid var(--rose); }
-  .pt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-  .pt-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--surface-2); color: var(--accent-text); }
-  .pt-num { font-size: 28px; line-height: 1; }
-  .monogram { display: grid; place-items: center; gap: 8px; text-align: center; }
-  .mono-letter {
-    display: grid;
-    place-items: center;
-    width: 132px;
-    height: 132px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    border: 1px solid var(--edge);
-    font-family: var(--font-display);
-    font-size: 64px;
-    color: var(--rose);
-  }
-  .points h3 { font-size: 20px; line-height: 1.2; margin-bottom: 12px; }
-  .points p { font-size: var(--fs-body-sm); }
+  .expert-spec { margin-top: 10px; font-weight: 500; color: var(--fg); }
+  .expert-bio { margin-top: 18px; display: grid; gap: 12px; max-width: 40em; }
+  .note { margin-top: 20px; }
 
   @media (max-width: 1024px) {
-    .expert { grid-template-columns: 240px minmax(0, 1fr); gap: 32px; }
-    .points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-    .points-title { margin-top: 56px; }
+    .head { grid-template-columns: 1fr; gap: 24px; }
+    .expert { grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
   }
-  @media (max-width: 640px) {
-    .expert { grid-template-columns: 1fr; padding: 20px; gap: 24px; margin-top: 40px; }
-    .expert-body h3 { font-size: 32px; }
-    .points { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
-    .pt-head { margin-bottom: 12px; }
+  @media (max-width: 760px) {
+    .flow { grid-template-columns: 1fr; }
+    .step:not(:last-child)::after { top: auto; bottom: -15px; right: 50%; transform: translateX(50%) rotate(135deg); }
+    .expert { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
+    .expert-body h4 { font-size: 30px; }
+    .expert-title { margin-top: 64px; }
+    .tester { border-radius: var(--radius); }
   }
 </style>

@@ -2,15 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import OralHealth from '../components/OralHealth.astro';
-import Systemic from '../components/Systemic.astro';
-import Signs from '../components/Signs.astro';
-import Microbiome from '../components/Microbiome.astro';
-import Medical from '../components/Medical.astro';
-import Technology from '../components/Technology.astro';
 import Product from '../components/Product.astro';
 import ScoreSection from '../components/ScoreSection.astro';
 import Journey from '../components/Journey.astro';
-import Followup from '../components/Followup.astro';
 import Science from '../components/Science.astro';
 import Faq from '../components/Faq.astro';
 import Waitlist from '../components/Waitlist.astro';
@@ -41,11 +35,9 @@ const price = { price: settings.price, priceOld: settings.priceOld, priceNote: s
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Hero hero={home.hero} keyPoints={home.keyPoints} {...price} vars={vars} />
   <OralHealth data={home.oralHealth} vars={vars} />
-  <Systemic data={home.systemic} vars={vars} />
-  <Signs data={home.signs} vars={vars} />
-  <Microbiome data={home.microbiome} vars={vars} />
-  <Medical data={home.medical} vars={vars} />
-  <Technology data={home.technology} vars={vars} />
+  <ScoreSection data={home.score} vars={vars} />
+  <Journey data={home.journey} brand={settings.brand} vars={vars} />
+  <Science data={home.science} vars={vars} />
   <Product
     data={home.product}
     {...price}
@@ -55,10 +47,6 @@ const price = { price: settings.price, priceOld: settings.priceOld, priceNote: s
     score={home.hero.scoreExample}
     vars={vars}
   />
-  <ScoreSection data={home.score} vars={vars} />
-  <Journey data={home.journey} brand={settings.brand} vars={vars} />
-  <Followup data={home.followup} vars={vars} />
-  <Science data={home.science} vars={vars} />
   <Faq data={home.faq} contactHref={contactHref} vars={vars} />
   {settings.launched ? <FinalCta data={home.finalCta} vars={vars} /> : <Waitlist data={home.waitlist} vars={vars} {...price} />}
 </BaseLayout>
