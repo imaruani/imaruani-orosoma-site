@@ -1,55 +1,120 @@
 ---
 /**
- * Le kit de test dessiné d'après la charte : coffret transparent, logo sur le couvercle,
- * mousse rose qui tient le tube et la languette numérotée.
- * Affiché tant que la photo produit n'est pas fournie.
+ * Le coffret du kit dessiné d'après la photo du packaging : boîte plate bleu marine,
+ * logo en haut à gauche, QR code en haut à droite, nom du test en bas à gauche,
+ * grande initiale en bas à droite. Affiché tant que la photo produit n'est pas fournie.
  */
 import Logo from './Logo.astro';
 import { fmt, type Vars } from '../lib/text';
 interface Props { brand: string; lines: string[]; vars: Vars }
 const { brand, lines, vars } = Astro.props;
+
+// QR code décoratif (21 × 21), motif fixe pour un rendu stable.
+const N = 21;
+const finder = (x: number, y: number) => {
+  for (const [ox, oy] of [[0, 0], [N - 7, 0], [0, N - 7]]) {
+    const dx = x - ox, dy = y - oy;
+    if (dx >= 0 && dx < 7 && dy >= 0 && dy < 7) {
+      const edge = dx === 0 || dx === 6 || dy === 0 || dy === 6;
+      const core = dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4;
+      return edge || core ? 1 : 0;
+    }
+    if (dx >= -1 && dx <= 7 && dy >= -1 && dy <= 7) return 0;
+  }
+  return -1;
+};
+let seed = 7;
+const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+const cells: [number, number][] = [];
+for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+  const f = finder(x, y);
+  if (f === 1 || (f === -1 && rand() > 0.52)) cells.push([x, y]);
+}
+const name = lines[0] ?? 'Test salivaire';
 ---
 
 <div class="kit" aria-hidden="true">
-  <div class="lid theme-light">
-    <Logo brand={brand} sub="Mesurer · Prévenir · Durer" size="sm" />
+  <div class="box">
+    <span class="sheen"></span>
+    <div class="top">
+      <Logo brand={brand} negative size="sm" />
+      <svg class="qr" viewBox={`-1 -1 ${N + 2} ${N + 2}`} shape-rendering="crispEdges">
+        <rect x="-1" y="-1" width={N + 2} height={N + 2} fill="#ffffff" />
+        {cells.map(([x, y]) => <rect x={x} y={y} width="1" height="1" fill="#00182C" />)}
+      </svg>
+    </div>
+    <div class="bottom">
+      <p class="name" set:html={fmt(name, vars)} />
+      <span class="initial">O</span>
+    </div>
   </div>
-  <div class="foam">
-    <div class="tube"><span class="cap"></span><span class="liq"></span></div>
-    <div class="tab"><span>#{lines.length ? '01' : '01'}</span></div>
-    <span class="slot"></span>
-  </div>
-  {lines.length > 0 && <p class="kit-caption" set:html={fmt(lines[0], vars)} />}
+  <span class="shadow"></span>
 </div>
 
 <style>
-  .kit { width: min(320px, 86%); display: grid; gap: 14px; justify-items: center; }
-  .lid, .foam { width: 100%; border-radius: var(--radius); }
-  .lid {
-    display: grid;
-    justify-items: center;
-    gap: 6px;
-    padding: 20px 16px 16px;
-    background: linear-gradient(160deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.75));
-    border: 1px solid var(--edge);
-    box-shadow: 0 20px 50px -30px rgb(0 24 44 / 0.35);
-  }
-  .foam {
+  .kit { position: relative; width: min(400px, 90%); perspective: 1200px; }
+  .box {
     position: relative;
-    height: 130px;
-    background: var(--rose);
-    border: 6px solid rgb(255 255 255 / 0.85);
-    box-shadow: inset 0 6px 14px rgb(0 0 0 / 0.12), 0 24px 60px -30px rgb(254 44 119 / 0.7);
+    aspect-ratio: 4 / 3;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 26px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 7% 7% 6%;
+    border-radius: 8px;
+    background: linear-gradient(150deg, #0c2a45 0%, #00182c 55%, #00111f 100%);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      inset 0 -10px 0 rgb(0 0 0 / 0.25),
+      0 2px 0 #f3f3f3,
+      0 5px 0 #dcdfe4,
+      0 40px 70px -30px rgb(0 0 0 / 0.75),
+      0 30px 80px -40px rgb(254 44 119 / 0.45);
+    transform: rotateX(14deg) rotateZ(-2deg);
+    transform-origin: center bottom;
+    overflow: hidden;
+    color: #ffffff;
   }
-  .tube { position: relative; width: 26px; height: 96px; border-radius: 6px 6px 14px 14px; background: rgb(255 255 255 / 0.85); border: 1px solid rgb(255 255 255 / 0.9); overflow: hidden; }
-  .cap { position: absolute; inset: 0 0 auto; height: 18px; background: #ffffff; border-bottom: 1px solid var(--edge); }
-  .liq { position: absolute; inset: auto 3px 4px; height: 26px; border-radius: 0 0 10px 10px; background: rgb(249 221 230 / 0.9); }
-  .tab { width: 22px; height: 82px; border-radius: 4px; background: #f2c14e; display: grid; place-items: end center; padding-bottom: 6px; }
-  .tab span { font-size: 7px; font-weight: 600; color: var(--fg); writing-mode: vertical-rl; }
-  .slot { position: absolute; right: 22%; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: rgb(0 0 0 / 0.18); transform: translateY(-50%); }
-  .kit-caption { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); text-align: center; }
+  .sheen {
+    position: absolute;
+    inset: -40% -20% auto auto;
+    width: 80%;
+    height: 140%;
+    background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.09) 50%, transparent 65%);
+    pointer-events: none;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .top :global(.logo-o) { color: #ffffff; width: 36%; }
+  .top :global(.logo-o .mark) { width: 100%; }
+  .qr { width: 22%; height: auto; border-radius: 2px; }
+  .bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+  .name {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+  .initial {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 9vw, 96px);
+    line-height: 0.8;
+    color: var(--rose);
+  }
+  .shadow {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -18px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent);
+    filter: blur(4px);
+    z-index: -1;
+  }
+  @media (max-width: 720px) {
+    .name { font-size: 10px; }
+    .initial { font-size: 58px; }
+  }
 </style>
