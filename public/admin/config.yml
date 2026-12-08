@@ -477,6 +477,13 @@ collections:
                 value_type: "int"
                 min: 0
                 max: 100
+              - name: "keys"
+                label: "Les 3 points clés (colonne de gauche)"
+                widget: "list"
+                required: false
+                fields:
+                  - { name: "title", label: "Titre", widget: "string" }
+                  - { name: "text", label: "Texte", widget: "text" }
               - name: "dimensionsTitle"
                 label: "Titre des dimensions"
                 widget: "string"

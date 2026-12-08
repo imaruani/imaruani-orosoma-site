@@ -144,15 +144,15 @@
   },
   "score": {
     "eyebrow": "03 · Vos résultats",
-    "title": "Un score. *Six dimensions.* Zéro jargon.",
-    "text": "Votre salive devient un bilan clair : un score de risque de 0 à 100, détaillé en six dimensions, et des recommandations pour savoir quoi faire.",
-    "scoreTitle": "Votre score de risque",
-    "scoreText": "Plus il monte, plus votre santé orale demande de l'attention.",
+    "title": "Votre bilan, *en clair*.",
+    "text": "Pas de tableau illisible. Un score, six points et quoi faire ensuite.",
+    "scoreTitle": "",
+    "scoreText": "",
     "example": 54,
     "dimensionsTitle": "",
     "dimensions": [
       {
-        "title": "Santé parodontale",
+        "title": "Gencives",
         "text": "Les bactéries liées à la gingivite et à la parodontite.",
         "level": "Modéré"
       },
@@ -162,7 +162,7 @@
         "level": "Modéré"
       },
       {
-        "title": "Halitose",
+        "title": "Haleine",
         "text": "Les bactéries derrière la mauvaise haleine.",
         "level": "Faible"
       },
@@ -172,12 +172,12 @@
         "level": "Modéré"
       },
       {
-        "title": "Équilibre du microbiote",
+        "title": "Équilibre de la flore",
         "text": "La diversité de votre flore et sa répartition.",
         "level": "Faible"
       },
       {
-        "title": "Candida",
+        "title": "Levures",
         "text": "La présence éventuelle de levures.",
         "level": "Faible"
       }
@@ -187,7 +187,21 @@
       "label": "",
       "href": ""
     },
-    "note": "Écran d'exemple, à titre indicatif."
+    "note": "Écran d'exemple, à titre indicatif.",
+    "keys": [
+      {
+        "title": "Un score de 0 à 100",
+        "text": "Plus il est élevé, plus vos gencives ont besoin d'attention."
+      },
+      {
+        "title": "Six points détaillés",
+        "text": "Gencives, inflammation, haleine, caries, équilibre de votre flore et levures. Pour chacun, un niveau : faible, modéré ou élevé."
+      },
+      {
+        "title": "Quoi faire ensuite",
+        "text": "Des conseils concrets pour votre quotidien et, si besoin, l'orientation vers un parodontologue."
+      }
+    ]
   },
   "journey": {
     "eyebrow": "02 · Le test",

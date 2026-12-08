@@ -131,6 +131,7 @@ const home = defineCollection({
           scoreTitle: z.string().default(''),
           scoreText: z.string().default(''),
           example: z.number().min(0).max(100).default(54),
+          keys: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
           dimensionsTitle: z.string().default(''),
           dimensions: z.array(z.object({ title: z.string(), text: z.string(), level: z.string().default('') })),
           details: z.array(z.object({ title: z.string(), text: z.string(), image: optionalImage(image), placeholder: z.string().default('') })).default([]),

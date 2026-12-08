@@ -28,19 +28,34 @@ const short = (s: string) => s.split('—').pop()!.trim();
 
         <div class="grid">
           <div class="copy" data-reveal>
-            {data.scoreTitle && <h3 class="sub" set:html={fmt(data.scoreTitle, vars)} />}
-            <div class="score-text muted">
-              {paragraphs(data.scoreText).map((p) => <p set:html={fmt(p, vars)} />)}
-            </div>
-            {data.dimensionsTitle && <h3 class="sub dims-title" set:html={fmt(data.dimensionsTitle, vars)} />}
-            <ul class="dims" data-stagger>
-              {data.dimensions.map((d) => (
-                <li>
-                  <h4 set:html={fmt(d.title, vars)} />
-                  <p set:html={fmt(d.text, vars)} />
-                </li>
-              ))}
-            </ul>
+            {data.keys.length > 0 ? (
+              <ol class="keys" data-stagger>
+                {data.keys.map((k, i) => (
+                  <li>
+                    <span class="k-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3 set:html={fmt(k.title, vars)} />
+                      <p set:html={fmt(k.text, vars)} />
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <>
+                {data.scoreTitle && <h3 class="sub" set:html={fmt(data.scoreTitle, vars)} />}
+                <div class="score-text muted">
+                  {paragraphs(data.scoreText).map((p) => <p set:html={fmt(p, vars)} />)}
+                </div>
+                <ul class="dims" data-stagger>
+                  {data.dimensions.map((d) => (
+                    <li>
+                      <h4 set:html={fmt(d.title, vars)} />
+                      <p set:html={fmt(d.text, vars)} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
 
           <div class="stage" data-reveal>
@@ -83,6 +98,14 @@ const short = (s: string) => s.split('—').pop()!.trim();
 }
 
 <style>
+  .keys { display: grid; }
+  .keys li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; padding: 28px 0; border-top: 1px solid var(--edge); }
+  .keys li:last-child { border-bottom: 1px solid var(--edge); }
+  .k-n { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--rose); }
+  .keys h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; }
+  .keys p { margin-top: 8px; font-size: 16px; line-height: 1.55; color: var(--fg-2); max-width: 32em; }
+  @media (max-width: 640px) { .keys li { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 22px 0; } .k-n { font-size: 30px; } }
+
   .head { max-width: 860px; }
   .head h2 { font-size: clamp(32px, 3.8vw, 54px); }
   .text { margin-top: 22px; display: grid; gap: 12px; }
