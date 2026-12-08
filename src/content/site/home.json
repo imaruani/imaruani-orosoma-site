@@ -89,12 +89,6 @@
       "label": "Votre score de risque",
       "text": "Simple à lire, dimension par dimension.",
       "icon": ""
-    },
-    {
-      "value": "6 mois",
-      "label": "Pour prouver le résultat",
-      "text": "On refait le test, on compare.",
-      "icon": ""
     }
   ],
   "oralHealth": {
