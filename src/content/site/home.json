@@ -12,7 +12,7 @@
       "href": "#parcours"
     },
     "reassurance": "Prélèvement à domicile · Analyse en laboratoire · Bilan personnalisé",
-    "note": "Ouverture le {lancement}. Premiers kits dès le {livraison}.",
+    "note": "Premiers kits dès le {livraison}.",
     "scoreExample": 54,
     "scoreLabel": "Exemple de bilan",
     "carouselLabel": "Découvrir {marque} en images",
@@ -312,7 +312,7 @@
       "label": "Réserver mon test — {prix}",
       "href": "#liste"
     },
-    "pilotNote": "Ouverture le {lancement}. Premiers kits dès le {livraison}.",
+    "pilotNote": "Premiers kits dès le {livraison}.",
     "includedTitle": "Votre bilan comprend",
     "included": [
       "Votre kit de prélèvement à domicile, avec l'enveloppe retour prépayée.",
@@ -373,8 +373,8 @@
         "answer": "Non. Les liens entre maladies parodontales et maladies chroniques font l'objet de nombreuses recherches, mais {marque} ne diagnostique pas ces maladies et n'en prédit pas le risque."
       },
       {
-        "question": "Combien coûte le test, et quand pourrai-je commander ?",
-        "answer": "Le bilan {marque} est proposé à {prixBarre}. Pour le lancement, nos Founding Members bénéficient d'un tarif exclusif de {prix}. Les commandes ouvrent le {lancement}, premiers kits dès le {livraison}."
+        "question": "Combien coûte le test ?",
+        "answer": "Le bilan {marque} est proposé à {prixBarre}. Pour le lancement, nos Founding Members bénéficient d'un tarif exclusif de {prix}. Premiers kits dès le {livraison}."
       }
     ],
     "contactText": "Une autre question ?",
@@ -391,13 +391,13 @@
     "submitLabel": "Rejoindre la liste d'attente",
     "sendingLabel": "Envoi en cours…",
     "successTitle": "Merci, votre inscription est confirmée.",
-    "successText": "Rendez-vous le {lancement}. Nous vous écrivons dès l'ouverture.",
+    "successText": "Nous vous écrivons très vite avec la suite.",
     "errorEmail": "Veuillez saisir une adresse e-mail valide.",
     "errorConsent": "Veuillez cocher la case pour continuer.",
     "errorNetwork": "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.",
     "errorRateLimit": "Trop de tentatives. Merci de réessayer dans quelques minutes.",
     "note": "Premiers kits dès le {livraison}.",
-    "priceNote": "Ouverture des commandes le {lancement}.",
+    "priceNote": "",
     "includedTitle": "Votre bilan comprend",
     "included": [
       "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",
