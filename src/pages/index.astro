@@ -36,7 +36,7 @@ const price = { price: settings.price, priceOld: settings.priceOld, priceNote: s
   <OralHealth data={home.oralHealth} vars={vars} />
   <Journey data={home.journey} brand={settings.brand} vars={vars} />
   <ScoreSection data={home.score} vars={vars} />
+  {settings.launched ? <FinalCta data={home.finalCta} vars={vars} checkoutUrl={settings.checkoutUrl} {...price} /> : <Waitlist data={home.waitlist} vars={vars} {...price} />}
   <Science data={home.science} vars={vars} />
   <Faq data={home.faq} contactHref={contactHref} vars={vars} />
-  {settings.launched ? <FinalCta data={home.finalCta} vars={vars} checkoutUrl={settings.checkoutUrl} {...price} /> : <Waitlist data={home.waitlist} vars={vars} {...price} />}
 </BaseLayout>

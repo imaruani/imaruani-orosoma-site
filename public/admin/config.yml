@@ -547,7 +547,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "science"
-            label: "06. L’accompagnement (experts + Sana Oris)"
+            label: "07. L’accompagnement (experts + Sana Oris)"
             widget: "object"
             collapsed: true
             fields:
@@ -708,7 +708,7 @@ collections:
                     widget: "text"
                 summary: "{{value}}"
           - name: "faq"
-            label: "07. FAQ"
+            label: "08. FAQ"
             widget: "object"
             collapsed: true
             fields:
@@ -740,7 +740,7 @@ collections:
                 label: "Lien contact"
                 widget: "string"
           - name: "waitlist"
-            label: "08. Liste d’attente (si les commandes sont fermées)"
+            label: "06. Liste d’attente (si les commandes sont fermées)"
             widget: "object"
             collapsed: true
             fields:
@@ -811,7 +811,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "finalCta"
-            label: "08. Commander (quand les commandes sont ouvertes)"
+            label: "06. Commander (quand les commandes sont ouvertes)"
             widget: "object"
             collapsed: true
             fields:

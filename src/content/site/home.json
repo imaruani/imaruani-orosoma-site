@@ -257,7 +257,7 @@
     }
   },
   "science": {
-    "eyebrow": "04 · L'accompagnement",
+    "eyebrow": "05 · L'accompagnement",
     "title": "Après le test, *on vous accompagne*.",
     "intro": "Votre bilan vous donne vos résultats et des conseils pour le quotidien. Pour aller plus loin, vous pouvez en parler au parodontologue de votre choix.",
     "points": [
@@ -343,7 +343,7 @@
     ]
   },
   "faq": {
-    "eyebrow": "05 · FAQ",
+    "eyebrow": "06 · FAQ",
     "title": "Vos questions, *nos réponses*.",
     "items": [
       {
@@ -381,7 +381,7 @@
     "contactLabel": "Contactez-nous."
   },
   "waitlist": {
-    "eyebrow": "06 · Réserver",
+    "eyebrow": "04 · Réserver",
     "title": "Devenez l'un de nos *Founding Members*.",
     "text": "Soyez parmi les premiers à découvrir ce que votre salive dit de vous, au tarif de lancement.",
     "emailLabel": "Adresse e-mail",
@@ -407,7 +407,7 @@
     ]
   },
   "finalCta": {
-    "eyebrow": "06 · Commander",
+    "eyebrow": "04 · Commander",
     "title": "Devenez l'un de nos *Founding Members*.",
     "text": "Soyez parmi les premiers à découvrir ce que votre salive dit de vous, au tarif de lancement.",
     "includedTitle": "Votre bilan comprend",
