@@ -547,7 +547,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "science"
-            label: "06. Du score au soin (experts + Sana Oris)"
+            label: "06. L’accompagnement (experts + Sana Oris)"
             widget: "object"
             collapsed: true
             fields:

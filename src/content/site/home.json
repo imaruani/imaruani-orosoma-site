@@ -257,23 +257,23 @@
     }
   },
   "science": {
-    "eyebrow": "04 · Du score au soin",
-    "title": "Un score ne soigne pas. *Il montre où agir.*",
-    "intro": "Votre bilan donne à votre parodontologue une cible précise : les bactéries qui entretiennent la maladie, pas seulement ses effets. On traite la cause, pas le symptôme.",
+    "eyebrow": "04 · L'accompagnement",
+    "title": "Après le test, *on vous accompagne*.",
+    "intro": "Votre bilan montre les bactéries en cause. Votre parodontologue sait quoi traiter, et vous savez quoi faire au quotidien.",
     "points": [
       {
         "title": "Repérer",
-        "text": "Votre bilan révèle les bactéries associées aux maladies parodontales.",
+        "text": "Le test identifie les bactéries liées aux maladies des gencives.",
         "icon": ""
       },
       {
         "title": "Cibler",
-        "text": "Votre parodontologue sait quoi viser. Fini le traitement à l'aveugle.",
+        "text": "Votre parodontologue sait quoi traiter, au lieu d'avancer à l'aveugle.",
         "icon": ""
       },
       {
         "title": "Rééquilibrer",
-        "text": "Les bons gestes et le bon traitement aident votre flore à retrouver son équilibre.",
+        "text": "Les bons gestes et le bon traitement aident vos gencives à retrouver leur équilibre.",
         "icon": ""
       }
     ],
