@@ -38,5 +38,5 @@ const price = { price: settings.price, priceOld: settings.priceOld, priceNote: s
   <ScoreSection data={home.score} vars={vars} />
   <Science data={home.science} vars={vars} />
   <Faq data={home.faq} contactHref={contactHref} vars={vars} />
-  {settings.launched ? <FinalCta data={home.finalCta} vars={vars} /> : <Waitlist data={home.waitlist} vars={vars} {...price} />}
+  {settings.launched ? <FinalCta data={home.finalCta} vars={vars} checkoutUrl={settings.checkoutUrl} {...price} /> : <Waitlist data={home.waitlist} vars={vars} {...price} />}
 </BaseLayout>

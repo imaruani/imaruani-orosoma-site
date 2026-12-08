@@ -1,40 +1,91 @@
 ---
 /**
- * Dernière section après le lancement (réglage « launched ») : remplace la liste d'attente.
+ * Section « Commander » (réglage « launched ») : remplace la liste d'attente.
+ * Le bouton mène au lien de paiement Stripe défini dans les réglages (checkoutUrl).
  */
 import type { CollectionEntry } from 'astro:content';
-import { fmt, type Vars } from '../lib/text';
+import PriceTag from './PriceTag.astro';
+import { fmt, paragraphs, type Vars } from '../lib/text';
 
-interface Props { data: CollectionEntry<'home'>['data']['finalCta']; vars: Vars }
-const { data, vars } = Astro.props;
+interface Props {
+  data: CollectionEntry<'home'>['data']['finalCta'];
+  vars: Vars;
+  checkoutUrl?: string;
+  price?: string;
+  priceOld?: string;
+  priceNote?: string;
+}
+const { data, vars, checkoutUrl = '', price, priceOld, priceNote } = Astro.props;
+// Lien du bouton : celui du bloc s'il est renseigné, sinon le lien de paiement des réglages.
+const raw = (data.cta.href || checkoutUrl).trim();
+const ready = /^https:\/\//.test(raw);
 ---
 
 <section class="section band theme-navy final" id="liste" aria-labelledby="final-title">
   <div class="container">
     <div class="panel theme-rose" data-reveal>
-      <div>
+      <div class="copy">
+        {data.eyebrow && <p class="eyebrow" set:html={fmt(data.eyebrow, vars)} />}
         <h2 id="final-title" set:html={fmt(data.title, vars)} />
-        <p class="lead text" set:html={fmt(data.text, vars)} />
+        <div class="lead text">
+          {paragraphs(data.text).map((p) => <p set:html={fmt(p, vars)} />)}
+        </div>
+        {data.included.length > 0 && (
+          <div class="inc">
+            {data.includedTitle && <p class="inc-title" set:html={fmt(data.includedTitle, vars)} />}
+            <ul>
+              {data.included.map((i) => <li set:html={fmt(i, vars)} />)}
+            </ul>
+          </div>
+        )}
       </div>
+
       <div class="buy">
-        {data.offer && <p class="offer" set:html={fmt(data.offer, vars)} />}
-        {data.standard && <p class="standard" set:html={fmt(data.standard, vars)} />}
-        <a class="btn btn-dark" href={data.cta.href} set:html={fmt(data.cta.label, vars)} />
-        {data.reassurance && <p class="reassure" set:html={fmt(data.reassurance, vars)} />}
+        {price && <PriceTag price={price} old={priceOld} note={priceNote} size="lg" />}
+        <a
+          class="btn btn-dark pay"
+          href={ready ? raw : '#liste'}
+          aria-disabled={ready ? undefined : 'true'}
+          set:html={fmt(data.cta.label, vars)}
+        />
+        {!ready && <p class="todo" set:html={fmt(raw || '[lien de paiement Stripe]', vars)} />}
+        {data.reassurance && (
+          <p class="reassure">
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" style="display:inline;vertical-align:-1px;margin-right:6px"><path d="M4 7V5a4 4 0 018 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 00-4 0v2z" fill="currentColor" /></svg>
+            <span set:html={fmt(data.reassurance, vars)} />
+          </p>
+        )}
+        {data.legal && <a class="legal" href="/conditions-generales-de-vente/" set:html={fmt(data.legal, vars)} />}
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .panel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 64px; align-items: center; padding: 72px; border-radius: var(--radius); background: var(--rose); color: var(--blue); }
-  .panel h2 { font-size: clamp(32px, 4vw, 56px); color: var(--blue); }
+  .panel { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: center; padding: 72px; border-radius: var(--radius); background: var(--rose); color: var(--blue); }
+  .panel :global(h2), .panel :global(.lead), .panel :global(.eyebrow) { color: var(--blue); }
+  .panel h2 { font-size: clamp(34px, 4.2vw, 60px); }
   .panel h2 :global(.it) { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; text-decoration-color: rgb(255 255 255 / 0.75); }
-  .text { margin-top: 20px; color: var(--blue); max-width: 30em; }
-  .buy { display: grid; gap: 12px; justify-items: start; }
-  .offer { font-family: var(--font-display); font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; }
-  .standard { font-size: 14px; font-weight: 500; }
-  .buy :global(.btn) { margin-top: 8px; }
-  .reassure { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; }
-  @media (max-width: 900px) { .panel { grid-template-columns: 1fr; gap: 32px; padding: 36px 24px; } .buy, .buy :global(.btn) { width: 100%; } }
+  .text { margin-top: 18px; max-width: 30em; }
+
+  .inc { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgb(0 24 44 / 0.18); }
+  .inc-title { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
+  .inc ul { display: grid; gap: 10px; }
+  .inc li { position: relative; padding-left: 28px; font-size: 15px; line-height: 1.45; }
+  .inc li::before { content: ''; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #00182C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+
+  .buy { display: grid; gap: 14px; justify-items: stretch; padding: 40px 36px; border-radius: var(--radius); background: #fff; color: #00182C; box-shadow: 0 24px 60px rgb(0 24 44 / 0.18); }
+  .buy :global(.price-tag) { justify-content: center; }
+  .buy :global(.price-tag .now) { color: #00182C; }
+  .buy .pay { justify-content: center; margin-top: 6px; background: #00182C; color: #fff; border-color: #00182C; }
+  .buy .pay:hover { background: #FE2C77; border-color: #FE2C77; }
+  .todo { text-align: center; font-size: 12px; }
+  .reassure { display: block; font-size: 13px; font-weight: 500; color: rgb(0 24 44 / 0.75); text-align: center; }
+  .legal { text-align: center; font-size: 12px; color: rgb(0 24 44 / 0.6); text-underline-offset: 3px; }
+  .legal:hover { color: #FE2C77; }
+
+  @media (max-width: 900px) {
+    .panel { grid-template-columns: 1fr; gap: 32px; padding: 36px 22px; }
+    .buy { padding: 28px 20px; }
+  }
 </style>

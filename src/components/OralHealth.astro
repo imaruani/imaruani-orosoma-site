@@ -18,20 +18,21 @@ const looks = [
 
 <section class="section band theme-light oral" id="probleme" aria-labelledby="oral-title">
   <div class="container">
-    <div class="two-col">
-      <div class="lead-col" data-reveal>
+    <div class="top" data-reveal>
+      <div>
         {data.eyebrow && <p class="eyebrow" set:html={fmt(data.eyebrow, vars)} />}
         <h2 id="oral-title" set:html={fmt(data.title, vars)} />
       </div>
-      <div class="intro" data-reveal>
+      <div class="intro">
         {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
       </div>
     </div>
 
     {
       data.stages.length > 0 && (
-        <div class="stages-wrap" data-reveal>
+        <div class="timeline" data-reveal>
           {data.stagesTitle && <h3 class="stages-title" set:html={fmt(data.stagesTitle, vars)} />}
+          <div class="bar" aria-hidden="true" />
           <ol class="stages" data-stagger>
             {data.stages.map((s, i) => {
               const l = looks[Math.min(i, looks.length - 1)];
@@ -39,14 +40,11 @@ const looks = [
                 <li class="stage">
                   <svg class="tooth" viewBox="0 0 200 220" aria-hidden="true">
                     <rect x="0" y={l.bone} width="200" height={220 - l.bone} fill="#efe3d6" />
-                    <path d={`M0 ${l.bone} Q100 ${l.bone - 10} 200 ${l.bone}`} fill="none" stroke="#d9c6b2" stroke-width="2" />
-                    <path d="M66 20 C66 6 134 6 134 20 L140 118 C140 140 132 205 116 205 C108 205 104 180 100 160 C96 180 92 205 84 205 C68 205 60 140 60 118 Z" fill="#ffffff" stroke="#c9d3dc" stroke-width="2" />
-                    <path d={`M0 ${l.gum + 20} L0 ${l.gum} Q30 ${l.gum - 8 - l.swell} 62 ${l.gum - 4 - l.swell} L62 220 L0 220 Z M200 ${l.gum + 20} L200 ${l.gum} Q170 ${l.gum - 8 - l.swell} 138 ${l.gum - 4 - l.swell} L138 220 L200 220 Z`} fill={l.color} opacity="0.92" />
-                    {i > 0 && <g class="bact" fill="#00182C">{[[70, l.gum - 10], [128, l.gum - 6], [76, l.gum + 8], [124, l.gum + 14]].slice(0, i * 2).map(([x, y]) => <circle cx={x} cy={y} r="3.2" />)}</g>}
+                    <path d="M66 20 C66 6 134 6 134 20 L140 118 C140 140 132 205 116 205 C108 205 104 180 100 160 C96 180 92 205 84 205 C68 205 60 140 60 118 Z" fill="#ffffff" stroke="#c9d3dc" stroke-width="3" />
+                    <path d={`M0 ${l.gum + 20} L0 ${l.gum} Q30 ${l.gum - 8 - l.swell} 62 ${l.gum - 4 - l.swell} L62 220 L0 220 Z M200 ${l.gum + 20} L200 ${l.gum} Q170 ${l.gum - 8 - l.swell} 138 ${l.gum - 4 - l.swell} L138 220 L200 220 Z`} fill={l.color} />
                   </svg>
-                  <div class="stage-body">
-                    <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                    <h4 set:html={fmt(s.title, vars)} />
+                  <div>
+                    <h4><span class="n">{String(i + 1).padStart(2, '0')}</span> <span set:html={fmt(s.title, vars)} /></h4>
                     <p set:html={fmt(s.text, vars)} />
                   </div>
                 </li>
@@ -103,25 +101,19 @@ const looks = [
 </section>
 
 <style>
-  .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: start; }
-  .lead-col { position: sticky; top: calc(var(--header-h) + 48px); }
-  .lead-col h2 { font-size: clamp(32px, 3.8vw, 54px); }
-  .intro { display: grid; gap: 18px; font-size: calc(var(--fs-body) + 1px); color: var(--fg-2); }
-  .intro p:first-child { color: var(--fg); font-size: calc(var(--fs-body) + 3px); line-height: 1.5; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: end; }
+  .top h2 { font-size: clamp(28px, 3vw, 42px); }
+  .intro { font-size: calc(var(--fs-body) + 1px); line-height: 1.55; color: var(--fg); max-width: 34em; }
 
-  .stages-wrap { margin-top: 64px; }
-  .stages-title { font-size: clamp(24px, 2.4vw, 32px); }
-  .stages { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .stage { display: grid; grid-template-rows: auto 1fr; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); }
-  .tooth { display: block; width: 100%; height: 180px; background: linear-gradient(180deg, #fff 0%, #fdf3f6 100%); border-bottom: 1px solid var(--edge); }
-  .stage-body { padding: 24px 26px 28px; }
-  .n { font-family: var(--font-display); font-size: 15px; color: var(--rose); letter-spacing: 0.08em; }
-  .stage h4 { margin-top: 8px; font-size: 24px; line-height: 1.2; }
-  .stage p { margin-top: 10px; font-size: 15.5px; color: var(--fg-2); }
-  /* Flèche de progression entre les stades */
-  .stage:not(:last-child)::after { content: ''; position: absolute; top: 90px; right: -11px; z-index: 2; width: 20px; height: 20px; border-radius: 50%; background: var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 6l4 4-4 4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
-  .stage { position: relative; }
-  .tooth { border-radius: var(--radius) var(--radius) 0 0; }
+  .timeline { position: relative; margin-top: 44px; }
+  .stages-title { font-size: 22px; margin-bottom: 20px; }
+  .bar { position: absolute; left: 0; right: 0; top: 36px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #f7a8c0, #ff5a8f 50%, #e0245e); }
+  .stages { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .stage { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .tooth { flex: none; width: 72px; height: 72px; border-radius: 50%; background: #fff; border: 1px solid var(--edge); box-shadow: 0 6px 18px rgb(0 24 44 / 0.06); padding: 6px; }
+  .stage h4 { margin-top: 0; font-size: 20px; line-height: 1.2; }
+  .n { font-family: var(--font-display); font-size: 14px; color: var(--rose); letter-spacing: 0.08em; margin-right: 4px; }
+  .stage p { margin-top: 4px; font-size: 14.5px; color: var(--fg-2); }
 
   .signs { margin-top: 64px; display: grid; justify-items: center; gap: 20px; text-align: center; }
   .signs-title { font-size: clamp(24px, 2.6vw, 34px); }
@@ -131,7 +123,7 @@ const looks = [
   .chips li:hover { border-color: var(--rose); transform: translateY(-2px); }
   .signs-note { font-family: var(--font-display); font-size: 20px; color: var(--accent-text); }
 
-  .body { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); gap: 56px; padding: 56px; border-radius: var(--radius); background: var(--blue); color: var(--fg); }
+  .body { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); gap: 56px; padding: 56px; border-radius: var(--radius); background: var(--blue); color: var(--fg); }
   .body-title { font-size: clamp(28px, 3vw, 42px); color: var(--fg); }
   .body-head p { margin-top: 16px; }
   .body-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
@@ -146,16 +138,16 @@ const looks = [
 
   @media (max-width: 1024px) {
     .body { grid-template-columns: 1fr; gap: 32px; padding: 40px 32px; }
-    .two-col { grid-template-columns: 1fr; gap: 32px; }
-    .lead-col { position: static; }
+    .top { grid-template-columns: 1fr; gap: 16px; }
   }
   @media (max-width: 760px) {
     .body { padding: 28px 20px; }
     .body-items { grid-template-columns: 1fr; }
     .chips li { font-size: 14px; padding: 10px 16px; }
-    .stages-wrap { margin-top: 48px; }
-    .stages { grid-template-columns: 1fr; }
-    .stage:not(:last-child)::after { top: auto; bottom: -11px; right: calc(50% - 10px); transform: rotate(90deg); }
-    .tooth { height: 150px; }
+    .stages { grid-template-columns: 1fr; gap: 16px; }
+    .stage { flex-direction: row; gap: 16px; }
+    .bar { left: 35px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; background: linear-gradient(180deg, #f7a8c0, #ff5a8f 50%, #e0245e); }
+    .tooth { width: 60px; height: 60px; margin-left: 6px; }
+    .stage h4 { margin-top: 8px; }
   }
 </style>

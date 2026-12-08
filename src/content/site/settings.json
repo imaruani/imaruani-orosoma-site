@@ -37,10 +37,10 @@
     }
   ],
   "headerCta": {
-    "label": "Réserver mon test",
+    "label": "Commander mon test",
     "href": "#liste"
   },
-  "announcement": "Devenez Founding Member — Découvrez notre premier test au tarif exclusif de {prix}.",
+  "announcement": "Offre Founding Members : votre premier test au tarif exclusif de {prix}.",
   "announcementHref": "#liste",
   "brandDescription": "Orosoma propose une analyse du microbiote oral à domicile pour mieux comprendre les mécanismes bactériens associés aux maladies bucco-dentaires, agir en prévention et suivre leur évolution.",
   "footerNav": [
@@ -65,5 +65,6 @@
       "href": "#faq"
     }
   ],
-  "launched": false
+  "launched": true,
+  "checkoutUrl": "[lien de paiement Stripe]"
 }

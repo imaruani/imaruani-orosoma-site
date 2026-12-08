@@ -49,6 +49,7 @@ const settings = defineCollection({
     footerNav: z.array(cta).default([]),
     // false : avant le lancement (liste d'attente) ; true : section finale « Commander »
     launched: z.boolean().default(false),
+    checkoutUrl: z.string().default(''),
   }),
 });
 
@@ -204,12 +205,14 @@ const home = defineCollection({
         note: z.string().default(''),
       }),
       finalCta: z.object({
+        eyebrow: z.string().default(''),
         title: z.string(),
         text: z.string(),
-        offer: z.string().default(''),
-        standard: z.string().default(''),
+        includedTitle: z.string().default(''),
+        included: z.array(z.string()).default([]),
         cta,
         reassurance: z.string().default(''),
+        legal: z.string().default(''),
       }),
     }),
 });

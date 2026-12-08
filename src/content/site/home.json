@@ -4,7 +4,7 @@
     "tagline": "Votre salive en dit long sur votre santé.",
     "text": "Un peu de salive, un laboratoire, un score. {marque} révèle les bactéries qui attaquent vos gencives, bien avant la douleur.",
     "primaryCta": {
-      "label": "Réserver mon test",
+      "label": "Commander mon test",
       "href": "#liste"
     },
     "secondaryCta": {
@@ -100,46 +100,46 @@
   "oralHealth": {
     "eyebrow": "01 · Le constat",
     "title": "Une maladie qui ne *prévient pas*.",
-    "intro": "Près d'un adulte sur deux a une parodontite¹. La plupart l'ignorent : elle ne fait pas mal.\n\nQuand elle se voit, l'os qui tient vos dents a déjà commencé à reculer. La seule façon de la prendre de vitesse : la mesurer.",
+    "intro": "Près d'un adulte sur deux a une parodontite¹. Elle ne fait pas mal : quand elle se voit, l'os qui tient vos dents a déjà commencé à reculer.",
     "stagesTitle": "",
     "stages": [
       {
         "title": "Gencive saine",
-        "text": "Des gencives et des tissus de soutien en bonne santé."
+        "text": "Tout est en place."
       },
       {
         "title": "Gingivite",
-        "text": "Rougeurs, gonflements, saignements : l'inflammation s'installe."
+        "text": "Les gencives saignent, l'inflammation s'installe."
       },
       {
         "title": "Parodontite",
-        "text": "Les tissus et l'os qui soutiennent les dents se détruisent peu à peu."
+        "text": "L'os qui tient les dents se détruit."
       }
     ],
     "signsTitle": "",
     "signs": [],
     "signsNote": "",
     "bodyTitle": "Le miroir de votre *santé globale*.",
-    "bodyIntro": "Ce qui se passe dans vos gencives ne reste pas dans vos gencives. Les bactéries parodontales peuvent passer dans le sang, et la recherche étudie leurs liens avec plusieurs maladies chroniques.",
+    "bodyIntro": "Vos gencives et votre microbiote oral en disent long sur le reste de votre corps. En prendre soin, c'est prendre soin de vous tout entier.",
     "linkLabel": "Lire l'étude",
     "bodyItems": [
       {
-        "title": "Cœur",
-        "text": "La parodontite est associée à un risque accru de maladies cardiovasculaires.",
+        "title": "Un lien avec votre cœur",
+        "text": "Les maladies des gencives sont associées à un risque accru de maladies cardiovasculaires.",
         "source": "Sanz et al., 2020",
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32011025/",
         "icon": ""
       },
       {
-        "title": "Diabète",
-        "text": "Le lien joue dans les deux sens : le diabète favorise la parodontite, et l'inflammation des gencives complique le contrôle de la glycémie.",
+        "title": "Un lien avec le diabète",
+        "text": "Le diabète favorise la parodontite, et l'inflammation des gencives complique le contrôle de la glycémie.",
         "source": "Preshaw et al., 2012",
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/22057194/",
         "icon": ""
       },
       {
-        "title": "Alzheimer",
-        "text": "Une bactérie de la parodontite, Porphyromonas gingivalis, est étudiée pour son rôle possible. La causalité reste à établir.",
+        "title": "Un lien étudié avec le cerveau",
+        "text": "Une bactérie des gencives, Porphyromonas gingivalis, est étudiée pour son rôle possible dans la maladie d'Alzheimer.",
         "source": "Dominy et al., 2019",
         "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6357742/",
         "icon": ""
@@ -222,7 +222,7 @@
       }
     ],
     "cta": {
-      "label": "Réserver mon test",
+      "label": "Commander mon test",
       "href": "#liste"
     },
     "appScreen": {
@@ -374,7 +374,7 @@
       },
       {
         "question": "Combien coûte le test ?",
-        "answer": "Le bilan {marque} est proposé à {prixBarre}. Pour le lancement, nos Founding Members bénéficient d'un tarif exclusif de {prix}. Premiers kits dès le {livraison}."
+        "answer": "Le bilan {marque} est proposé à {prixBarre}. Pour le lancement, nos Founding Members bénéficient d'un tarif exclusif de {prix}, payable en ligne par carte. Premiers kits dès le {livraison}."
       }
     ],
     "contactText": "Une autre question ?",
@@ -407,14 +407,21 @@
     ]
   },
   "finalCta": {
-    "title": "Prenez soin de votre santé orale *avant les premiers symptômes*.",
-    "text": "Découvrez votre microbiote grâce à un test à domicile, accédez à votre bilan personnalisé et identifiez les prochaines étapes pour préserver votre santé orale.",
-    "offer": "Offre Founding Members — {prix}",
-    "standard": "Prix standard : {prixBarre}",
+    "eyebrow": "06 · Commander",
+    "title": "Devenez l'un de nos *Founding Members*.",
+    "text": "Soyez parmi les premiers à découvrir ce que votre salive dit de vous, au tarif de lancement.",
+    "includedTitle": "Votre bilan comprend",
+    "included": [
+      "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",
+      "L'analyse en laboratoire de votre microbiote oral.",
+      "Votre score de 0 à 100, détaillé en six dimensions.",
+      "Des recommandations adaptées, à partager avec votre praticien."
+    ],
     "cta": {
       "label": "Commander mon test",
-      "href": "#offres"
+      "href": ""
     },
-    "reassurance": "Prélèvement à domicile · Analyse en laboratoire · Bilan personnalisé"
+    "reassurance": "Paiement sécurisé par carte · Premiers kits dès le {livraison}",
+    "legal": "En commandant, vous acceptez nos conditions générales de vente."
   }
 }

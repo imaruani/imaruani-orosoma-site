@@ -1,0 +1,11 @@
+---
+// Page de retour après un paiement réussi (à indiquer comme « page de confirmation » dans le lien de paiement Stripe).
+import PageLayout from '../layouts/PageLayout.astro';
+import { loadSite } from '../lib/text';
+const { settings } = await loadSite();
+---
+<PageLayout title={`Commande confirmée · ${settings.brand}`} description="Votre commande est confirmée." heading="Merci, votre commande est confirmée." noindex>
+  <p>Bienvenue parmi les Founding Members {settings.brand}. Vous allez recevoir un e-mail de confirmation avec le récapitulatif de votre paiement.</p>
+  <p>Votre kit vous sera envoyé à partir du {settings.shipDate}. Nous vous écrirons au moment de l'expédition.</p>
+  <p><a href="/">Retour à l'accueil</a></p>
+</PageLayout>

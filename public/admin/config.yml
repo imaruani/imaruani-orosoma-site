@@ -74,6 +74,10 @@ collections:
             label: "Commandes ouvertes (remplace la liste d’attente par la section « Commander »)"
             widget: "boolean"
             default: false
+          - name: "checkoutUrl"
+            label: "Lien de paiement Stripe (Payment Link, commence par https://buy.stripe.com/)"
+            widget: "string"
+            required: false
           - name: "nav"
             label: "Menu du haut"
             widget: "list"
@@ -727,7 +731,7 @@ collections:
                 label: "Lien contact"
                 widget: "string"
           - name: "waitlist"
-            label: "08. Réserver : liste d’attente (avant lancement)"
+            label: "08. Liste d’attente (si les commandes sont fermées)"
             widget: "object"
             collapsed: true
             fields:
@@ -798,26 +802,34 @@ collections:
                 widget: "text"
                 required: false
           - name: "finalCta"
-            label: "09. Dernière section (après lancement)"
+            label: "08. Commander (quand les commandes sont ouvertes)"
             widget: "object"
             collapsed: true
             fields:
+              - name: "eyebrow"
+                label: "Petit titre au-dessus"
+                widget: "string"
+                required: false
               - name: "title"
                 label: "Titre. Mettez *un mot* entre astérisques pour le passer en rose"
                 widget: "string"
               - name: "text"
                 label: "Texte"
                 widget: "text"
-              - name: "offer"
-                label: "Offre"
+              - name: "includedTitle"
+                label: "Titre de la liste « inclus »"
                 widget: "string"
                 required: false
-              - name: "standard"
-                label: "Prix standard"
-                widget: "string"
+              - name: "included"
+                label: "Ce que comprend le bilan"
+                widget: "list"
                 required: false
+                field:
+                  label: "Élément"
+                  name: "item"
+                  widget: "string"
               - name: "cta"
-                label: "Bouton"
+                label: "Bouton de paiement"
                 widget: "object"
                 collapsed: false
                 fields:
@@ -825,10 +837,15 @@ collections:
                     label: "Texte du bouton"
                     widget: "string"
                   - name: "href"
-                    label: "Lien (ex. #liste)"
+                    label: "Lien (laisser vide pour utiliser le lien Stripe des réglages)"
                     widget: "string"
+                    required: false
               - name: "reassurance"
-                label: "Réassurance"
+                label: "Réassurance sous le bouton"
+                widget: "string"
+                required: false
+              - name: "legal"
+                label: "Mention CGV (lien vers les conditions générales de vente)"
                 widget: "string"
                 required: false
 
