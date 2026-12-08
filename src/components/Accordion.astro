@@ -3,7 +3,7 @@ import { fmt, paragraphs, type Vars } from '../lib/text';
 
 interface Props {
   id: string;
-  items: { title: string; text: string }[];
+  items: { title: string; text: string; linkLabel?: string; linkHref?: string }[];
   vars: Vars;
   /** « single-open » : un point toujours ouvert. « collapsible » : tout peut être fermé. */
   mode: 'single-open' | 'collapsible';
@@ -42,6 +42,9 @@ const { id, items, vars, mode, openIndex = -1 } = Astro.props;
             <div>
               <div class="accordion-panel-inner">
                 {paragraphs(item.text).map((p) => <p set:html={fmt(p, vars)} />)}
+                {item.linkLabel && item.linkHref && (
+                  <p><a class="acc-link" href={item.linkHref} target={item.linkHref.startsWith('http') ? '_blank' : undefined} rel={item.linkHref.startsWith('http') ? 'noopener' : undefined}>{item.linkLabel} →</a></p>
+                )}
               </div>
             </div>
           </div>

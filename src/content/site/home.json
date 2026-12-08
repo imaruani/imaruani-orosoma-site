@@ -360,7 +360,9 @@
       },
       {
         "question": "Que faire si mon score est élevé ?",
-        "answer": "Partagez votre bilan avec votre chirurgien-dentiste ou votre parodontologue : il réalisera un examen clinique et vous orientera vers une prise en charge adaptée."
+        "answer": "Partagez votre bilan avec votre chirurgien-dentiste ou votre parodontologue : il réalisera un examen clinique et vous orientera vers une prise en charge adaptée. Vous pouvez aussi prendre rendez-vous au pôle parodontie de la clinique Sana Oris.",
+        "linkLabel": "Prendre rendez-vous chez Sana Oris",
+        "linkHref": "#sana-oris"
       },
       {
         "question": "Le test remplace-t-il une consultation chez le dentiste ?",

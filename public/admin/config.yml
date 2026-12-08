@@ -730,6 +730,8 @@ collections:
                   - name: "answer"
                     label: "Réponse"
                     widget: "text"
+                  - { name: "linkLabel", label: "Lien sous la réponse : texte (facultatif)", widget: "string", required: false }
+                  - { name: "linkHref", label: "Lien sous la réponse : adresse (ex. #sana-oris ou https://…)", widget: "string", required: false }
                 summary: "{{question}}"
               - name: "contactText"
                 label: "Texte contact"

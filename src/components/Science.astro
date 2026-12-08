@@ -57,7 +57,7 @@ const external = clinicHref?.startsWith('http');
       </div>
     </article>
     {c && c.title && (
-      <aside class="clinic" aria-labelledby="clinic-title" data-reveal>
+      <aside class="clinic" id="sana-oris" aria-labelledby="clinic-title" data-reveal>
         <div class="clinic-copy">
           {c.eyebrow && <p class="eyebrow clinic-eyebrow" set:html={fmt(c.eyebrow, vars)} />}
           <h3 id="clinic-title" set:html={fmt(c.title, vars)} />
@@ -116,7 +116,7 @@ const external = clinicHref?.startsWith('http');
     .expert-title { margin-top: 64px; }
     .tester { border-radius: var(--radius); }
   }
-  .clinic { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 40px; align-items: center; padding: 44px 48px; border-radius: var(--radius); background: #FCEBF1; color: #00182C; }
+  .clinic { scroll-margin-top: calc(var(--header-h, 80px) + 40px); margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 40px; align-items: center; padding: 44px 48px; border-radius: var(--radius); background: #FCEBF1; color: #00182C; }
   .clinic h3 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; color: #00182C; }
   .clinic-eyebrow { color: #FE2C77; }
   .clinic-text { margin-top: 12px; font-size: 16px; line-height: 1.55; color: rgba(0, 24, 44, 0.75); max-width: 56ch; }

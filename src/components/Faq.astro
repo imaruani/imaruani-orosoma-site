@@ -5,7 +5,7 @@ import { fmt, type Vars } from '../lib/text';
 
 interface Props { data: CollectionEntry<'home'>['data']['faq']; contactHref: string; vars: Vars }
 const { data, contactHref, vars } = Astro.props;
-const items = data.items.map((i) => ({ title: i.question, text: i.answer }));
+const items = data.items.map((i) => ({ title: i.question, text: i.answer, linkLabel: i.linkLabel, linkHref: i.linkHref }));
 ---
 
 <section class="section band theme-light faq" id="faq" aria-labelledby="faq-title">

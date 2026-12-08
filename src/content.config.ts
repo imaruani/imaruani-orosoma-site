@@ -180,7 +180,7 @@ const home = defineCollection({
       faq: z.object({
         eyebrow: z.string().default(''),
         title: z.string(),
-        items: z.array(z.object({ question: z.string(), answer: z.string() })),
+        items: z.array(z.object({ question: z.string(), answer: z.string(), linkLabel: z.string().default(''), linkHref: z.string().default('') })),
         contactText: z.string(),
         contactLabel: z.string(),
       }),
