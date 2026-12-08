@@ -142,7 +142,7 @@ const { hero, keyPoints, price, priceOld, priceNote, vars } = Astro.props;
     .price-value { font-size: 36px; }
     .actions, .actions .btn { width: 100%; }
     .actions { justify-content: center; }
-    .stage { margin-top: 8px; }
+    .stage { display: none; }
     .hud { padding: 10px 12px; }
     .hud-v { font-size: 24px; }
     .hud-score :global(.gauge) { --size: 96px !important; }
@@ -153,5 +153,5 @@ const { hero, keyPoints, price, priceOld, priceNote, vars } = Astro.props;
 
 <script>
   import { initSphere } from '../scripts/sphere';
-  document.querySelectorAll<HTMLCanvasElement>('[data-sphere]').forEach(initSphere);
+  if (!window.matchMedia('(max-width: 640px)').matches) document.querySelectorAll<HTMLCanvasElement>('[data-sphere]').forEach(initSphere);
 </script>
