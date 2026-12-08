@@ -293,7 +293,7 @@
       "text": "Le pôle parodontie de Sana Oris peut vous recevoir pour un examen approfondi et un plan de traitement adapté. Consultation en supplément, non incluse dans le prix du test.",
       "cta": {
         "label": "Prendre rendez-vous",
-        "href": "[lien de prise de rendez-vous Sana Oris]"
+        "href": "https://www.sanaoris.com/prendre-rdv/"
       }
     },
     "note": "Le test ne pose pas de diagnostic : il oriente, le praticien examine."
@@ -362,7 +362,7 @@
         "question": "Que faire si mon score est élevé ?",
         "answer": "Partagez votre bilan avec votre chirurgien-dentiste ou votre parodontologue : il réalisera un examen clinique et vous orientera vers une prise en charge adaptée.",
         "linkLabel": "Trouver un parodontologue",
-        "linkHref": "#sana-oris"
+        "linkHref": "https://www.sanaoris.com/prendre-rdv/"
       },
       {
         "question": "Le test remplace-t-il une consultation chez le dentiste ?",
