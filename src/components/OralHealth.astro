@@ -103,7 +103,8 @@ const looks = [
 <style>
   .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: end; }
   .top h2 { font-size: clamp(28px, 3vw, 42px); }
-  .intro { font-size: calc(var(--fs-body) + 1px); line-height: 1.55; color: var(--fg); max-width: 34em; }
+  .intro { display: grid; gap: 10px; font-size: calc(var(--fs-body) + 1px); line-height: 1.55; color: var(--fg-2); max-width: 34em; }
+  .intro p:first-child { font-size: calc(var(--fs-body) + 4px); line-height: 1.4; color: var(--fg); }
 
   .timeline { position: relative; margin-top: 44px; }
   .stages-title { font-size: 22px; margin-bottom: 20px; }
