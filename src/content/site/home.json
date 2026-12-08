@@ -258,8 +258,8 @@
   },
   "science": {
     "eyebrow": "04 · L'accompagnement",
-    "title": "Après le test, *Sana Oris peut prendre le relais*.",
-    "intro": "Votre bilan vous donne vos résultats et des conseils pour le quotidien.\n\nPour aller plus loin, vous pouvez consulter le parodontologue de votre choix ou prendre rendez-vous au pôle parodontie de Sana Oris. La consultation n'est pas incluse dans le prix du test.",
+    "title": "Après le test, *on vous accompagne*.",
+    "intro": "Votre bilan vous donne vos résultats et des conseils pour le quotidien. Pour aller plus loin, vous pouvez en parler au parodontologue de votre choix.",
     "points": [
       {
         "title": "Repérer",
@@ -288,11 +288,11 @@
       "photoAlt": "Portrait du Dr Julie Demoulin"
     },
     "clinic": {
-      "eyebrow": "En option, après votre bilan",
-      "title": "Prenez rendez-vous au pôle parodontie de *Sana Oris*.",
-      "text": "Vos résultats en main, un parodontologue de la clinique peut vous proposer un examen diagnostic approfondi et un plan de traitement adapté.\n\nConsultation en supplément, non incluse dans le prix du test.",
+      "eyebrow": "",
+      "title": "Besoin d'un parodontologue ?",
+      "text": "Le pôle parodontie de Sana Oris peut vous recevoir pour un examen approfondi et un plan de traitement adapté. Consultation en supplément, non incluse dans le prix du test.",
       "cta": {
-        "label": "Prendre rendez-vous chez Sana Oris",
+        "label": "Prendre rendez-vous",
         "href": "[lien de prise de rendez-vous Sana Oris]"
       }
     },
@@ -360,8 +360,8 @@
       },
       {
         "question": "Que faire si mon score est élevé ?",
-        "answer": "Partagez votre bilan avec votre chirurgien-dentiste ou votre parodontologue : il réalisera un examen clinique et vous orientera vers une prise en charge adaptée. Vous pouvez aussi prendre rendez-vous au pôle parodontie de la clinique Sana Oris.",
-        "linkLabel": "Prendre rendez-vous chez Sana Oris",
+        "answer": "Partagez votre bilan avec votre chirurgien-dentiste ou votre parodontologue : il réalisera un examen clinique et vous orientera vers une prise en charge adaptée.",
+        "linkLabel": "Trouver un parodontologue",
         "linkHref": "#sana-oris"
       },
       {

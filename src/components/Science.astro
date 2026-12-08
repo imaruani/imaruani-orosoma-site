@@ -59,19 +59,17 @@ const external = clinicHref?.startsWith('http');
     {c && c.title && (
       <aside class="clinic" id="sana-oris" aria-labelledby="clinic-title" data-reveal>
         <div class="clinic-copy">
-          {c.eyebrow && <p class="eyebrow clinic-eyebrow" set:html={fmt(c.eyebrow, vars)} />}
           <h3 id="clinic-title" set:html={fmt(c.title, vars)} />
           {c.text && paragraphs(c.text).map((p, i) => <p class:list={["clinic-text", { "clinic-small": i > 0 }]} set:html={fmt(p, vars)} />)}
         </div>
         {c.cta?.label && (
           <div class="clinic-action">
             <a
-              class="btn btn-primary"
+              class="clinic-link"
               href={clinicHref ?? '#experts'}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener' : undefined}
-              set:html={fmt(c.cta.label, vars)}
-            />
+            >{c.cta.label} →</a>
             {!clinicHref && c.cta.href && <span class="clinic-todo" set:html={fmt(c.cta.href, vars)} />}
           </div>
         )}
@@ -86,13 +84,13 @@ const external = clinicHref?.startsWith('http');
   .head h2 { font-size: clamp(32px, 4vw, 56px); }
   .intro { display: grid; gap: 12px; }
 
-  .flow { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .step { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 32px 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--edge); transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease); }
-  .step:hover { border-color: var(--rose); transform: translateY(-3px); }
-  .step:not(:last-child)::after { content: ''; position: absolute; z-index: 1; top: 50%; right: -15px; width: 16px; height: 16px; border-top: 1.5px solid var(--rose); border-right: 1.5px solid var(--rose); transform: translateY(-50%) rotate(45deg); }
-  .n { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--rose); margin-bottom: 18px; }
-  .step h3 { font-size: 26px; line-height: 1.15; }
-  .step p { font-size: 15.5px; color: var(--fg-2); }
+  .flow { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 1px solid var(--edge); padding-top: 24px; }
+  .step { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-items: baseline; }
+  
+  
+  .n { font-family: var(--font-display); font-size: 14px; letter-spacing: 0.08em; color: var(--rose); }
+  .step h3 { font-size: 19px; line-height: 1.2; }
+  .step p { grid-column: 2; font-size: 14.5px; line-height: 1.5; color: var(--fg-2); }
   .tester { margin-top: 24px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 999px; background: var(--rose); color: var(--white); font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
 
@@ -110,21 +108,18 @@ const external = clinicHref?.startsWith('http');
   }
   @media (max-width: 760px) {
     .flow { grid-template-columns: 1fr; }
-    .step:not(:last-child)::after { top: auto; bottom: -15px; right: 50%; transform: translateX(50%) rotate(135deg); }
+    .flow { gap: 18px; }
     .expert { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
     .expert-body h4 { font-size: 30px; }
     .expert-title { margin-top: 64px; }
     .tester { border-radius: var(--radius); }
   }
-  .clinic { scroll-margin-top: calc(var(--header-h, 80px) + 40px); margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 40px; align-items: center; padding: 44px 48px; border-radius: var(--radius); background: #FCEBF1; color: #00182C; }
-  .clinic h3 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; color: #00182C; }
-  .clinic-eyebrow { color: #FE2C77; }
-  .clinic-text { margin-top: 12px; font-size: 16px; line-height: 1.55; color: rgba(0, 24, 44, 0.75); max-width: 56ch; }
-  .clinic-action { display: grid; justify-items: center; gap: 10px; }
-  .clinic-small { margin-top: 10px; font-size: 13px; font-weight: 600; color: #00182C; }
-  .clinic-todo { font-size: 12px; color: rgba(0, 24, 44, 0.6); }
-  @media (max-width: 760px) {
-    .clinic { grid-template-columns: 1fr; padding: 32px 24px; gap: 24px; }
-    .clinic-action { justify-items: stretch; text-align: center; }
-  }
+  .clinic { scroll-margin-top: calc(var(--header-h, 80px) + 40px); margin-top: 28px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding: 20px 0 0; border-top: 1px solid var(--edge); }
+  .clinic-copy { flex: 1 1 520px; }
+  .clinic h3 { font-family: var(--font-body, inherit); font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; font-variant: normal; color: var(--fg); }
+  .clinic-text { margin-top: 4px; font-size: 14px; line-height: 1.55; color: var(--fg-2); max-width: 70ch; }
+  .clinic-action { display: flex; align-items: baseline; gap: 10px; }
+  .clinic-link { font-size: 14px; font-weight: 600; color: var(--fg); text-decoration: underline; text-decoration-color: var(--rose); text-underline-offset: 4px; white-space: nowrap; }
+  .clinic-link:hover { color: var(--rose); }
+  .clinic-todo { font-size: 12px; color: var(--fg-3); }
 </style>
