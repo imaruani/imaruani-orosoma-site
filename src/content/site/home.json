@@ -208,11 +208,6 @@
         "time": "Découvrez",
         "title": "Votre score sous {delai}.",
         "text": "Votre bilan et vos recommandations, dans votre espace personnel."
-      },
-      {
-        "time": "Comparez",
-        "title": "À 6 mois, on refait le test.",
-        "text": "Pour mesurer l'évolution. Les chiffres parlent."
       }
     ],
     "cta": {
@@ -241,11 +236,6 @@
         {
           "label": "Résultats",
           "state": "Sous {delai}",
-          "done": false
-        },
-        {
-          "label": "Test de suivi",
-          "state": "Dans 6 mois",
           "done": false
         }
       ],
