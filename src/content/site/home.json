@@ -258,8 +258,8 @@
   },
   "science": {
     "eyebrow": "04 · L'accompagnement",
-    "title": "Après le test, *on vous accompagne*.",
-    "intro": "Votre bilan montre les bactéries en cause. Votre parodontologue sait quoi traiter, et vous savez quoi faire au quotidien.",
+    "title": "Après le test, *Sana Oris peut prendre le relais*.",
+    "intro": "Votre bilan vous donne vos résultats et des conseils pour le quotidien.\n\nPour aller plus loin, vous pouvez consulter le parodontologue de votre choix ou prendre rendez-vous au pôle parodontie de Sana Oris. La consultation n'est pas incluse dans le prix du test.",
     "points": [
       {
         "title": "Repérer",
@@ -288,9 +288,9 @@
       "photoAlt": "Portrait du Dr Julie Demoulin"
     },
     "clinic": {
-      "eyebrow": "Après votre bilan",
+      "eyebrow": "En option, après votre bilan",
       "title": "Prenez rendez-vous au pôle parodontie de *Sana Oris*.",
-      "text": "Vos résultats en main, un parodontologue de la clinique peut vous proposer un examen diagnostic approfondi et un plan de traitement adapté.",
+      "text": "Vos résultats en main, un parodontologue de la clinique peut vous proposer un examen diagnostic approfondi et un plan de traitement adapté.\n\nConsultation en supplément, non incluse dans le prix du test.",
       "cta": {
         "label": "Prendre rendez-vous chez Sana Oris",
         "href": "[lien de prise de rendez-vous Sana Oris]"

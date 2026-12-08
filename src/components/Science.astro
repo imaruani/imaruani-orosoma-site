@@ -61,7 +61,7 @@ const external = clinicHref?.startsWith('http');
         <div class="clinic-copy">
           {c.eyebrow && <p class="eyebrow clinic-eyebrow" set:html={fmt(c.eyebrow, vars)} />}
           <h3 id="clinic-title" set:html={fmt(c.title, vars)} />
-          {c.text && <p class="clinic-text" set:html={fmt(c.text, vars)} />}
+          {c.text && paragraphs(c.text).map((p, i) => <p class:list={["clinic-text", { "clinic-small": i > 0 }]} set:html={fmt(p, vars)} />)}
         </div>
         {c.cta?.label && (
           <div class="clinic-action">
@@ -121,6 +121,7 @@ const external = clinicHref?.startsWith('http');
   .clinic-eyebrow { color: #FE2C77; }
   .clinic-text { margin-top: 12px; font-size: 16px; line-height: 1.55; color: rgba(0, 24, 44, 0.75); max-width: 56ch; }
   .clinic-action { display: grid; justify-items: center; gap: 10px; }
+  .clinic-small { margin-top: 10px; font-size: 13px; font-weight: 600; color: #00182C; }
   .clinic-todo { font-size: 12px; color: rgba(0, 24, 44, 0.6); }
   @media (max-width: 760px) {
     .clinic { grid-template-columns: 1fr; padding: 32px 24px; gap: 24px; }
