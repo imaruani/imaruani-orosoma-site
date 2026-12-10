@@ -258,22 +258,22 @@
   },
   "science": {
     "eyebrow": "05 · L'accompagnement",
-    "title": "Après le test, *on vous accompagne*.",
-    "intro": "Votre bilan vous donne vos résultats et des conseils pour le quotidien. Pour aller plus loin, vous pouvez en parler au parodontologue de votre choix.",
+    "title": "Un accompagnement, *inclus dans votre test*.",
+    "intro": "Vos résultats ne restent pas de simples chiffres. Avec votre test, vous recevez des recommandations adaptées à votre profil et un bilan à partager avec votre praticien.",
     "points": [
       {
-        "title": "Repérer",
-        "text": "Le test identifie les bactéries liées aux maladies des gencives.",
+        "title": "Comprendre",
+        "text": "Vos résultats expliqués simplement, point par point.",
         "icon": ""
       },
       {
-        "title": "Cibler",
-        "text": "Votre parodontologue sait quoi traiter, au lieu d'avancer à l'aveugle.",
+        "title": "Agir",
+        "text": "Des conseils concrets pour votre quotidien, adaptés à vos résultats.",
         "icon": ""
       },
       {
-        "title": "Rééquilibrer",
-        "text": "Les bons gestes et le bon traitement aident vos gencives à retrouver leur équilibre.",
+        "title": "En parler",
+        "text": "Un bilan clair à partager avec votre dentiste ou votre parodontologue.",
         "icon": ""
       }
     ],
@@ -383,7 +383,7 @@
   "waitlist": {
     "eyebrow": "04 · Réserver",
     "title": "Devenez l'un de nos *Founding Members*.",
-    "text": "Soyez parmi les premiers à découvrir ce que votre salive dit de vous, au tarif de lancement.",
+    "text": "Premiers kits envoyés dès le {livraison}. Réservez le vôtre au tarif Founding Members.",
     "emailLabel": "Adresse e-mail",
     "emailPlaceholder": "prenom@exemple.fr",
     "consentText": "J'accepte de recevoir des informations sur le lancement d'{marque}. Je peux me désinscrire à tout moment.",
@@ -398,30 +398,20 @@
     "errorRateLimit": "Trop de tentatives. Merci de réessayer dans quelques minutes.",
     "note": "Premiers kits dès le {livraison}.",
     "priceNote": "",
-    "includedTitle": "Votre bilan comprend",
-    "included": [
-      "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",
-      "L'analyse en laboratoire de votre microbiote oral.",
-      "Votre score de 0 à 100, détaillé en six dimensions.",
-      "Des recommandations adaptées, à partager avec votre praticien."
-    ]
+    "includedTitle": "",
+    "included": []
   },
   "finalCta": {
     "eyebrow": "04 · Commander",
     "title": "Devenez l'un de nos *Founding Members*.",
-    "text": "Soyez parmi les premiers à découvrir ce que votre salive dit de vous, au tarif de lancement.",
-    "includedTitle": "Votre bilan comprend",
-    "included": [
-      "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",
-      "L'analyse en laboratoire de votre microbiote oral.",
-      "Votre score de 0 à 100, détaillé en six dimensions.",
-      "Des recommandations adaptées, à partager avec votre praticien."
-    ],
+    "text": "Premiers kits envoyés dès le {livraison}. Réservez le vôtre au tarif Founding Members.",
+    "includedTitle": "",
+    "included": [],
     "cta": {
       "label": "Commander mon test",
       "href": ""
     },
-    "reassurance": "Paiement sécurisé par carte · Premiers kits dès le {livraison}",
+    "reassurance": "Paiement sécurisé par carte",
     "legal": "En commandant, vous acceptez nos conditions générales de vente."
   }
 }
