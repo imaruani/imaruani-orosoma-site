@@ -34,10 +34,10 @@ const price = { price: settings.price, priceOld: settings.priceOld, priceNote: s
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Hero hero={home.hero} keyPoints={home.keyPoints} {...price} vars={vars} />
   <OralHealth data={home.oralHealth} vars={vars} />
+  <Journey data={home.journey} brand={settings.brand} vars={vars} />
   <Science data={home.science} vars={vars} part="approach" />
   <ScoreSection data={home.score} vars={vars} />
-  <Journey data={home.journey} brand={settings.brand} vars={vars} />
-  <Science data={home.science} vars={vars} part="proof" />
   {settings.launched ? <FinalCta data={home.finalCta} vars={vars} checkoutUrl={settings.checkoutUrl} {...price} /> : <Waitlist data={home.waitlist} vars={vars} {...price} />}
+  <Science data={home.science} vars={vars} part="proof" />
   <Faq data={home.faq} contactHref={contactHref} vars={vars} />
 </BaseLayout>

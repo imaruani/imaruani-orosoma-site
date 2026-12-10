@@ -12,7 +12,7 @@ const { data, vars, part = 'all' } = Astro.props;
 const showApproach = part !== 'proof';
 const showProof = part !== 'approach';
 const sectionId = part === 'approach' ? 'approche' : 'experts';
-const theme = part === 'approach' ? 'theme-navy' : 'theme-light';
+const theme = part === 'approach' ? 'theme-light' : 'theme-navy';
 const e = data.expert;
 const c = data.clinic;
 // Tant que le vrai lien n'est pas renseigné (placeholder entre crochets), le bouton reste inerte.

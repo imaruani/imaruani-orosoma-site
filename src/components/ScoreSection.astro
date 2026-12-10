@@ -16,7 +16,7 @@ const short = (s: string) => s.split('—').pop()!.trim();
 
 {
   data && (
-    <section class="section band theme-light score" id="score" aria-labelledby="score-title">
+    <section class="section band theme-navy navy-2 score" id="score" aria-labelledby="score-title">
       <div class="container">
         <div class="head" data-reveal>
           {data.eyebrow && <p class="eyebrow" set:html={fmt(data.eyebrow, vars)} />}
@@ -117,7 +117,7 @@ const short = (s: string) => s.split('—').pop()!.trim();
   .examples { margin-top: 72px; }
   .ex-title { font-size: clamp(24px, 2.4vw, 32px); }
   .ex-row { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .ex-card { position: relative; display: grid; justify-items: center; gap: 8px; padding: 28px 24px 26px; border-radius: 22px; background: #fff; color: #00182C; box-shadow: 0 18px 40px rgb(0 24 44 / 0.08); text-align: center; }
+  .ex-card { --fg: #00182C; --fg-2: rgb(0 24 44 / 0.65); --fg-3: rgb(0 24 44 / 0.5); --edge: #e4e8ee; position: relative; display: grid; justify-items: center; gap: 8px; padding: 28px 24px 26px; border-radius: 22px; background: #fff; color: #00182C; box-shadow: 0 18px 40px rgb(0 24 44 / 0.08); text-align: center; }
   .ex-card .s-tag { position: absolute; top: 14px; right: 14px; }
   .ex-label { font-weight: 600; font-size: 15px; }
   .ex-text { font-size: 14px; line-height: 1.5; color: rgb(0 24 44 / 0.7); max-width: 26em; }

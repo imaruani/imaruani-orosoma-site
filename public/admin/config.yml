@@ -376,7 +376,7 @@ collections:
                 widget: "string"
                 required: false
           - name: "journey"
-            label: "06. Le parcours"
+            label: "04. Le test (le parcours)"
             widget: "object"
             collapsed: true
             fields:
@@ -449,7 +449,7 @@ collections:
                     widget: "text"
                     required: false
           - name: "score"
-            label: "05. La mesure (score)"
+            label: "06. Vos résultats (score)"
             widget: "object"
             collapsed: true
             fields:
@@ -556,7 +556,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "science"
-            label: "04. La réponse médicale + 07. La preuve (experts, Sana Oris)"
+            label: "05. La réponse médicale + 08. La preuve (experts, Sana Oris)"
             widget: "object"
             collapsed: true
             fields:
@@ -751,7 +751,7 @@ collections:
                 label: "Lien contact"
                 widget: "string"
           - name: "waitlist"
-            label: "08. Liste d’attente (si les commandes sont fermées)"
+            label: "07. Liste d’attente (si les commandes sont fermées)"
             widget: "object"
             collapsed: true
             fields:
@@ -822,7 +822,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "finalCta"
-            label: "08. Commander (quand les commandes sont ouvertes)"
+            label: "07. Commander (quand les commandes sont ouvertes)"
             widget: "object"
             collapsed: true
             fields:

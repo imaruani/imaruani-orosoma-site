@@ -143,9 +143,9 @@
     "noteUrl": "https://journals.sagepub.com/doi/10.1177/0022034512457373"
   },
   "score": {
-    "eyebrow": "03 · La mesure",
-    "title": "Une mesure, *pas une impression*.",
-    "text": "Comme une prise de sang, le test chiffre. On passe de « mes gencives saignent un peu » à des résultats objectifs, analysés en laboratoire.",
+    "eyebrow": "04 · Vos résultats",
+    "title": "Votre bilan, *en clair*.",
+    "text": "Un score, six axes et quoi faire ensuite. Des résultats analysés en laboratoire, expliqués simplement.",
     "scoreTitle": "",
     "scoreText": "",
     "example": 54,
@@ -222,7 +222,7 @@
     ]
   },
   "journey": {
-    "eyebrow": "04 · Le parcours",
+    "eyebrow": "02 · Le test",
     "title": "Savoir tôt. Traiter la cause. *Prouver le résultat.*",
     "intro": "De votre salle de bain au suivi, quatre étapes.",
     "steps": [
@@ -285,7 +285,7 @@
     }
   },
   "science": {
-    "eyebrow": "02 · La réponse médicale",
+    "eyebrow": "03 · La réponse médicale",
     "title": "Traiter *la cause*, pas le symptôme.",
     "intro": "La maladie parodontale est une infection. La parodontie médicale s'attaque aux bactéries qui l'entretiennent, pas seulement à ses effets.\n\n{marque} lui donne ce qui lui manquait : une analyse biologique pour savoir quoi cibler.",
     "points": [
@@ -325,7 +325,7 @@
       }
     },
     "note": "Le test ne pose pas de diagnostic : il oriente, le praticien examine.",
-    "proofEyebrow": "05 · La preuve",
+    "proofEyebrow": "06 · La preuve",
     "proofIntro": "Le test est conçu avec un comité scientifique de spécialistes de la parodontie."
   },
   "product": {
@@ -423,7 +423,7 @@
     "contactLabel": "Contactez-nous."
   },
   "waitlist": {
-    "eyebrow": "06 · Réserver",
+    "eyebrow": "05 · Réserver",
     "title": "Devenez l'un de nos *Founding Members*.",
     "text": "Premiers kits envoyés dès le {livraison}. Réservez le vôtre au tarif Founding Members.",
     "emailLabel": "Adresse e-mail",
@@ -440,15 +440,25 @@
     "errorRateLimit": "Trop de tentatives. Merci de réessayer dans quelques minutes.",
     "note": "Premiers kits dès le {livraison}.",
     "priceNote": "",
-    "includedTitle": "",
-    "included": []
+    "includedTitle": "Inclus dans votre test",
+    "included": [
+      "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",
+      "L'analyse en laboratoire de votre échantillon.",
+      "Votre score de risque de 0 à 100, détaillé en six axes.",
+      "Des recommandations personnalisées, à partager avec votre praticien."
+    ]
   },
   "finalCta": {
-    "eyebrow": "06 · Commander",
+    "eyebrow": "05 · Commander",
     "title": "Devenez l'un de nos *Founding Members*.",
     "text": "Premiers kits envoyés dès le {livraison}. Réservez le vôtre au tarif Founding Members.",
-    "includedTitle": "",
-    "included": [],
+    "includedTitle": "Inclus dans votre test",
+    "included": [
+      "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",
+      "L'analyse en laboratoire de votre échantillon.",
+      "Votre score de risque de 0 à 100, détaillé en six axes.",
+      "Des recommandations personnalisées, à partager avec votre praticien."
+    ],
     "cta": {
       "label": "Commander mon test",
       "href": ""
