@@ -94,7 +94,7 @@
   "oralHealth": {
     "eyebrow": "01 · Le problème",
     "title": "Une maladie qui ne *prévient pas*.",
-    "intro": "La maladie parodontale touche près d'un adulte sur deux¹, souvent sans le savoir.\n\nC'est une infection des gencives entretenue par certaines bactéries. Elle ne fait pas mal pendant des années : quand elle se voit, les dents ont déjà commencé à se déchausser. Le seul moyen de la prendre de vitesse, c'est de la mesurer.",
+    "intro": "La maladie parodontale touche près d'un adulte sur deux, souvent sans le savoir.\n\nC'est une infection des gencives entretenue par certaines bactéries. Elle ne fait pas mal pendant des années : quand elle se voit, les dents ont déjà commencé à se déchausser. Le seul moyen de la prendre de vitesse, c'est de la mesurer.",
     "stagesTitle": "",
     "stages": [
       {
@@ -120,27 +120,27 @@
       {
         "title": "Un lien avec votre cœur",
         "text": "Les maladies des gencives sont associées à un risque accru de maladies cardiovasculaires.",
-        "source": "Sanz et al., 2020",
-        "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32011025/",
+        "source": "",
+        "sourceUrl": "",
         "icon": ""
       },
       {
         "title": "Un lien avec le diabète",
         "text": "Le diabète favorise la parodontite, et l'inflammation des gencives complique le contrôle de la glycémie.",
-        "source": "Preshaw et al., 2012",
-        "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/22057194/",
+        "source": "",
+        "sourceUrl": "",
         "icon": ""
       },
       {
         "title": "Un lien étudié avec le cerveau",
         "text": "Une bactérie des gencives, Porphyromonas gingivalis, est étudiée pour son rôle possible dans la maladie d'Alzheimer.",
-        "source": "Dominy et al., 2019",
-        "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6357742/",
+        "source": "",
+        "sourceUrl": "",
         "icon": ""
       }
     ],
-    "note": "¹ Eke et al., Journal of Dental Research, 2012 : adultes américains de 30 ans et plus. Le test {marque} ne diagnostique pas ces maladies et n'en prédit pas le risque.",
-    "noteUrl": "https://journals.sagepub.com/doi/10.1177/0022034512457373"
+    "note": "Le test {marque} ne diagnostique pas ces maladies et n'en prédit pas le risque.",
+    "noteUrl": ""
   },
   "score": {
     "eyebrow": "04 · Vos résultats",
