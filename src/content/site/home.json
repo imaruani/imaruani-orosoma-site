@@ -143,7 +143,7 @@
     "noteUrl": ""
   },
   "score": {
-    "eyebrow": "04 · Vos résultats",
+    "eyebrow": "05 · Vos résultats",
     "title": "Votre bilan, *en clair*.",
     "text": "Un score, six axes et quoi faire ensuite. Des résultats analysés en laboratoire, expliqués simplement.",
     "scoreTitle": "",
@@ -269,7 +269,7 @@
     }
   },
   "science": {
-    "eyebrow": "03 · La réponse médicale",
+    "eyebrow": "04 · La réponse médicale",
     "title": "Traiter *la cause*, pas le symptôme.",
     "intro": "La maladie parodontale est une infection. La parodontie médicale s'attaque aux bactéries qui l'entretiennent, pas seulement à ses effets.\n\n{marque} lui donne ce qui lui manquait : une analyse biologique pour savoir quoi cibler.",
     "points": [
@@ -407,7 +407,7 @@
     "contactLabel": "Contactez-nous."
   },
   "waitlist": {
-    "eyebrow": "05 · Réserver",
+    "eyebrow": "03 · Réserver",
     "title": "Devenez l'un de nos *Founding Members*.",
     "text": "Premiers kits envoyés dès le {livraison}. Réservez le vôtre au tarif Founding Members.",
     "emailLabel": "Adresse e-mail",
@@ -433,7 +433,7 @@
     ]
   },
   "finalCta": {
-    "eyebrow": "05 · Commander",
+    "eyebrow": "03 · Commander",
     "title": "Devenez l'un de nos *Founding Members*.",
     "text": "Premiers kits envoyés dès le {livraison}. Réservez le vôtre au tarif Founding Members.",
     "includedTitle": "Inclus dans votre test",

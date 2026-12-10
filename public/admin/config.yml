@@ -449,7 +449,7 @@ collections:
                     widget: "text"
                     required: false
           - name: "score"
-            label: "06. Vos résultats (score)"
+            label: "07. Vos résultats (score)"
             widget: "object"
             collapsed: true
             fields:
@@ -556,7 +556,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "science"
-            label: "05. La réponse médicale + 08. La preuve (experts, Sana Oris)"
+            label: "06. La réponse médicale + 08. La preuve (experts, Sana Oris)"
             widget: "object"
             collapsed: true
             fields:
@@ -751,7 +751,7 @@ collections:
                 label: "Lien contact"
                 widget: "string"
           - name: "waitlist"
-            label: "07. Liste d’attente (si les commandes sont fermées)"
+            label: "05. Liste d’attente (si les commandes sont fermées)"
             widget: "object"
             collapsed: true
             fields:
@@ -822,7 +822,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "finalCta"
-            label: "07. Commander (quand les commandes sont ouvertes)"
+            label: "05. Commander (quand les commandes sont ouvertes)"
             widget: "object"
             collapsed: true
             fields:
