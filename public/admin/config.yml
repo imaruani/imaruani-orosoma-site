@@ -7,7 +7,7 @@
 # En local : `npm run cms` dans un terminal, `npm run dev` dans un autre, puis http://localhost:4321/admin/
 backend:
   name: github
-  repo: imaruani/sana.com
+  repo: imaruani/imaruani-orosoma-site
   branch: main
   commit_messages:
     update: "Contenu : mise à jour de {{slug}}"
