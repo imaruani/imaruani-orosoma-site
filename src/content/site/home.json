@@ -202,28 +202,12 @@
         "text": "Quoi faire au quotidien, et quand consulter votre parodontologue."
       }
     ],
-    "examplesTitle": "À quoi ressemble *votre score*",
-    "examples": [
-      {
-        "value": 18,
-        "label": "Risque faible",
-        "text": "Une flore équilibrée. On garde les bons gestes."
-      },
-      {
-        "value": 54,
-        "label": "Risque modéré",
-        "text": "Des signaux à surveiller. On en parle à son dentiste."
-      },
-      {
-        "value": 82,
-        "label": "Risque élevé",
-        "text": "Les bactéries en cause sont bien présentes. On consulte un parodontologue."
-      }
-    ]
+    "examplesTitle": "",
+    "examples": []
   },
   "journey": {
     "eyebrow": "02 · Le test",
-    "title": "Un geste simple *qui peut tout changer*.",
+    "title": "Un geste simple *qui fait la différence*.",
     "intro": "De votre salle de bain au suivi, quatre étapes.",
     "steps": [
       {
