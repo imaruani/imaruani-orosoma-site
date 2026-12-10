@@ -7,8 +7,12 @@ import type { CollectionEntry } from 'astro:content';
 import Visual from './Visual.astro';
 import { fmt, paragraphs, plain, type Vars } from '../lib/text';
 
-interface Props { data: CollectionEntry<'home'>['data']['science']; vars: Vars; compact?: boolean }
-const { data, vars } = Astro.props;
+interface Props { data: CollectionEntry<'home'>['data']['science']; vars: Vars; compact?: boolean; part?: 'all' | 'approach' | 'proof' }
+const { data, vars, part = 'all' } = Astro.props;
+const showApproach = part !== 'proof';
+const showProof = part !== 'approach';
+const sectionId = part === 'approach' ? 'approche' : 'experts';
+const theme = part === 'approach' ? 'theme-navy' : 'theme-light';
 const e = data.expert;
 const c = data.clinic;
 // Tant que le vrai lien n'est pas renseigné (placeholder entre crochets), le bouton reste inerte.
@@ -16,12 +20,13 @@ const clinicHref = c?.cta?.href && /^(https?:|mailto:|tel:|#|\/)/.test(c.cta.hre
 const external = clinicHref?.startsWith('http');
 ---
 
-<section class="section band theme-light science" id="experts" aria-labelledby="science-title">
+<section class:list={["section band science", theme]} id={sectionId} aria-labelledby={`${sectionId}-title`}>
   <div class="container">
+    {showApproach && (<>
     <div class="head" data-reveal>
       <div>
         {data.eyebrow && <p class="eyebrow" set:html={fmt(data.eyebrow, vars)} />}
-        <h2 id="science-title" set:html={fmt(data.title, vars)} />
+        <h2 id={`${sectionId}-title`} set:html={fmt(data.title, vars)} />
       </div>
       <div class="lead intro">
         {paragraphs(data.intro).map((p) => <p set:html={fmt(p, vars)} />)}
@@ -37,6 +42,17 @@ const external = clinicHref?.startsWith('http');
         </li>
       ))}
     </ol>
+    </>)}
+    {showProof && (<>
+    {part === 'proof' && (
+      <div class="head" data-reveal>
+        <div>
+          {data.proofEyebrow && <p class="eyebrow" set:html={fmt(data.proofEyebrow, vars)} />}
+          <h2 id={`${sectionId}-title`} set:html={fmt(data.expertTitle, vars)} />
+        </div>
+        {data.proofIntro && <div class="lead intro">{paragraphs(data.proofIntro).map((p) => <p set:html={fmt(p, vars)} />)}</div>}
+      </div>
+    )}
     {data.tester && (
       <p class="tester" data-reveal>
         <span class="dot" aria-hidden="true" />
@@ -44,7 +60,7 @@ const external = clinicHref?.startsWith('http');
       </p>
     )}
 
-    {data.expertTitle && <h3 class="expert-title" data-reveal set:html={fmt(data.expertTitle, vars)} />}
+    {part !== 'proof' && data.expertTitle && <h3 class="expert-title" data-reveal set:html={fmt(data.expertTitle, vars)} />}
     <article class="expert" aria-labelledby="expert-name" data-reveal>
       <Visual image={e.photo} alt={plain(e.photoAlt, vars)} placeholder={`Photo du ${e.name}`} ratio="1 / 1" class="expert-photo" sizes="(max-width: 640px) 100vw, 320px" />
       <div class="expert-body">
@@ -76,10 +92,14 @@ const external = clinicHref?.startsWith('http');
       </aside>
     )}
     {data.note && <p class="caption note" data-reveal set:html={fmt(data.note, vars)} />}
+    </>)}
   </div>
 </section>
 
 <style>
+  .head + .tester { margin-top: 32px; }
+  .head + .tester + .expert, .head + .expert { margin-top: 32px; }
+
   .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: end; }
   .head h2 { font-size: clamp(32px, 4vw, 56px); }
   .intro { display: grid; gap: 12px; }
@@ -88,9 +108,9 @@ const external = clinicHref?.startsWith('http');
   .step { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-items: baseline; }
   
   
-  .n { font-family: var(--font-display); font-size: 14px; letter-spacing: 0.08em; color: var(--rose); }
-  .step h3 { font-size: 19px; line-height: 1.2; }
-  .step p { grid-column: 2; font-size: 14.5px; line-height: 1.5; color: var(--fg-2); }
+  .n { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.04em; color: var(--rose); }
+  .step h3 { font-size: 24px; line-height: 1.2; }
+  .step p { grid-column: 2; font-size: 15.5px; line-height: 1.5; color: var(--fg-2); }
   .tester { margin-top: 24px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 999px; background: var(--rose); color: var(--white); font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
 

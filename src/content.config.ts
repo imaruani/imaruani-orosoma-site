@@ -132,6 +132,8 @@ const home = defineCollection({
           scoreText: z.string().default(''),
           example: z.number().min(0).max(100).default(54),
           keys: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+          examplesTitle: z.string().default(''),
+          examples: z.array(z.object({ value: z.number().min(0).max(100), label: z.string(), text: z.string().default('') })).default([]),
           dimensionsTitle: z.string().default(''),
           dimensions: z.array(z.object({ title: z.string(), text: z.string(), level: z.string().default('') })),
           details: z.array(z.object({ title: z.string(), text: z.string(), image: optionalImage(image), placeholder: z.string().default('') })).default([]),
@@ -158,6 +160,8 @@ const home = defineCollection({
         intro: z.string(),
         points: z.array(point),
         tester: z.string().default(''),
+        proofEyebrow: z.string().default(''),
+        proofIntro: z.string().default(''),
         expertTitle: z.string().default(''),
         expert: z.object({
           name: z.string(),

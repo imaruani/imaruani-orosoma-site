@@ -290,7 +290,7 @@ collections:
                 required: false
             summary: "{{value}}"
           - name: "oralHealth"
-            label: "03. Le constat"
+            label: "03. Le problème"
             widget: "object"
             collapsed: true
             fields:
@@ -376,7 +376,7 @@ collections:
                 widget: "string"
                 required: false
           - name: "journey"
-            label: "04. Le test (comment ça marche)"
+            label: "06. Le parcours"
             widget: "object"
             collapsed: true
             fields:
@@ -449,7 +449,7 @@ collections:
                     widget: "text"
                     required: false
           - name: "score"
-            label: "05. Vos résultats"
+            label: "05. La mesure (score)"
             widget: "object"
             collapsed: true
             fields:
@@ -484,6 +484,15 @@ collections:
                 fields:
                   - { name: "title", label: "Titre", widget: "string" }
                   - { name: "text", label: "Texte", widget: "text" }
+              - { name: "examplesTitle", label: "Titre des exemples de score", widget: "string", required: false }
+              - name: "examples"
+                label: "Exemples de score (captures)"
+                widget: "list"
+                required: false
+                fields:
+                  - { name: "value", label: "Score (0 à 100)", widget: "number", value_type: "int", min: 0, max: 100 }
+                  - { name: "label", label: "Niveau (ex. Risque faible)", widget: "string" }
+                  - { name: "text", label: "Phrase", widget: "string", required: false }
               - name: "dimensionsTitle"
                 label: "Titre des dimensions"
                 widget: "string"
@@ -547,7 +556,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "science"
-            label: "07. L’accompagnement (experts + Sana Oris)"
+            label: "04. La réponse médicale + 07. La preuve (experts, Sana Oris)"
             widget: "object"
             collapsed: true
             fields:
@@ -577,6 +586,8 @@ collections:
                 label: "Mention Sana Oris"
                 widget: "text"
                 required: false
+              - { name: "proofEyebrow", label: "Section « La preuve » : petit titre", widget: "string", required: false }
+              - { name: "proofIntro", label: "Section « La preuve » : texte d’intro", widget: "text", required: false }
               - name: "expertTitle"
                 label: "Titre au-dessus de l’expert"
                 widget: "string"
@@ -708,7 +719,7 @@ collections:
                     widget: "text"
                 summary: "{{value}}"
           - name: "faq"
-            label: "08. FAQ"
+            label: "09. FAQ"
             widget: "object"
             collapsed: true
             fields:
@@ -740,7 +751,7 @@ collections:
                 label: "Lien contact"
                 widget: "string"
           - name: "waitlist"
-            label: "06. Liste d’attente (si les commandes sont fermées)"
+            label: "08. Liste d’attente (si les commandes sont fermées)"
             widget: "object"
             collapsed: true
             fields:
@@ -811,7 +822,7 @@ collections:
                 widget: "text"
                 required: false
           - name: "finalCta"
-            label: "06. Commander (quand les commandes sont ouvertes)"
+            label: "08. Commander (quand les commandes sont ouvertes)"
             widget: "object"
             collapsed: true
             fields:
