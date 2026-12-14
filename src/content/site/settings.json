@@ -28,10 +28,6 @@
       "href": "#approche"
     },
     {
-      "label": "Vos résultats",
-      "href": "#score"
-    },
-    {
       "label": "Les experts",
       "href": "#experts"
     },
@@ -59,10 +55,6 @@
     {
       "label": "L'approche",
       "href": "#approche"
-    },
-    {
-      "label": "Vos résultats",
-      "href": "#score"
     },
     {
       "label": "Les experts",

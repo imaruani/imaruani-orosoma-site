@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import OralHealth from '../components/OralHealth.astro';
-import ScoreSection from '../components/ScoreSection.astro';
 import Journey from '../components/Journey.astro';
 import Science from '../components/Science.astro';
 import Faq from '../components/Faq.astro';
@@ -37,7 +36,6 @@ const price = { price: settings.price, priceOld: settings.priceOld, priceNote: s
   <Journey data={home.journey} brand={settings.brand} vars={vars} />
   {settings.launched ? <FinalCta data={home.finalCta} vars={vars} checkoutUrl={settings.checkoutUrl} {...price} /> : <Waitlist data={home.waitlist} vars={vars} {...price} />}
   <Science data={home.science} vars={vars} part="approach" />
-  <ScoreSection data={home.score} vars={vars} />
   <Science data={home.science} vars={vars} part="proof" />
   <Faq data={home.faq} contactHref={contactHref} vars={vars} />
 </BaseLayout>

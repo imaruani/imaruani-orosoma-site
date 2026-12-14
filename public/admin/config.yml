@@ -449,7 +449,7 @@ collections:
                     widget: "text"
                     required: false
           - name: "score"
-            label: "07. Vos résultats (score)"
+            label: "Vos résultats (score) — section masquée sur la page"
             widget: "object"
             collapsed: true
             fields:

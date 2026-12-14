@@ -309,7 +309,7 @@
       }
     },
     "note": "Le test ne pose pas de diagnostic : il oriente, le praticien examine.",
-    "proofEyebrow": "06 · La preuve",
+    "proofEyebrow": "05 · La preuve",
     "proofIntro": "Le test est conçu avec un comité scientifique de spécialistes de la parodontie."
   },
   "product": {
@@ -357,7 +357,7 @@
     ]
   },
   "faq": {
-    "eyebrow": "07 · FAQ",
+    "eyebrow": "06 · FAQ",
     "title": "Vos questions, *nos réponses*.",
     "items": [
       {
