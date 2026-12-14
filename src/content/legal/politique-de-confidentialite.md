@@ -5,11 +5,11 @@ updated: "[date de validation]"
 draft: true
 ---
 
-Orosoma est un service proposé par **[raison sociale]**. Cette page explique quelles données nous collectons, pourquoi, combien de temps nous les gardons et comment exercer vos droits, conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés.
+Orosoma est un service proposé par **SANAK**. Cette page explique quelles données nous collectons, pourquoi, combien de temps nous les gardons et comment exercer vos droits, conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés.
 
 ## Responsable du traitement
 
-**[raison sociale]**, [forme juridique], [adresse du siège], SIRET [numéro SIRET], est responsable du traitement des données collectées sur ce site et dans le cadre du test Orosoma.
+**SANAK**, SAS au capital de 10 000 €, 11 rue Jean Beausire, 75004 Paris, RCS Paris 949 883 532, est responsable du traitement des données collectées sur ce site et dans le cadre du test Orosoma.
 
 Contact : [adresse e-mail de contact]. Délégué à la protection des données (DPO) : [nom et adresse e-mail du DPO, si désigné].
 

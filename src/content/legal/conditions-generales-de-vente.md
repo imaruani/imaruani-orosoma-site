@@ -11,7 +11,7 @@ Les présentes conditions générales de vente (CGV) s'appliquent à toute comma
 
 ## 2. Vendeur
 
-Le test Orosoma est vendu par [raison sociale], [forme juridique] au capital de [montant] €, immatriculée au RCS de [ville] sous le numéro [numéro], SIRET [numéro], dont le siège est situé [adresse du siège].
+Le test Orosoma est vendu par SANAK, société par actions simplifiée au capital de 10 000 €, immatriculée au RCS de Paris sous le numéro 949 883 532, dont le siège est situé 11 rue Jean Beausire, 75004 Paris.
 
 Contact : [adresse e-mail de contact].
 
@@ -32,17 +32,17 @@ Les prix sont indiqués en euros, toutes taxes comprises (TVA au taux en vigueur
 
 Frais de livraison : [montant ou « offerts »].
 
-[raison sociale] peut modifier ses prix à tout moment. Les commandes déjà payées ne sont pas concernées.
+SANAK peut modifier ses prix à tout moment. Les commandes déjà payées ne sont pas concernées.
 
 ## 5. Commande
 
 La commande se passe en ligne : le client clique sur « Commander », renseigne ses coordonnées et son adresse de livraison, puis paie. La commande est définitive après validation du paiement. Un e-mail de confirmation récapitulant la commande est envoyé au client.
 
-[raison sociale] se réserve le droit de refuser une commande en cas de litige existant avec le client ou de demande anormale.
+SANAK se réserve le droit de refuser une commande en cas de litige existant avec le client ou de demande anormale.
 
 ## 6. Paiement
 
-Le paiement s'effectue par carte bancaire au moment de la commande, via la plateforme sécurisée **Stripe**. Les données bancaires sont chiffrées et ne sont jamais transmises à [raison sociale].
+Le paiement s'effectue par carte bancaire au moment de la commande, via la plateforme sécurisée **Stripe**. Les données bancaires sont chiffrées et ne sont jamais transmises à SANAK.
 
 ## 7. Livraison
 
@@ -58,7 +58,7 @@ Si la livraison n'a pas lieu dans le délai annoncé, le client peut demander pa
 
 Le client réalise son prélèvement en suivant le mode d'emploi, puis renvoie l'échantillon au laboratoire avec l'enveloppe fournie. Les résultats sont disponibles en moyenne [délai, par exemple 21 jours ouvrés] après réception de l'échantillon par le laboratoire.
 
-Si l'échantillon ne peut pas être analysé (quantité insuffisante, délai d'envoi dépassé, emballage endommagé), [raison sociale] [conditions à préciser, par exemple envoie un nouveau kit gratuitement une fois].
+Si l'échantillon ne peut pas être analysé (quantité insuffisante, délai d'envoi dépassé, emballage endommagé), SANAK [conditions à préciser, par exemple envoie un nouveau kit gratuitement une fois].
 
 ## 9. Droit de rétractation
 
@@ -68,11 +68,11 @@ Le client dispose d'un délai de **14 jours** à compter de la réception du kit
 
 **Comment se rétracter** : le client envoie, avant la fin du délai, une déclaration claire à [adresse e-mail de contact] (par exemple : « Je souhaite me rétracter de ma commande n° … du … »), ou le formulaire ci-dessous. Il renvoie ensuite le kit **non ouvert et dans son emballage d'origine** à [adresse de retour] dans les 14 jours suivant sa demande. Les frais de retour sont à la charge du client.
 
-**Remboursement** : [raison sociale] rembourse la totalité des sommes versées, frais de livraison initiaux compris, au plus tard 14 jours après avoir été informée de la rétractation. Le remboursement peut être différé jusqu'à réception du kit retourné. Il est effectué avec le même moyen de paiement que celui utilisé pour la commande.
+**Remboursement** : SANAK rembourse la totalité des sommes versées, frais de livraison initiaux compris, au plus tard 14 jours après avoir été informée de la rétractation. Le remboursement peut être différé jusqu'à réception du kit retourné. Il est effectué avec le même moyen de paiement que celui utilisé pour la commande.
 
 **Formulaire de rétractation** (à compléter et renvoyer uniquement si vous souhaitez vous rétracter) :
 
-> À l'attention de [raison sociale], [adresse du siège], [adresse e-mail de contact] :
+> À l'attention de SANAK, 11 rue Jean Beausire, 75004 Paris, [adresse e-mail de contact] :
 > Je vous notifie par la présente ma rétractation du contrat portant sur la vente du bien ci-dessous : test Orosoma.
 > Commandé le : … / Reçu le : …
 > Nom du client : …
@@ -87,7 +87,7 @@ En cas de défaut de conformité, le client dispose de deux ans à compter de la
 
 ## 11. Responsabilité
 
-Le test Orosoma fournit des informations de prévention sur la santé gingivale. Il ne remplace pas un examen par un professionnel de santé. [raison sociale] ne saurait être tenue responsable d'une mauvaise utilisation du kit ou d'un prélèvement non conforme au mode d'emploi.
+Le test Orosoma fournit des informations de prévention sur la santé gingivale. Il ne remplace pas un examen par un professionnel de santé. SANAK ne saurait être tenue responsable d'une mauvaise utilisation du kit ou d'un prélèvement non conforme au mode d'emploi.
 
 ## 12. Données personnelles
 

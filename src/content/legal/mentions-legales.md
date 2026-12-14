@@ -9,18 +9,17 @@ draft: true
 
 Le site Orosoma est édité par :
 
-- **Raison sociale** : [raison sociale]
-- **Forme juridique et capital** : [forme juridique, par exemple SAS] au capital de [montant] €
-- **Siège social** : [adresse du siège]
-- **RCS** : [ville] [numéro]
-- **SIRET** : [numéro SIRET]
-- **Numéro de TVA intracommunautaire** : [numéro]
-- **Directeur ou directrice de la publication** : [prénom nom], [fonction]
+- **Raison sociale** : SANAK
+- **Forme juridique et capital** : société par actions simplifiée (SAS) au capital de 10 000 €
+- **Siège social** : 11 rue Jean Beausire, 75004 Paris
+- **RCS** : Paris 949 883 532
+- **Numéro de TVA intracommunautaire** : FR31949883532
+- **Directrice de la publication** : Shana Aiach-Kohen, présidente
 
 ## Contact
 
 - **E-mail** : [adresse e-mail de contact]
-- **Courrier** : [raison sociale], [adresse du siège]
+- **Courrier** : SANAK, 11 rue Jean Beausire, 75004 Paris
 
 ## Hébergement
 
@@ -32,7 +31,7 @@ Les paiements sont traités par **Stripe Payments Europe, Ltd.**, 1 Grand Canal 
 
 ## Propriété intellectuelle
 
-L'ensemble des contenus de ce site (textes, visuels, logo, marque) est la propriété de [raison sociale], sauf mention contraire. Toute reproduction ou réutilisation, totale ou partielle, sans autorisation écrite préalable est interdite.
+L'ensemble des contenus de ce site (textes, visuels, logo, marque) est la propriété de SANAK, sauf mention contraire. Toute reproduction ou réutilisation, totale ou partielle, sans autorisation écrite préalable est interdite.
 
 ## Données personnelles
 
