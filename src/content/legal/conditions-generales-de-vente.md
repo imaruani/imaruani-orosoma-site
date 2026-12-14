@@ -21,7 +21,7 @@ Le test Nagummy comprend :
 
 - un kit de prélèvement salivaire à réaliser chez soi, avec son mode d'emploi ;
 - l'enveloppe de retour prépayée pour envoyer l'échantillon au laboratoire ;
-- l'analyse de l'échantillon par un laboratoire partenaire ([nom du laboratoire]) ;
+- l'analyse de l'échantillon par un laboratoire de biologie partenaire ;
 - un bilan personnalisé avec un score de 0 à 100 et des recommandations, mis à disposition dans un espace en ligne sécurisé.
 
 Le test Nagummy est un outil de prévention. Il ne constitue ni un diagnostic, ni un traitement, et ne remplace pas une consultation chez un professionnel de santé. Une éventuelle consultation chez un parodontologue n'est pas incluse dans le prix du test.
@@ -46,7 +46,7 @@ Le paiement s'effectue par carte bancaire au moment de la commande, via la plate
 
 ## 7. Livraison
 
-- **Zone de livraison** : [France métropolitaine / autres pays].
+- **Zone de livraison** : Paris uniquement (75). Les commandes avec une adresse de livraison hors de Paris ne peuvent pas être honorées et sont intégralement remboursées.
 - **Date d'expédition** : les premiers kits sont expédiés à partir du [date d'expédition]. Pour les commandes suivantes, le kit est expédié sous [délai] jours ouvrés.
 - **Délai de livraison indicatif** : [délai] après expédition, par [transporteur].
 

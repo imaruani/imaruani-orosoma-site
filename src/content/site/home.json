@@ -12,7 +12,7 @@
       "href": "#parcours"
     },
     "reassurance": "Prélèvement à domicile · Analyse en laboratoire · Bilan personnalisé",
-    "note": "Premiers kits dès le {livraison}.",
+    "note": "Premiers kits dès le {livraison}. Livraison à Paris uniquement.",
     "scoreExample": 54,
     "scoreLabel": "Exemple de bilan",
     "carouselLabel": "Découvrir {marque} en images",
@@ -409,7 +409,7 @@
   "waitlist": {
     "eyebrow": "03 · Réserver",
     "title": "Devenez l'un de nos *Founding Members*.",
-    "text": "Premiers kits envoyés dès le {livraison}. Réservez le vôtre au tarif Founding Members.",
+    "text": "Premiers kits envoyés dès le {livraison}, à Paris uniquement. Réservez le vôtre au tarif Founding Members.",
     "emailLabel": "Adresse e-mail",
     "emailPlaceholder": "prenom@exemple.fr",
     "consentText": "J'accepte de recevoir des informations sur le lancement d'{marque}. Je peux me désinscrire à tout moment.",
@@ -422,7 +422,7 @@
     "errorConsent": "Veuillez cocher la case pour continuer.",
     "errorNetwork": "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.",
     "errorRateLimit": "Trop de tentatives. Merci de réessayer dans quelques minutes.",
-    "note": "Premiers kits dès le {livraison}.",
+    "note": "Premiers kits dès le {livraison}. Livraison à Paris uniquement.",
     "priceNote": "",
     "includedTitle": "Inclus dans votre test",
     "included": [
@@ -437,7 +437,7 @@
   "finalCta": {
     "eyebrow": "03 · Commander",
     "title": "Devenez l'un de nos *Founding Members*.",
-    "text": "Premiers kits envoyés dès le {livraison}. Réservez le vôtre au tarif Founding Members.",
+    "text": "Premiers kits envoyés dès le {livraison}, à Paris uniquement. Réservez le vôtre au tarif Founding Members.",
     "includedTitle": "Inclus dans votre test",
     "included": [
       "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",

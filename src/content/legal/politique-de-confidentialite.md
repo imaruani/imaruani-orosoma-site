@@ -55,7 +55,7 @@ Nous ne partageons vos données qu'avec les sous-traitants suivants, et uniqueme
 
 - **Stripe** (Irlande) : paiement ;
 - **[nom du transporteur]** : livraison du kit ;
-- **[nom du laboratoire]** : analyse de l'échantillon ;
+- **notre laboratoire de biologie partenaire** : analyse de l'échantillon ;
 - **[nom de l'hébergeur certifié HDS]** : hébergement des résultats ;
 - **Netlify** (États-Unis) : hébergement du site ;
 - **Brevo** (France) : envoi des e-mails.
