@@ -227,8 +227,8 @@
       },
       {
         "time": "Suivre",
-        "title": "Un nouveau test à 6 mois.",
-        "text": "Pour objectiver les progrès et vérifier que le traitement a fonctionné."
+        "title": "Un nouveau test chaque année.",
+        "text": "Refaites le test un an plus tard pour voir comment votre santé gingivale a évolué."
       }
     ],
     "cta": {
@@ -261,7 +261,7 @@
         },
         {
           "label": "Test de suivi",
-          "state": "Dans 6 mois",
+          "state": "Dans 1 an",
           "done": false
         }
       ],
@@ -429,8 +429,10 @@
       "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",
       "L'analyse en laboratoire de votre échantillon.",
       "Votre score de risque de 0 à 100, détaillé en six axes.",
-      "Des recommandations personnalisées, à partager avec votre praticien."
-    ]
+      "Des recommandations personnalisées, à partager avec votre praticien.",
+      "1 test par an."
+    ],
+    "notIncluded": "Non inclus : le rendez-vous avec un parodontologue."
   },
   "finalCta": {
     "eyebrow": "03 · Commander",
@@ -441,8 +443,10 @@
       "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",
       "L'analyse en laboratoire de votre échantillon.",
       "Votre score de risque de 0 à 100, détaillé en six axes.",
-      "Des recommandations personnalisées, à partager avec votre praticien."
+      "Des recommandations personnalisées, à partager avec votre praticien.",
+      "1 test par an."
     ],
+    "notIncluded": "Non inclus : le rendez-vous avec un parodontologue.",
     "cta": {
       "label": "Commander mon test",
       "href": ""

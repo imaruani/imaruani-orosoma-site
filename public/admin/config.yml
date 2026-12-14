@@ -781,6 +781,10 @@ collections:
                   label: "Élément"
                   name: "item"
                   widget: "string"
+              - name: "notIncluded"
+                label: "Non inclus (petite ligne sous la liste)"
+                widget: "string"
+                required: false
               - name: "emailLabel"
                 label: "Libellé e-mail"
                 widget: "string"
@@ -848,6 +852,10 @@ collections:
                   label: "Élément"
                   name: "item"
                   widget: "string"
+              - name: "notIncluded"
+                label: "Non inclus (petite ligne sous la liste)"
+                widget: "string"
+                required: false
               - name: "cta"
                 label: "Bouton de paiement"
                 widget: "object"
