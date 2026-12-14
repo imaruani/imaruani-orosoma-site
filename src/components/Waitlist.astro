@@ -35,6 +35,7 @@ const messages = {
             <ul>
               {data.included.map((i) => <li set:html={fmt(i, vars)} />)}
             </ul>
+            {data.recommended && <p class="wl-inc-reco" set:html={fmt(data.recommended, vars)} />}
             {data.notIncluded && <p class="wl-inc-no" set:html={fmt(data.notIncluded, vars)} />}
           </div>
         )}
@@ -109,6 +110,8 @@ const messages = {
   .wl-inc { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(0, 24, 44, 0.18); }
   .wl-inc-title { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
   .wl-inc ul { display: grid; gap: 10px; }
+  .wl-inc-reco { margin-top: 14px; padding-left: 28px; font-size: 14px; line-height: 1.45; font-weight: 600; }
+  .wl-inc-reco + .wl-inc-no { margin-top: 6px; }
   .wl-inc-no { position: relative; margin-top: 14px; padding-left: 28px; font-size: 14px; line-height: 1.45; opacity: 0.75; }
   .wl-inc-no::before { content: ''; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M6 6l6 6M12 6l-6 6' fill='none' stroke='%2300182C' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat; box-sizing: border-box; }
   .wl-inc li { position: relative; padding-left: 28px; font-size: 15px; line-height: 1.45; }

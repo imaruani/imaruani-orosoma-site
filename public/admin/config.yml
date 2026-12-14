@@ -781,6 +781,10 @@ collections:
                   label: "Élément"
                   name: "item"
                   widget: "string"
+              - name: "recommended"
+                label: "Recommandation (petite ligne sous la liste)"
+                widget: "string"
+                required: false
               - name: "notIncluded"
                 label: "Non inclus (petite ligne sous la liste)"
                 widget: "string"
@@ -852,6 +856,10 @@ collections:
                   label: "Élément"
                   name: "item"
                   widget: "string"
+              - name: "recommended"
+                label: "Recommandation (petite ligne sous la liste)"
+                widget: "string"
+                required: false
               - name: "notIncluded"
                 label: "Non inclus (petite ligne sous la liste)"
                 widget: "string"

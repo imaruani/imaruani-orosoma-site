@@ -227,8 +227,8 @@
       },
       {
         "time": "Suivre",
-        "title": "Un nouveau test chaque année.",
-        "text": "Refaites le test un an plus tard pour voir comment votre santé gingivale a évolué."
+        "title": "Un nouveau test tous les 6 mois.",
+        "text": "Nous recommandons 2 tests par an pour voir comment votre santé gingivale évolue."
       }
     ],
     "cta": {
@@ -261,7 +261,7 @@
         },
         {
           "label": "Test de suivi",
-          "state": "Dans 1 an",
+          "state": "Dans 6 mois",
           "done": false
         }
       ],
@@ -429,9 +429,9 @@
       "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",
       "L'analyse en laboratoire de votre échantillon.",
       "Votre score de risque de 0 à 100, détaillé en six axes.",
-      "Des recommandations personnalisées, à partager avec votre praticien.",
-      "1 test par an."
+      "Des recommandations personnalisées, à partager avec votre praticien."
     ],
+    "recommended": "Recommandé : 2 tests par an, pour suivre l'évolution de votre santé gingivale.",
     "notIncluded": "Non inclus : le rendez-vous avec un parodontologue."
   },
   "finalCta": {
@@ -443,9 +443,9 @@
       "Le kit de prélèvement à domicile et l'enveloppe retour prépayée.",
       "L'analyse en laboratoire de votre échantillon.",
       "Votre score de risque de 0 à 100, détaillé en six axes.",
-      "Des recommandations personnalisées, à partager avec votre praticien.",
-      "1 test par an."
+      "Des recommandations personnalisées, à partager avec votre praticien."
     ],
+    "recommended": "Recommandé : 2 tests par an, pour suivre l'évolution de votre santé gingivale.",
     "notIncluded": "Non inclus : le rendez-vous avec un parodontologue.",
     "cta": {
       "label": "Commander mon test",
