@@ -1,101 +1,111 @@
 ---
 title: Politique de confidentialité
-description: Comment Nagummy protège vos données personnelles.
-updated: "[date de validation]"
-draft: true
+description: Comment Nagummy traite vos données personnelles.
+updated: "14 décembre 2026"
+draft: false
 ---
 
-Nagummy est un service proposé par **SANAK**. Cette page explique quelles données nous collectons, pourquoi, combien de temps nous les gardons et comment exercer vos droits, conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés.
+Cette déclaration de confidentialité a été mise à jour le 14 décembre 2026 et s'applique aux citoyens et aux résidents permanents légaux de l'Espace économique européen et de la Suisse.
 
-## Responsable du traitement
+Dans cette déclaration, nous expliquons ce que nous faisons avec les données que nous obtenons à votre sujet via le site Nagummy et le test Nagummy. Nous vous recommandons de la lire attentivement. Lors de nos traitements, nous nous conformons aux exigences de la législation sur la protection des données (RGPD et loi Informatique et Libertés). Cela signifie notamment que :
 
-**SANAK**, SAS au capital de 10 000 €, 11 rue Jean Beausire, 75004 Paris, RCS Paris 949 883 532, est responsable du traitement des données collectées sur ce site et dans le cadre du test Nagummy.
+- nous indiquons clairement dans quelles finalités nous traitons les données personnelles, au moyen de cette déclaration ;
+- nous limitons notre collecte aux seules données nécessaires à des finalités légitimes ;
+- nous demandons d'abord votre consentement explicite lorsque celui-ci est nécessaire, en particulier pour vos données de santé ;
+- nous prenons des mesures de sécurité appropriées pour protéger vos données, et nous en demandons autant à nos sous-traitants ;
+- nous respectons votre droit de consulter, corriger ou supprimer vos données si vous en faites la demande.
 
-Contact : [adresse e-mail de contact]. Délégué à la protection des données (DPO) : [nom et adresse e-mail du DPO, si désigné].
+Si vous avez des questions ou souhaitez savoir exactement quelles données nous conservons, contactez-nous (voir § 10).
 
-## Les données que nous collectons
+## 1. Finalités, données et durées de conservation
 
-**1. Quand vous commandez**
+### 1.1 Traiter et livrer votre commande
 
-- vos nom, prénom, adresse e-mail, téléphone et adresse de livraison ;
-- le détail et l'historique de votre commande.
+- **Données utilisées** : nom, prénom, adresse e-mail, numéro de téléphone, adresse de livraison, détail de la commande. Le paiement est géré par Stripe : nous n'avons jamais accès à vos données de carte bancaire.
+- **Base légale** : l'exécution du contrat.
+- **Durée de conservation** : pendant la relation commerciale, puis 3 ans. Les factures et pièces comptables sont conservées 10 ans (obligation légale).
 
-Le paiement est géré par Stripe. **Nous n'avons jamais accès à vos données de carte bancaire.**
+### 1.2 Analyser votre échantillon et vous remettre votre bilan
 
-**2. Quand vous réalisez le test**
+- **Données utilisées** : votre échantillon de salive, les résultats de son analyse et les informations que vous renseignez pour votre bilan. Ce sont des données de santé.
+- **Base légale** : votre consentement explicite (article 9.2.a du RGPD), recueilli avant l'analyse.
+- **Durée de conservation** : [durée à confirmer], ou jusqu'à ce que vous demandiez leur suppression. L'échantillon est [conditions de destruction à confirmer].
 
-- votre échantillon de salive et les résultats de son analyse ;
-- les informations que vous renseignez éventuellement dans votre espace (par exemple âge, habitudes) : [liste à confirmer].
+### 1.3 Vous contacter (par téléphone, courrier ou e-mail)
 
-Ces informations sont des **données de santé**. Elles bénéficient d'une protection renforcée (voir plus bas).
+- **Données utilisées** : nom, prénom, adresse e-mail, numéro de téléphone.
+- **Base légale** : l'exécution du contrat ou votre demande.
+- **Durée de conservation** : le temps de traiter votre demande, puis 3 ans.
 
-**3. Quand vous vous inscrivez à la liste d'attente** (si elle est ouverte)
+### 1.4 Vous informer du lancement (liste d'attente, si elle est ouverte)
 
-- votre adresse e-mail, votre consentement et sa date.
+- **Données utilisées** : adresse e-mail, date et preuve de votre consentement.
+- **Base légale** : votre consentement.
+- **Durée de conservation** : jusqu'à votre désinscription, et au plus 3 ans après votre dernier contact.
 
-**4. Quand vous naviguez sur le site**
+### 1.5 Se conformer aux obligations légales
 
-- des données techniques de connexion (adresse IP, journaux), traitées par notre hébergeur pour la sécurité du site. Ce site ne dépose aucun cookie publicitaire : voir notre [politique de cookies](/politique-de-cookies/).
+- **Données utilisées** : nom, prénom, adresse e-mail, numéro de téléphone, données de facturation.
+- **Base légale** : le respect d'une obligation légale ou réglementaire.
+- **Durée de conservation** : la durée imposée par la loi.
 
-## Pourquoi et sur quelle base
+## 2. Partage avec d'autres parties
 
-| Utilisation | Base légale |
-|---|---|
-| Traiter votre commande, la livrer, gérer le service client et les retours | Exécution du contrat |
-| Analyser votre échantillon et vous remettre votre bilan | Votre **consentement explicite** (article 9.2.a du RGPD), recueilli avant l'analyse |
-| Conserver les factures et justificatifs comptables | Obligation légale |
-| Vous informer du lancement (liste d'attente) | Votre consentement |
-| Assurer la sécurité du site | Intérêt légitime |
+Nous ne partageons vos données qu'avec les sous-traitants suivants, et uniquement pour les finalités indiquées :
 
-Vos données ne sont **jamais vendues ni louées**, et ne sont jamais utilisées à des fins publicitaires. Vos résultats ne sont pas transmis à un professionnel de santé, à un employeur ni à un assureur sans votre accord.
+- **Stripe** (Irlande) : paiement ;
+- **[nom du transporteur]** : livraison du kit ;
+- **[nom du laboratoire]** : analyse de l'échantillon ;
+- **[nom de l'hébergeur certifié HDS]** : hébergement des résultats ;
+- **Netlify** (États-Unis) : hébergement du site ;
+- **Brevo** (France) : envoi des e-mails.
 
-## Données de santé
+Lorsque des données sont transférées hors de l'Union européenne, ce transfert est encadré par des garanties appropriées (clauses contractuelles types de la Commission européenne ou Data Privacy Framework).
 
-- Votre échantillon est analysé par notre laboratoire partenaire, [nom du laboratoire].
-- Vos résultats sont hébergés chez un **hébergeur certifié HDS** (hébergeur de données de santé) : [nom de l'hébergeur, à confirmer].
-- Seules les personnes habilitées y ont accès, et uniquement pour vous fournir le service.
-- Si vous choisissez de consulter un parodontologue, vous pouvez lui transmettre vos résultats : c'est vous qui décidez.
+Vos résultats ne sont jamais transmis à un professionnel de santé, à un employeur ni à un assureur sans votre accord. Vos données ne sont ni vendues, ni louées, ni utilisées à des fins publicitaires.
 
-## Qui reçoit vos données
+## 3. Cookies
 
-- l'équipe Nagummy, pour ce qui la concerne ;
-- **Stripe** (paiement) ;
-- [nom du transporteur] (livraison) ;
-- [nom du laboratoire] (analyse) ;
-- [nom de l'hébergeur HDS] (hébergement des résultats) ;
-- **Netlify, Inc.** (hébergement du site) ;
-- **Brevo** (e-mails, liste d'attente).
+Ce site ne dépose aucun cookie publicitaire. Pour plus d'informations, consultez notre [politique de cookies](/politique-de-cookies/).
 
-Ces prestataires agissent sur nos instructions. Lorsque des données sont transférées hors de l'Union européenne (par exemple vers Netlify ou Stripe aux États-Unis), ce transfert est encadré par des garanties appropriées : clauses contractuelles types de la Commission européenne ou Data Privacy Framework. [À vérifier pour chaque prestataire.]
+## 4. Pratiques de divulgation
 
-## Combien de temps
+Nous divulguons des informations personnelles si nous y sommes tenus par la loi ou par une décision de justice, en réponse à une autorité habilitée, ou pour une enquête liée à la sécurité publique.
 
-| Données | Durée de conservation |
-|---|---|
-| Commande et données client | Durée de la relation, puis 3 ans pour vous informer de nos services (sauf opposition) |
-| Factures et pièces comptables | 10 ans (obligation légale) |
-| Échantillon de salive | [durée, par exemple détruit après analyse] |
-| Résultats et données de santé | [durée à confirmer], ou jusqu'à la suppression de votre compte |
-| Liste d'attente | Jusqu'à votre désinscription, et au plus 3 ans après votre dernier contact |
+Si notre site ou notre organisation est repris, vendu ou impliqué dans une fusion ou une acquisition, vos données peuvent être communiquées à nos conseillers et à tout acquéreur potentiel, puis transmises aux nouveaux propriétaires.
 
-## Vos droits
+## 5. Sécurité
 
-Vous disposez des droits suivants sur vos données :
+Nous nous engageons à protéger vos données personnelles. Nous prenons les mesures de sécurité appropriées pour limiter les abus et l'accès non autorisé : seules les personnes habilitées ont accès à vos données, l'accès est protégé, les données de santé sont hébergées chez un hébergeur certifié, et nos mesures de sécurité sont régulièrement revues.
 
-- **accès**, **rectification** et **effacement** ;
-- **limitation** et **opposition** au traitement ;
-- **portabilité** ;
-- **retrait de votre consentement** à tout moment ;
-- **définir des directives** sur le sort de vos données après votre décès.
+## 6. Sites web de tierces parties
 
-Pour les exercer, écrivez à [adresse e-mail de contact ou du DPO]. Nous répondons sous un mois. Nous pouvons vous demander de justifier de votre identité.
+Cette déclaration ne s'applique pas aux sites de tierces parties accessibles par des liens depuis notre site. Nous ne pouvons garantir que ces tierces parties traitent vos données de manière fiable ou sécurisée. Nous vous recommandons de lire leurs déclarations de confidentialité.
 
-Vous pouvez aussi introduire une réclamation auprès de la **CNIL** : www.cnil.fr.
+## 7. Modifications de cette déclaration
 
-## Sécurité
+Nous nous réservons le droit de modifier la présente déclaration. Nous vous recommandons de la consulter régulièrement. La date de dernière mise à jour figure en haut de la page.
 
-Nous protégeons vos données par des mesures techniques et organisationnelles adaptées : connexion chiffrée (HTTPS), accès restreint, hébergement certifié pour les données de santé.
+## 8. Accéder à vos données et les modifier
 
-## Mise à jour
+Vous disposez des droits suivants :
 
-Cette politique peut évoluer. La date de dernière mise à jour figure en haut de la page.
+- le droit de savoir pourquoi vos données sont nécessaires, ce qu'elles deviennent et combien de temps elles sont conservées ;
+- **droit d'accès** : accéder aux données que nous détenons sur vous ;
+- **droit de rectification** : compléter, corriger, faire supprimer ou bloquer vos données à tout moment ;
+- **retrait du consentement** : si vous nous avez donné votre consentement, vous pouvez le retirer et faire supprimer vos données ;
+- **droit à la portabilité** : recevoir vos données et les transmettre à un autre responsable de traitement ;
+- **droit d'opposition** : vous opposer au traitement de vos données, sauf motif légitime qui le justifie.
+
+Indiquez toujours clairement qui vous êtes, afin que nous soyons certains de ne pas modifier ni supprimer les données d'une autre personne.
+
+## 9. Déposer une plainte
+
+Si vous n'êtes pas satisfait de la manière dont nous traitons vos données personnelles, vous avez le droit de déposer une réclamation auprès de la CNIL (www.cnil.fr).
+
+## 10. Coordonnées
+
+SANAK  
+11 rue Jean Beausire, 75004 Paris, France  
+E-mail : contact@sanaoris.com  
+Téléphone : 01 82 73 14 00
