@@ -1,6 +1,6 @@
 ---
 title: Politique de cookies
-description: Les cookies et traceurs utilisés sur le site Orosoma.
+description: Les cookies et traceurs utilisés sur le site Nagummy.
 updated: "[date de validation]"
 draft: true
 ---

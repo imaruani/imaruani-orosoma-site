@@ -1,7 +1,7 @@
 {
-  "brand": "Orosoma",
+  "brand": "Nagummy",
   "baseline": "Comprendre. Prévenir. Préserver.",
-  "seoTitle": "Orosoma · La prise de sang de votre santé orale",
+  "seoTitle": "Nagummy · La prise de sang de votre santé orale",
   "seoDescription": "Votre salive en dit long sur votre santé. Un test à domicile, une analyse en laboratoire et un score de risque de 0 à 100 pour comprendre votre santé orale et agir avant les premiers symptômes.",
   "price": "195 €",
   "priceOld": "210 €",
@@ -12,8 +12,8 @@
   "contactEmail": "[adresse e-mail de contact]",
   "instagramUrl": "#",
   "linkedinUrl": "#",
-  "copyright": "© 2027 Orosoma. Tous droits réservés.",
-  "disclaimer": "Le test Orosoma apporte des informations biologiques complémentaires et ne se substitue pas à un examen clinique, à un diagnostic ou à une prise en charge médicale.",
+  "copyright": "© 2027 Nagummy. Tous droits réservés.",
+  "disclaimer": "Le test Nagummy apporte des informations biologiques complémentaires et ne se substitue pas à un examen clinique, à un diagnostic ou à une prise en charge médicale.",
   "nav": [
     {
       "label": "Le problème",
@@ -46,7 +46,7 @@
   },
   "announcement": "Offre Founding Members : votre premier test au tarif exclusif de {prix}.",
   "announcementHref": "#liste",
-  "brandDescription": "Orosoma propose une analyse du microbiote oral à domicile pour mieux comprendre les mécanismes bactériens associés aux maladies bucco-dentaires, agir en prévention et suivre leur évolution.",
+  "brandDescription": "Nagummy propose une analyse du microbiote oral à domicile pour mieux comprendre les mécanismes bactériens associés aux maladies bucco-dentaires, agir en prévention et suivre leur évolution.",
   "footerNav": [
     {
       "label": "Le problème",

@@ -1,15 +1,15 @@
 ---
 title: Politique de confidentialité
-description: Comment Orosoma protège vos données personnelles.
+description: Comment Nagummy protège vos données personnelles.
 updated: "[date de validation]"
 draft: true
 ---
 
-Orosoma est un service proposé par **SANAK**. Cette page explique quelles données nous collectons, pourquoi, combien de temps nous les gardons et comment exercer vos droits, conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés.
+Nagummy est un service proposé par **SANAK**. Cette page explique quelles données nous collectons, pourquoi, combien de temps nous les gardons et comment exercer vos droits, conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés.
 
 ## Responsable du traitement
 
-**SANAK**, SAS au capital de 10 000 €, 11 rue Jean Beausire, 75004 Paris, RCS Paris 949 883 532, est responsable du traitement des données collectées sur ce site et dans le cadre du test Orosoma.
+**SANAK**, SAS au capital de 10 000 €, 11 rue Jean Beausire, 75004 Paris, RCS Paris 949 883 532, est responsable du traitement des données collectées sur ce site et dans le cadre du test Nagummy.
 
 Contact : [adresse e-mail de contact]. Délégué à la protection des données (DPO) : [nom et adresse e-mail du DPO, si désigné].
 
@@ -58,7 +58,7 @@ Vos données ne sont **jamais vendues ni louées**, et ne sont jamais utilisées
 
 ## Qui reçoit vos données
 
-- l'équipe Orosoma, pour ce qui la concerne ;
+- l'équipe Nagummy, pour ce qui la concerne ;
 - **Stripe** (paiement) ;
 - [nom du transporteur] (livraison) ;
 - [nom du laboratoire] (analyse) ;

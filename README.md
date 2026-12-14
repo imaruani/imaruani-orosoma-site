@@ -1,6 +1,6 @@
-# Orosoma : site pilote
+# Nagummy : site pilote
 
-Site de pré-lancement de Orosoma. Son objectif est de collecter des inscriptions à la liste d'attente du pilote (février 2027).
+Site de pré-lancement de Nagummy. Son objectif est de collecter des inscriptions à la liste d'attente du pilote (février 2027).
 
 - **Framework** : [Astro](https://astro.build) 7, site 100 % statique. Le JavaScript côté client se limite au carrousel, aux accordéons, au formulaire et aux apparitions au scroll.
 - **Contenu** : fichiers JSON et Markdown dans `src/content/` (Content Collections d'Astro), éditables via **Decap CMS** sur `/admin`.
@@ -204,7 +204,7 @@ public/admin/            Decap CMS
 
 ## Positionnement (retours de Shana, décembre 2026)
 
-« Orosoma, la prise de sang de votre santé orale. » Ton médical, pas bien-être. La page raconte, dans l'ordre :
+« Nagummy, la prise de sang de votre santé orale. » Ton médical, pas bien-être. La page raconte, dans l'ordre :
 1. Accueil : la formule, l'accroche « 1 personne sur 2 », un exemple de score de risque.
 2. Le problème (`#probleme`) : une maladie bactérienne et silencieuse, et ses liens avec le diabète, les maladies cardiovasculaires et Alzheimer, avec leurs sources.
 3. Les signaux à surveiller (`#signes`).
@@ -216,6 +216,6 @@ public/admin/            Decap CMS
 
 Prix et dates dans les réglages : `price` (195 €), `priceOld` (210 €, barré), `priceNote` (« Prix de lancement »), `launchDate` (15 décembre), `shipDate` (20 janvier). Variables utilisables dans les textes : `{prix}`, `{prixBarre}`, `{lancement}`, `{livraison}`, `{delai}`, `{marque}`.
 
-Retirés : bandeau défilant, manifeste, « Pourquoi Orosoma », mention « 500+ bactéries », étude pilote sur 8 patients.
+Retirés : bandeau défilant, manifeste, « Pourquoi Nagummy », mention « 500+ bactéries », étude pilote sur 8 patients.
 
 Sources citées sur le site : Eke et al., J Dent Res 2012 (prévalence) ; Preshaw et al., Diabetologia 2012 (diabète) ; Sanz et al., J Clin Periodontol 2020 (cardiovasculaire) ; Dominy et al., Science Advances 2019 (Alzheimer).

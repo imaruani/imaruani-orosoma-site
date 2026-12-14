@@ -1,13 +1,13 @@
 ---
 title: Mentions légales
-description: Mentions légales du site Orosoma.
+description: Mentions légales du site Nagummy.
 updated: "[date de validation]"
 draft: true
 ---
 
 ## Éditeur du site
 
-Le site Orosoma est édité par :
+Le site Nagummy est édité par :
 
 - **Raison sociale** : SANAK
 - **Forme juridique et capital** : société par actions simplifiée (SAS) au capital de 10 000 €
@@ -27,7 +27,7 @@ Le site est hébergé par **Netlify, Inc.**, 512 2nd Street, Suite 200, San Fran
 
 ## Paiement
 
-Les paiements sont traités par **Stripe Payments Europe, Ltd.**, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irlande. Orosoma n'a jamais accès à vos données de carte bancaire.
+Les paiements sont traités par **Stripe Payments Europe, Ltd.**, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irlande. Nagummy n'a jamais accès à vos données de carte bancaire.
 
 ## Propriété intellectuelle
 
@@ -39,4 +39,4 @@ Le traitement de vos données est décrit dans notre [politique de confidentiali
 
 ## Avertissement
 
-Le test Orosoma est un outil de prévention. Il ne constitue pas un diagnostic médical. Les informations présentées sur ce site ne remplacent pas l'avis d'un professionnel de santé.
+Le test Nagummy est un outil de prévention. Il ne constitue pas un diagnostic médical. Les informations présentées sur ce site ne remplacent pas l'avis d'un professionnel de santé.

@@ -1,23 +1,23 @@
 ---
 /**
- * Logo Orosoma : « ORO » au-dessus de « SOMA », le M dessiné par le pouls rose.
+ * Logo Nagummy : « NAGU » au-dessus de « MMY », le second M dessiné par le pouls rose.
  * Le texte prend la couleur courante (blanc sur bleu marine, bleu sur clair).
  * animated : le pouls se trace en boucle (environ 4 s).
  */
 interface Props { brand?: string; sub?: string; animated?: boolean; negative?: boolean; size?: 'sm' | 'md' | 'lg' }
-const { brand = 'Orosoma', sub, animated = false, negative = false, size = 'md' } = Astro.props;
+const { brand = 'Nagummy', sub, animated = false, negative = false, size = 'md' } = Astro.props;
 ---
 
 <span class:list={['logo-o', `is-${size}`, { 'is-negative': negative, 'is-animated': animated }]}>
-  <svg class="mark" viewBox="110 30 420 215" role="img" aria-label={brand}>
+  <svg class="mark" viewBox="110 30 390 215" role="img" aria-label={brand}>
     <g class="letters">
-      <text x="300" y="112" text-anchor="middle">ORO</text>
-      <text x="128" y="222">SO</text>
-      <text x="420" y="222">A</text>
+      <text x="303" y="112" text-anchor="middle">NAGU</text>
+      <text x="128" y="222">M</text>
+      <text x="390" y="222">Y</text>
     </g>
-    <path class="pulse" d="M122 147 H282 C298 147 300 200 311 200 C322 200 322 150 334 150 C346 150 346 222 357 222 C368 222 368 150 380 150 C392 150 392 218 404 230 C410 236 418 237 430 237 H520"
+    <path class="pulse" d="M122 147 H252 C268 147 270 200 281 200 C292 200 292 150 304 150 C316 150 316 222 327 222 C338 222 338 150 350 150 C362 150 362 218 374 230 C380 236 388 237 400 237 H485"
     />
-    {animated && <path class="spark" pathLength="100" d="M122 147 H282 C298 147 300 200 311 200 C322 200 322 150 334 150 C346 150 346 222 357 222 C368 222 368 150 380 150 C392 150 392 218 404 230 C410 236 418 237 430 237 H520" />}
+    {animated && <path class="spark" pathLength="100" d="M122 147 H252 C268 147 270 200 281 200 C292 200 292 150 304 150 C316 150 316 222 327 222 C338 222 338 150 350 150 C362 150 362 218 374 230 C380 236 388 237 400 237 H485" />}
   </svg>
   {sub && <span class="sub">{sub}</span>}
 </span>

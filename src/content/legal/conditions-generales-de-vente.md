@@ -1,30 +1,30 @@
 ---
 title: Conditions générales de vente
-description: Conditions générales de vente du test Orosoma.
+description: Conditions générales de vente du test Nagummy.
 updated: "[date de validation]"
 draft: true
 ---
 
 ## 1. Objet et champ d'application
 
-Les présentes conditions générales de vente (CGV) s'appliquent à toute commande du test Orosoma passée sur ce site par un consommateur. Passer commande implique leur acceptation sans réserve. Les CGV applicables sont celles en vigueur au jour de la commande.
+Les présentes conditions générales de vente (CGV) s'appliquent à toute commande du test Nagummy passée sur ce site par un consommateur. Passer commande implique leur acceptation sans réserve. Les CGV applicables sont celles en vigueur au jour de la commande.
 
 ## 2. Vendeur
 
-Le test Orosoma est vendu par SANAK, société par actions simplifiée au capital de 10 000 €, immatriculée au RCS de Paris sous le numéro 949 883 532, dont le siège est situé 11 rue Jean Beausire, 75004 Paris.
+Le test Nagummy est vendu par SANAK, société par actions simplifiée au capital de 10 000 €, immatriculée au RCS de Paris sous le numéro 949 883 532, dont le siège est situé 11 rue Jean Beausire, 75004 Paris.
 
 Contact : [adresse e-mail de contact].
 
 ## 3. Produit
 
-Le test Orosoma comprend :
+Le test Nagummy comprend :
 
 - un kit de prélèvement salivaire à réaliser chez soi, avec son mode d'emploi ;
 - l'enveloppe de retour prépayée pour envoyer l'échantillon au laboratoire ;
 - l'analyse de l'échantillon par un laboratoire partenaire ([nom du laboratoire]) ;
 - un bilan personnalisé avec un score de 0 à 100 et des recommandations, mis à disposition dans un espace en ligne sécurisé.
 
-Le test Orosoma est un outil de prévention. Il ne constitue ni un diagnostic, ni un traitement, et ne remplace pas une consultation chez un professionnel de santé. Une éventuelle consultation chez un parodontologue n'est pas incluse dans le prix du test.
+Le test Nagummy est un outil de prévention. Il ne constitue ni un diagnostic, ni un traitement, et ne remplace pas une consultation chez un professionnel de santé. Une éventuelle consultation chez un parodontologue n'est pas incluse dans le prix du test.
 
 ## 4. Prix
 
@@ -73,7 +73,7 @@ Le client dispose d'un délai de **14 jours** à compter de la réception du kit
 **Formulaire de rétractation** (à compléter et renvoyer uniquement si vous souhaitez vous rétracter) :
 
 > À l'attention de SANAK, 11 rue Jean Beausire, 75004 Paris, [adresse e-mail de contact] :
-> Je vous notifie par la présente ma rétractation du contrat portant sur la vente du bien ci-dessous : test Orosoma.
+> Je vous notifie par la présente ma rétractation du contrat portant sur la vente du bien ci-dessous : test Nagummy.
 > Commandé le : … / Reçu le : …
 > Nom du client : …
 > Adresse du client : …
@@ -87,7 +87,7 @@ En cas de défaut de conformité, le client dispose de deux ans à compter de la
 
 ## 11. Responsabilité
 
-Le test Orosoma fournit des informations de prévention sur la santé gingivale. Il ne remplace pas un examen par un professionnel de santé. SANAK ne saurait être tenue responsable d'une mauvaise utilisation du kit ou d'un prélèvement non conforme au mode d'emploi.
+Le test Nagummy fournit des informations de prévention sur la santé gingivale. Il ne remplace pas un examen par un professionnel de santé. SANAK ne saurait être tenue responsable d'une mauvaise utilisation du kit ou d'un prélèvement non conforme au mode d'emploi.
 
 ## 12. Données personnelles
 
